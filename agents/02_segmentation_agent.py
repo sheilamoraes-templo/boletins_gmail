@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """
-Segmentation Agent — FINAL (3 segmentos)
---------------------------------------
-• Segmentos finais: RH & Gestão de Pessoas, Direito Corporativo, Marketing/Comunicação/Jornalismo
-• Taxonomia focada em títulos de notícias (subcategorias + vocabulário típico)
-• JSON-first + schema rígido; baixa confiança => top-2 + desempate por keywords
-• Heurística de fallback; contrato estável para o Orchestrator/Bulletin
+Boletins_gmail - Agent 02: Segmentation Agent
+============================================
+
+Responsável pela categorização e segmentação de conteúdo usando IA avançada.
+Funcionalidades:
+- Análise de categorias (marketing, legal, RH, tech)
+- Extração de palavras-chave
+- Análise de sentimento
+- Cálculo de confiança de categorização
+
+Segmentos finais: RH & Gestão de Pessoas, Direito Corporativo, Marketing/Comunicação/Jornalismo
+Taxonomia focada em títulos de notícias (subcategorias + vocabulário típico)
+JSON-first + schema rígido; baixa confiança => top-2 + desempate por keywords
+Heurística de fallback; contrato estável para o Orchestrator/Bulletin
 """
-from __future__ import annotations
 
 import asyncio
 import logging
@@ -16,9 +24,12 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Any, Dict, List, Optional
 
-# ---------------------------
-# Domain model
-# ---------------------------
+from config.settings import PROCESSING_CONFIG, SEGMENTATION_CONFIG
+from services.ai_service import AIService
+
+# ============================================================================
+# ESTRUTURAS DE DADOS
+# ============================================================================
 
 class ContentCategory(Enum):
     RH_GESTAO_PESSOAS = "rh_gestao_pessoas"
@@ -27,6 +38,7 @@ class ContentCategory(Enum):
 
 @dataclass
 class SegmentedContent:
+    """Representa conteúdo segmentado."""
     id: str
     title: str
     content: str
@@ -38,66 +50,90 @@ class SegmentedContent:
     relevance_score: float
     reasoning: Optional[str] = None
 
-# ---------------------------
-# Agent
-# ---------------------------
+@dataclass
+class SegmentationResult:
+    """Resultado da segmentação."""
+    total_items_processed: int
+    categories_found: Dict[str, int]
+    avg_confidence: float
+    processing_time: float
+    segmented_items: List[SegmentedContent]
+    errors: List[str]
+
+# ============================================================================
+# AGENT DE SEGMENTAÇÃO
+# ============================================================================
 
 class SegmentationAgent:
+    """Agent responsável pela segmentação inteligente de conteúdo."""
+    
     def __init__(
         self,
-        ai_service,
-        *,
-        logger: Optional[logging.Logger] = None,
-        confidence_threshold: float = 0.60,
-        high_confidence_threshold: float = 0.80,
-        batch_size: int = 12,
+        ai_service: AIService,
+        logger: logging.Logger,
+        confidence_threshold: float = None,
+        high_confidence_threshold: float = None,
+        batch_size: int = None,
         taxonomy: Optional[Dict[str, Dict[str, List[str]]]] = None,
     ) -> None:
         self.ai_service = ai_service
-        self.logger = logger or logging.getLogger(__name__)
-        self.confidence_threshold = confidence_threshold
-        self.high_confidence_threshold = high_confidence_threshold
-        self.batch_size = batch_size
+        self.logger = logger
+        self.confidence_threshold = confidence_threshold or SEGMENTATION_CONFIG['min_confidence']
+        self.high_confidence_threshold = high_confidence_threshold or PROCESSING_CONFIG['high_confidence_threshold']
+        self.batch_size = batch_size or PROCESSING_CONFIG['batch_size']
 
         # Taxonomia focada em manchetes
         self.taxonomy = taxonomy or {
             "rh_gestao_pessoas": {
                 "subcategories": [
-                    "recrutamento",
-                    "demissao",
-                    "beneficios",
-                    "folha_pagamento",
-                    "clima_cultura",
-                    "diversidade_inclusao",
-                    "sindicato_relacoes_trabalho",
-                    "treinamento_desenvolvimento",
-                    "lideranca",
-                    "trabalho_remoto_hibrido",
-                    "saude_seguranca",
-                    "performance_avaliacao",
-                    "jornada_carga_horaria",
+                    "recrutamento", "demissao", "beneficios", "folha_pagamento",
+                    "clima_cultura", "diversidade_inclusao", "sindicato_relacoes_trabalho",
+                    "treinamento_desenvolvimento", "lideranca", "trabalho_remoto_hibrido",
+                    "saude_seguranca", "performance_avaliacao", "jornada_carga_horaria",
                     "compliance_trabalhista",
                 ],
                 "keywords": [
-                    "contratação", "contratar", "vagas", "seleção", "recrutamento", "headcount", "admissão", "onboarding",
-                    "demissão", "desligamento", "corte de vagas", "layoff", "reestruturação", "turnover", "retenção",
-                    "aumento salarial", "salário", "benefícios", "vale", "plano de saúde", "sindicato", "greve", "CLT",
-                    "jornada", "férias", "home office", "híbrido", "assédio", "diversidade", "inclusão", "engajamento",
-                    "treinamento", "capacitação", "promoção", "liderança", "cultura", "clima", "teletrabalho",
+                    "contratação", "contratar", "vagas", "seleção", "recrutamento", "headcount",
+                    "demissão", "desligamento", "corte de vagas", "layoff", "reestruturação",
+                    "aumento salarial", "salário", "benefícios", "vale", "plano de saúde",
+                    "sindicato", "greve", "CLT", "jornada", "férias", "home office", "híbrido",
+                    "assédio", "diversidade", "inclusão", "engajamento", "treinamento",
+                    "capacitação", "promoção", "liderança", "cultura", "clima", "teletrabalho",
                 ],
             },
             "direito_corporativo": {
                 "subcategories": [
-                    "trabalhista",
-                    "tributario",
-                    "societario",
-                    "regulacao_setorial",
-                    "privacidade_dados",
-                    "compliance_integridade",
-                    "concorrencia_antitruste",
-                    "contratos",
-                    "propriedade_intelectual",
-                    "ambiental",
+                    "trabalhista", "tributario", "societario", "regulacao_setorial",
+                    "privacidade_dados", "compliance_integridade", "concorrencia_antitruste",
+                    "contratos", "propriedade_intelectual", "ambiental", "consumidor",
+                    "governanca_corporativa", "responsabilidade_social", "mercado_capitais",
+                ],
+                "keywords": [
+                    "lei", "legislação", "regulamentação", "compliance", "auditoria",
+                    "imposto", "tributo", "fiscal", "tributário", "sociedade", "empresa",
+                    "contrato", "cláusula", "penalidade", "multa", "sanção", "processo",
+                    "litígio", "arbitragem", "privacy", "LGPD", "dados pessoais",
+                    "propriedade intelectual", "patente", "marca", "direito autoral",
+                    "concorrência", "antitruste", "fusão", "aquisição", "governança",
+                ],
+            },
+            "marketing_comunicacao_jornalismo": {
+                "subcategories": [
+                    "marketing_digital", "publicidade", "branding", "comunicacao_corporativa",
+                    "redes_sociais", "influencer", "content_marketing", "seo_sem",
+                    "analytics_dados", "crm", "automacao", "ecommerce", "mobile_marketing",
+                    "video_marketing", "podcast", "jornalismo", "media", "pr",
+                ],
+                "keywords": [
+                    "marketing", "publicidade", "anúncio", "campanha", "branding",
+                    "marca", "comunicação", "mídia", "social media", "influencer",
+                    "SEO", "tráfego", "conversão", "lead", "funnel", "CRM", "automation",
+                    "analytics", "dados", "performance", "ROI", "CTR", "CPC", "CPM",
+                    "e-commerce", "vendas", "customer experience", "UX", "design",
+                    "conteúdo", "blog", "newsletter", "email marketing", "mídia paga",
+                ],
+            },
+        }
                     "consumidor",
                     "sancoes_multas",
                     "jurisprudencia_decisoes",
