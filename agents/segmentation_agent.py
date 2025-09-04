@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """
-Segmentation Agent — Improved (v2 for Sheila)
---------------------------------------------
-• Segmentos finais: RH & Gestão de Pessoas, Direito Corporativo, Marketing/Comunicação/Jornalismo
-• Taxonomia realista para títulos de notícias: subcategorias + vocabulário típico
-• JSON-first + schema rígido; baixa confiança => escalonamento top-2 + desempate por keywords
-• Batches compactos; fallback heurístico
+Boletins_gmail - Agent 02: Segmentation Agent
+============================================
 
-Assumes ai_service with:
-  analyze_json(prompt: str, schema: dict) -> dict (async)
+Responsável pela categorização e segmentação de conteúdo usando IA avançada.
+Funcionalidades:
+- Análise de categorias (marketing, legal, RH, tech)
+- Extração de palavras-chave
+- Análise de sentimento
+- Cálculo de confiança de categorização
 
-Tip: set temperature≈0.1; enable JSON mode in OpenRouter
+Segmentos finais: RH & Gestão de Pessoas, Direito Corporativo, Marketing/Comunicação/Jornalismo
+Taxonomia focada em títulos de notícias (subcategorias + vocabulário típico)
+JSON-first + schema rígido; baixa confiança => top-2 + desempate por keywords
+Heurística de fallback; contrato estável para o Orchestrator/Bulletin
 """
-from __future__ import annotations
 
 import asyncio
 import logging
@@ -21,9 +24,12 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Any, Dict, List, Optional
 
-# ---------------------------
-# Domain model
-# ---------------------------
+from config.settings import PROCESSING_CONFIG, SEGMENTATION_CONFIG
+from services.ai_service import AIService
+
+# ============================================================================
+# ESTRUTURAS DE DADOS
+# ============================================================================
 
 class ContentCategory(Enum):
     RH_GESTAO_PESSOAS = "rh_gestao_pessoas"
@@ -32,6 +38,7 @@ class ContentCategory(Enum):
 
 @dataclass
 class SegmentedContent:
+    """Representa conteúdo segmentado."""
     id: str
     title: str
     content: str
@@ -43,106 +50,94 @@ class SegmentedContent:
     relevance_score: float
     reasoning: Optional[str] = None
 
-# ---------------------------
-# Agent
-# ---------------------------
+@dataclass
+class SegmentationResult:
+    """Resultado da segmentação."""
+    total_items_processed: int
+    categories_found: Dict[str, int]
+    avg_confidence: float
+    processing_time: float
+    segmented_items: List[SegmentedContent]
+    errors: List[str]
+
+# ============================================================================
+# AGENT DE SEGMENTAÇÃO
+# ============================================================================
 
 class SegmentationAgent:
+    """Agent responsável pela segmentação inteligente de conteúdo."""
+    
     def __init__(
         self,
-        ai_service,
-        *,
-        logger: Optional[logging.Logger] = None,
-        confidence_threshold: float = 0.60,
-        high_confidence_threshold: float = 0.80,
-        batch_size: int = 12,
+        ai_service: AIService,
+        logger: logging.Logger,
+        confidence_threshold: float = None,
+        high_confidence_threshold: float = None,
+        batch_size: int = None,
         taxonomy: Optional[Dict[str, Dict[str, List[str]]]] = None,
     ) -> None:
         self.ai_service = ai_service
-        self.logger = logger or logging.getLogger(__name__)
-        self.confidence_threshold = confidence_threshold
-        self.high_confidence_threshold = high_confidence_threshold
-        self.batch_size = batch_size
+        self.logger = logger
+        self.confidence_threshold = confidence_threshold or SEGMENTATION_CONFIG['min_confidence']
+        self.high_confidence_threshold = high_confidence_threshold or PROCESSING_CONFIG['high_confidence_threshold']
+        self.batch_size = batch_size or PROCESSING_CONFIG['batch_size']
 
-        # Taxonomia focada em manchetes
+        # Taxonomia focada em manchetes (em inglês)
         self.taxonomy = taxonomy or {
             "rh_gestao_pessoas": {
                 "subcategories": [
-                    "recrutamento",
-                    "demissao",
-                    "beneficios",
-                    "folha_pagamento",
-                    "clima_cultura",
-                    "diversidade_inclusao",
-                    "sindicato_relacoes_trabalho",
-                    "treinamento_desenvolvimento",
-                    "lideranca",
-                    "trabalho_remoto_hibrido",
-                    "saude_seguranca",
-                    "performance_avaliacao",
-                    "jornada_carga_horaria",
-                    "compliance_trabalhista",
+                    "recruitment", "layoffs", "benefits", "payroll",
+                    "culture_climate", "diversity_inclusion", "union_labor_relations",
+                    "training_development", "leadership", "remote_hybrid_work",
+                    "health_safety", "performance_evaluation", "workload_hours",
+                    "labor_compliance",
                 ],
                 "keywords": [
-                    "contratação", "contratar", "vagas", "seleção", "recrutamento", "headcount", "admissão", "onboarding",
-                    "demissão", "desligamento", "corte de vagas", "layoff", "reestruturação", "turnover", "retenção",
-                    "aumento salarial", "salário", "benefícios", "vale", "plano de saúde", "sindicato", "greve", "CLT",
-                    "jornada", "férias", "home office", "híbrido", "assédio", "diversidade", "inclusão", "engajamento",
-                    "treinamento", "capacitação", "promoção", "liderança", "cultura", "clima", "teletrabalho",
-                ],
+                    "hiring", "recruitment", "job openings", "headcount", "talent acquisition",
+                    "layoffs", "job cuts", "restructuring", "downsizing", "termination",
+                    "salary increase", "compensation", "benefits", "health insurance", "perks",
+                    "union", "strike", "labor law", "work hours", "vacation", "remote work", "hybrid",
+                    "harassment", "diversity", "inclusion", "employee engagement", "training",
+                    "leadership", "management", "workplace culture", "employee satisfaction",
+                    "work-life balance", "flexible work", "employee retention", "turnover"
+                ]
             },
             "direito_corporativo": {
                 "subcategories": [
-                    "trabalhista",
-                    "tributario",
-                    "societario",
-                    "regulacao_setorial",
-                    "privacidade_dados",
-                    "compliance_integridade",
-                    "concorrencia_antitruste",
-                    "contratos",
-                    "propriedade_intelectual",
-                    "ambiental",
-                    "consumidor",
-                    "sancoes_multas",
-                    "jurisprudencia_decisoes",
-                    "fiscalizacao",
+                    "compliance_regulatory", "contracts_agreements", "corporate_governance",
+                    "intellectual_property", "mergers_acquisitions", "tax_law",
+                    "data_privacy", "antitrust", "securities_law", "environmental_law",
+                    "employment_law", "bankruptcy", "litigation", "regulatory_changes"
                 ],
                 "keywords": [
-                    "STF", "STJ", "TST", "decisão judicial", "liminar", "sentença", "jurisprudência", "ação civil",
-                    "processo", "autuação", "multa", "fiscalização", "ANPD", "LGPD", "GDPR", "privacidade",
-                    "dados pessoais", "compliance", "due diligence", "regulação", "agência reguladora", "CVM", "Bacen",
-                    "Anatel", "Anvisa", "CADE", "tributo", "tributário", "imposto", "ICMS", "ISS", "IRPJ", "alíquota",
-                    "arrecadação", "planejamento tributário", "societário", "assembleia", "acionista", "governança",
-                    "conselho", "contrato", "cláusula", "M&A", "fusão", "aquisição",
-                ],
+                    "compliance", "regulations", "legal requirements", "regulatory changes",
+                    "contracts", "agreements", "legal disputes", "litigation", "lawsuits",
+                    "corporate governance", "board of directors", "shareholder rights",
+                    "intellectual property", "patents", "trademarks", "copyright", "IP protection",
+                    "mergers", "acquisitions", "M&A", "due diligence", "antitrust", "competition law",
+                    "data privacy", "GDPR", "data protection", "cybersecurity", "breach",
+                    "securities law", "SEC", "financial regulations", "tax law", "taxation",
+                    "environmental law", "sustainability regulations", "employment law", "labor law"
+                ]
             },
             "marketing_comunicacao_jornalismo": {
                 "subcategories": [
-                    "branding_marca",
-                    "campanha_publicitaria",
-                    "midia_paga",
-                    "midia_own_earned",
-                    "redes_sociais",
-                    "conteudo_editorial",
-                    "imprensa_relacoes_publicas",
-                    "seo",
-                    "produto_lancamento",
-                    "eventos_patrocinios",
-                    "audiovisual_podcast",
-                    "medicao_metricas",
-                    "crise_comunicacao",
-                    "jornalismo_investigativo",
+                    "digital_marketing", "advertising", "brand_management", "social_media",
+                    "content_marketing", "public_relations", "media_relations", "crisis_communication",
+                    "market_research", "customer_experience", "ecommerce", "influencer_marketing",
+                    "data_analytics", "journalism", "media_industry", "publishing"
                 ],
                 "keywords": [
-                    "marca", "branding", "reposicionamento", "campanha", "anúncio", "propaganda", "criativo", "slogan",
-                    "lançamento", "engajamento", "alcance", "audiência", "mídia", "CPC", "CTR", "CPM", "conversão",
-                    "leads", "SEO", "algoritmo", "Google", "TikTok", "Instagram", "YouTube", "Twitter", "X", "social",
-                    "viral", "influenciador", "imprensa", "coletiva", "release", "reportagem", "entrevista", "apuração",
-                    "cobertura", "editorial", "redação", "pauta", "nota", "PR", "crise de imagem", "storytelling",
-                    "patrocínio", "evento", "podcast", "vídeo",
-                ],
-            },
+                    "marketing", "advertising", "brand", "campaign", "digital marketing",
+                    "social media", "content marketing", "SEO", "SEM", "email marketing",
+                    "public relations", "PR", "media relations", "press release", "crisis communication",
+                    "brand reputation", "customer experience", "CX", "user experience", "UX",
+                    "ecommerce", "online retail", "influencer marketing", "social media influencers",
+                    "data analytics", "marketing analytics", "customer insights", "market research",
+                    "journalism", "media", "publishing", "news", "editorial", "content creation",
+                    "media industry", "broadcasting", "streaming", "podcasts", "viral content"
+                ]
+            }
         }
 
         self.segmentation_stats = {
@@ -277,14 +272,14 @@ class SegmentationAgent:
             })
         guidance = {
             "task": (
-                "Categorize cada item em EXACTAMENTE uma de: rh_gestao_pessoas, direito_corporativo, marketing_comunicacao_jornalismo. "
-                "Use também subcategories e keywords inspiradas na taxonomia abaixo. Retorne JSON válido."
+                "Categorize each item in EXACTLY one of: rh_gestao_pessoas, direito_corporativo, marketing_comunicacao_jornalismo. "
+                "Also use subcategories and keywords inspired by the taxonomy below. Return valid JSON."
             ),
             "taxonomy": self.taxonomy,
             "rubric": (
-                "Precisão > Abrangência. Prefira DIREITO_CORPORATIVO para regulação/lei/privacidade/processos; "
-                "RH_GESTAO_PESSOAS para temas de pessoas/emprego/cultura; "
-                "MARKETING_COMUNICACAO_JORNALISMO para mídia/campanhas/imprensa. Quando em dúvida: marketing_comunicacao_jornalismo."
+                "Precision > Coverage. Prefer DIREITO_CORPORATIVO for regulation/law/privacy/processes; "
+                "RH_GESTAO_PESSOAS for people/employment/culture themes; "
+                "MARKETING_COMUNICACAO_JORNALISMO for media/campaigns/press. When in doubt: marketing_comunicacao_jornalismo."
             ),
         }
         return json.dumps({"guidance": guidance, "items": compact_items}, ensure_ascii=False)
@@ -305,7 +300,7 @@ class SegmentationAgent:
                             "confidence": {"type": "number"},
                             "subcategories": {"type": "array", "items": {"type": "string"}},
                             "keywords": {"type": "array", "items": {"type": "string"}},
-                            "sentiment": {"type": "string", "enum": ["positivo", "negativo", "neutral"]},
+                            "sentiment": {"type": "string", "enum": ["positive", "negative", "neutral"]},
                             "relevance": {"type": "number"},
                             "reasoning": {"type": "string"},
                         },
@@ -333,7 +328,7 @@ class SegmentationAgent:
             if not kws:
                 kws = self.taxonomy.get(cat, {}).get("keywords", [])[:5]
             sentiment = raw.get("sentiment", "neutral")
-            if sentiment not in ["positivo", "negativo", "neutral"]:
+            if sentiment not in ["positive", "negative", "neutral"]:
                 sentiment = "neutral"
             conf = float(raw.get("confidence", 0) or 0)
             rel = float(raw.get("relevance", 0) or 0)

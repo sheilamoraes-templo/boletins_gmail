@@ -31,19 +31,21 @@ except Exception:  # pragma: no cover
     jsonschema = None
 
 JSON_SYSTEM = (
-    "Você é um analisador que retorna APENAS JSON válido, sem texto fora do JSON. "
-    "Se não tiver certeza, devolva o melhor esforço dentro do schema."
+    "You are an analyzer that returns ONLY valid JSON, without text outside the JSON. "
+    "If you're not sure, return your best effort within the schema."
 )
 
-class OpenRouterAIService:
+class AIService:
+    """Serviço de IA usando OpenRouter."""
+    
     def __init__(self, model: Optional[str] = None, *, api_key: Optional[str] = None, base_url: Optional[str] = None) -> None:
         self.api_key = api_key or os.environ.get("OPENROUTER_API_KEY", "")
         self.model = model or os.environ.get("OPENROUTER_MODEL", "")
         self.base_url = base_url or os.environ.get("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1")
         if not self.api_key:
-            raise RuntimeError("OPENROUTER_API_KEY não definido")
+            raise RuntimeError("OPENROUTER_API_KEY not defined")
         if not self.model:
-            raise RuntimeError("OPENROUTER_MODEL não definido")
+            raise RuntimeError("OPENROUTER_MODEL not defined")
 
         self.session = requests.Session()
         self.session.headers.update({
@@ -84,7 +86,7 @@ class OpenRouterAIService:
         try:
             jsonschema.validate(data, schema)  # type: ignore
         except Exception as e:
-            raise ValueError(f"JSON fora do schema: {e}")
+            raise ValueError(f"JSON outside schema: {e}")
 
     def analyze_json(self, prompt: str, schema: dict, *, max_retries: int = 3) -> dict:
         backoff = 1.0
@@ -93,9 +95,9 @@ class OpenRouterAIService:
                 messages = [
                     {"role": "system", "content": JSON_SYSTEM},
                     {"role": "user", "content": (
-                        "Siga estritamente este JSON Schema e retorne SOMENTE JSON válido (sem markdown):\n\n"
+                        "Follow this JSON Schema strictly and return ONLY valid JSON (no markdown):\n\n"
                         + json.dumps(schema, ensure_ascii=False)
-                        + "\n\nEntrada:\n" + prompt
+                        + "\n\nInput:\n" + prompt
                     )},
                 ]
                 res = self._post_chat(messages, temperature=0.1)
@@ -108,4 +110,8 @@ class OpenRouterAIService:
                     raise
                 time.sleep(backoff + random.random() * 0.5)
                 backoff *= 2
-        raise RuntimeError("Falha inesperada em analyze_json")
+        raise RuntimeError("Unexpected failure in analyze_json")
+
+
+# Alias para compatibilidade
+OpenRouterAIService = AIService

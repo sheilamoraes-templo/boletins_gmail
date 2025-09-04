@@ -19,9 +19,15 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-async def test_collection():
+def test_collection():
     """Testa a coleta de newsletters."""
     try:
+        # Definir variáveis de ambiente
+        os.environ["OPENROUTER_API_KEY"] = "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"
+        os.environ["OPENROUTER_MODEL"] = "google/gemini-2.5-flash"
+        os.environ["OPENROUTER_REFERER"] = "https://templo.cc"
+        os.environ["OPENROUTER_APP_TITLE"] = "Boletins_gmail"
+        
         # Verificar variáveis de ambiente
         logger.info("🔍 Verificando configurações...")
         
@@ -36,8 +42,8 @@ async def test_collection():
             return
         
         # OpenRouter
-        openrouter_key = os.environ.get("OPENROUTER_API_KEY")
-        openrouter_model = os.environ.get("OPENROUTER_MODEL")
+        openrouter_key = os.environ.get("OPENROUTER_API_KEY", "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")
+        openrouter_model = os.environ.get("OPENROUTER_MODEL", "google/gemini-2.5-flash")
         
         if not openrouter_key:
             logger.error("❌ OPENROUTER_API_KEY não definido")
@@ -51,13 +57,13 @@ async def test_collection():
         
         # Importar serviços
         logger.info("📦 Importando serviços...")
-        from services.gmail_service import build_gmail_service
-        from services.ai_service import OpenRouterAIService
+        from services.gmail_service import GmailService
+        from services.ai_service import AIService
         
         # Criar serviços
         logger.info("🔧 Criando serviços...")
-        gmail_service = build_gmail_service()
-        ai_service = OpenRouterAIService()
+        gmail_service = GmailService()
+        ai_service = AIService()
         
         logger.info("✅ Serviços criados com sucesso")
         
@@ -65,13 +71,9 @@ async def test_collection():
         logger.info("📧 Testando conexão com Gmail...")
         try:
             # Buscar alguns emails para teste
-            messages = gmail_service.users().messages().list(
-                userId='me',
-                q='newer_than:7d',
-                maxResults=5
-            ).execute()
+            messages = gmail_service.search_messages('newer_than:7d', max_results=5)
             
-            logger.info(f"✅ Gmail API funcionando - {len(messages.get('messages', []))} emails encontrados")
+            logger.info(f"✅ Gmail API funcionando - {len(messages)} emails encontrados")
             
         except Exception as e:
             logger.error(f"❌ Erro na Gmail API: {e}")
@@ -83,7 +85,7 @@ async def test_collection():
             test_prompt = "Responda apenas com um número entre 1 e 10."
             test_schema = {"type": "object", "properties": {"number": {"type": "number"}}, "required": ["number"]}
             
-            response = await ai_service.analyze_json(test_prompt, test_schema)
+            response = ai_service.analyze_json(test_prompt, test_schema)
             logger.info(f"✅ OpenRouter API funcionando - resposta: {response}")
             
         except Exception as e:
@@ -93,21 +95,21 @@ async def test_collection():
         # Testar Collection Agent
         logger.info("📧 Testando Collection Agent...")
         try:
-            from agents.01_collection_agent import CollectionAgent
+            from agents.collection_agent import CollectionAgent
             
             collection_agent = CollectionAgent(gmail_service, ai_service, logger)
-            result = await collection_agent.collect_intelligent_newsletters()
+            result = collection_agent.collect_all_newsletters()
             
             logger.info(f"✅ Collection Agent funcionando:")
             logger.info(f"  - Emails processados: {result.total_emails_processed}")
-            logger.info(f"  - Newsletters relevantes: {len(result.relevant_newsletters)}")
+            logger.info(f"  - Newsletters coletadas: {len(result.relevant_newsletters)}")
             logger.info(f"  - Tempo de processamento: {result.processing_time:.2f}s")
             logger.info(f"  - Taxa de sucesso: {result.success_rate:.2%}")
             
             if result.relevant_newsletters:
                 logger.info("📋 Exemplos de newsletters encontradas:")
                 for i, newsletter in enumerate(result.relevant_newsletters[:3]):
-                    logger.info(f"  {i+1}. {newsletter.subject[:50]}... (Score: {newsletter.relevance_score:.2f})")
+                    logger.info(f"  {i+1}. {newsletter.subject[:50]}... ({len(newsletter.extracted_articles)} artigos)")
             
         except Exception as e:
             logger.error(f"❌ Erro no Collection Agent: {e}")
@@ -126,7 +128,7 @@ async def test_full_pipeline():
         # Importar e configurar
         from services.gmail_service import build_gmail_service
         from services.ai_service import OpenRouterAIService
-        from agents.05_orchestrator_agent import OrchestratorAgent
+        from agents.orchestrator_agent import OrchestratorAgent
         
         # Criar serviços
         gmail_service = build_gmail_service()
@@ -160,4 +162,4 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "full":
         asyncio.run(test_full_pipeline())
     else:
-        asyncio.run(test_collection())
+        test_collection()

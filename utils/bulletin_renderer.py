@@ -17,7 +17,9 @@ Usage:
   "segments": {
     <segment_key>: {
       "executive_summary": str,
-      "items": [{"title": str, "insight": str, "why_it_matters": str, "link": Optional[str]}]
+      "weekly_summary": str,  # Resumo semanal que conecta todas as notícias
+      "items": [{"title": str, "insight": str, "why_it_matters": str, "link": Optional[str]}],
+      "selected_links": [{"title": str, "url": str}]  # Links das notícias selecionadas
     }, ...
   },
   "highlights": [str, ...]
@@ -93,36 +95,61 @@ def _exec_summary_html(text: str) -> str:
     return f"<div class=card><div class=kicker>Sumário Executivo</div><p>{text}</p></div>"
 
 
-def _segment_block_html(key: str, data: Dict[str, Any]) -> str:
+def _segment_block_html(key: str, data: Dict[str, Any], brand: Dict[str, str]) -> str:
     """Gera HTML para um bloco de segmento."""
     title = SEGMENT_TITLES.get(key, key.title())
     exec_text = escape(data.get("executive_summary", ""))
+    weekly_summary = escape(data.get("weekly_summary", ""))
     items = data.get("items", []) or []
+    selected_links = data.get("selected_links", []) or []
 
     parts = [f"<div class=card><div class=kicker>{escape(title)}</div>"]
+    
+    # Sumário executivo do segmento
     if exec_text:
         if "\n" in exec_text:
             bullets = [escape(x.strip()) for x in exec_text.split("\n") if x.strip()]
             parts.append("<ul>" + "".join(f"<li>{b}</li>" for b in bullets) + "</ul>")
         else:
             parts.append(f"<p class=muted>{exec_text}</p>")
+    
+    # Resumo semanal que conecta todas as notícias
+    if weekly_summary:
+        parts.append("<div class=divider></div>")
+        parts.append(f"<h3>📅 Resumo da Semana</h3>")
+        parts.append(f"<p>{weekly_summary}</p>")
+    
+    # Destaques com insights
     if items:
         parts.append("<div class=divider></div>")
-    for item in items:
-        t = escape(item.get("title", ""))
-        i = escape(item.get("insight", ""))
-        w = escape(item.get("why_it_matters", ""))
-        link = item.get("link")
-        parts.append("<div style='margin:10px 0 14px;'>")
-        if link:
-            parts.append(f"<h3><a href='{escape(link)}' style='color:inherit;text-decoration:none;'>{t}</a></h3>")
-        else:
-            parts.append(f"<h3>{t}</h3>")
-        parts.append(f"<p><strong>Insight:</strong> {i}</p>")
-        parts.append(f"<p class=muted><strong>Por que importa:</strong> {w}</p>")
-        if link:
-            parts.append(f"<p style='margin-top:8px;'><a class='btn' href='{escape(link)}'>Ler matéria</a></p>")
-        parts.append("</div>")
+        parts.append("<h3>⭐ Destaques da Semana</h3>")
+        for item in items:
+            t = escape(item.get("title", ""))
+            i = escape(item.get("insight", ""))
+            w = escape(item.get("why_it_matters", ""))
+            link = item.get("link")
+            parts.append("<div style='margin:10px 0 14px;'>")
+            if link:
+                parts.append(f"<h4><a href='{escape(link)}' style='color:inherit;text-decoration:none;'>{t}</a></h4>")
+            else:
+                parts.append(f"<h4>{t}</h4>")
+            parts.append(f"<p><strong>Insight:</strong> {i}</p>")
+            parts.append(f"<p class=muted><strong>Por que importa:</strong> {w}</p>")
+            if link:
+                parts.append(f"<p style='margin-top:8px;'><a class='btn' href='{escape(link)}'>Ler matéria</a></p>")
+            parts.append("</div>")
+    
+    # Links das notícias selecionadas
+    if selected_links:
+        parts.append("<div class=divider></div>")
+        parts.append("<h3>📰 Notícias Selecionadas</h3>")
+        parts.append("<ul>")
+        for link_item in selected_links:
+            link_title = escape(link_item.get("title", ""))
+            link_url = escape(link_item.get("url", ""))
+            parts.append(f"<li><a href='{link_url}' style='color:{brand['accent']};text-decoration:none;'>{link_title}</a></li>")
+        parts.append("</ul>")
+    
     parts.append("</div>")
     return "".join(parts)
 
@@ -143,7 +170,7 @@ def render_bulletin_html(bulletin: Dict[str, Any], brand: Optional[Dict[str, str
 
     exec_html = _exec_summary_html(bulletin.get("executive_summary", ""))
     segs = bulletin.get("segments", {}) or {}
-    seg_html = "".join(_segment_block_html(k, v) for k, v in segs.items())
+    seg_html = "".join(_segment_block_html(k, v, brand) for k, v in segs.items())
     highlights = _highlights_html(bulletin.get("highlights", []) or [])
 
     return f"""
@@ -193,20 +220,40 @@ def render_bulletin_text(bulletin: Dict[str, Any]) -> str:
             lines.append(segment_exec)
             lines.append("")
         
-        # Itens do segmento
-        items = segment_data.get("items", [])
-        for i, item in enumerate(items, 1):
-            title = item.get("title", "")
-            insight = item.get("insight", "")
-            why_matters = item.get("why_it_matters", "")
-            link = item.get("link", "")
-            
-            lines.append(f"{i}. {title}")
-            lines.append(f"   Insight: {insight}")
-            lines.append(f"   Por que importa: {why_matters}")
-            if link:
-                lines.append(f"   Link: {link}")
+        # Resumo semanal
+        weekly_summary = segment_data.get("weekly_summary", "")
+        if weekly_summary:
+            lines.append("📅 RESUMO DA SEMANA:")
+            lines.append(weekly_summary)
             lines.append("")
+        
+        # Destaques do segmento
+        items = segment_data.get("items", [])
+        if items:
+            lines.append("⭐ DESTAQUES DA SEMANA:")
+            for i, item in enumerate(items, 1):
+                title = item.get("title", "")
+                insight = item.get("insight", "")
+                why_matters = item.get("why_it_matters", "")
+                link = item.get("link", "")
+                
+                lines.append(f"{i}. {title}")
+                lines.append(f"   Insight: {insight}")
+                lines.append(f"   Por que importa: {why_matters}")
+                if link:
+                    lines.append(f"   Link: {link}")
+                lines.append("")
+        
+        # Links selecionados
+        selected_links = segment_data.get("selected_links", [])
+        if selected_links:
+            lines.append("📰 NOTÍCIAS SELECIONADAS:")
+            for i, link_item in enumerate(selected_links, 1):
+                title = link_item.get("title", "")
+                url = link_item.get("url", "")
+                lines.append(f"{i}. {title}")
+                lines.append(f"   {url}")
+                lines.append("")
     
     # Destaques
     highlights = bulletin.get("highlights", [])

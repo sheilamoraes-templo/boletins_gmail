@@ -293,17 +293,17 @@ class ReadingAgent:
         """Analisa o artigo com IA para gerar insights."""
         try:
             prompt = f"""
-            Analise este artigo e forneça:
+            Analyze this article and provide:
             
-            TÍTULO: {title}
-            CONTEÚDO: {content[:2000]}...
-            DOMÍNIO: {domain}
+            TITLE: {title}
+            CONTENT: {content[:2000]}...
+            DOMAIN: {domain}
             
-            Responda em JSON:
+            Respond in JSON:
             {{
-                "summary": "resumo executivo (200 palavras)",
-                "key_points": ["ponto1", "ponto2", "ponto3"],
-                "sentiment": "positivo/negativo/neutral",
+                "summary": "executive summary (200 words)",
+                "key_points": ["point1", "point2", "point3"],
+                "sentiment": "positive/negative/neutral",
                 "relevance_score": 0.0-1.0
             }}
             """
@@ -313,7 +313,7 @@ class ReadingAgent:
                 "properties": {
                     "summary": {"type": "string"},
                     "key_points": {"type": "array", "items": {"type": "string"}},
-                    "sentiment": {"type": "string", "enum": ["positivo", "negativo", "neutral"]},
+                    "sentiment": {"type": "string", "enum": ["positive", "negative", "neutral"]},
                     "relevance_score": {"type": "number", "minimum": 0, "maximum": 1}
                 }
             })

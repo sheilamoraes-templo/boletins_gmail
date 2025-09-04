@@ -20,10 +20,12 @@ import asyncio
 import logging
 from datetime import datetime
 from dataclasses import dataclass
+from typing import List
 
-from agents.02_segmentation_agent import SegmentationAgent, SegmentationResult
-from typing import Any, Dict, List, Optional
-from agents.04_bulletin_agent import BulletinAgent, BulletinResult
+from agents.collection_agent import CollectionAgent, CollectionResult
+from agents.segmentation_agent import SegmentationAgent, SegmentationResult
+from agents.reading_agent import ReadingAgent, ReadingResult
+from agents.bulletin_agent import BulletinAgent, BulletinResult
 from services.gmail_service import GmailService
 from services.ai_service import AIService
 
@@ -205,24 +207,29 @@ async def test_orchestrator_agent():
     
     print(f"Resultado: {result}")
 
+# ============================================================================
+# TESTE DO AGENT
+# ============================================================================
+
+async def test_orchestrator_agent():
+    """Função de teste para o Orchestrator Agent."""
+    import logging
+    
+    # Configurar logging
+    logging.basicConfig(level=logging.INFO)
+    logger = logging.getLogger(__name__)
+    
+    # Criar serviços (mock para teste)
+    gmail_service = None  # Será implementado
+    ai_service = None    # Será implementado
+    
+    # Criar agent
+    agent = OrchestratorAgent(gmail_service, ai_service, logger)
+    
+    # Testar pipeline
+    result = await agent.run()
+    
+    print(f"Resultado: {result}")
+
 if __name__ == "__main__":
     asyncio.run(test_orchestrator_agent())
-    gmail_service = None  # TODO: injete aqui seu serviço autenticado do Gmail
-    ai_service = AIService(client=None)  # TODO: injete seu cliente OpenRouter
-
-    # 2) Instancie os agentes
-    collection = NewsletterCollectionAgent(gmail_service=gmail_service, ai_service=ai_service)
-    reading = ReadingAgentImproved()
-    segmentation = SegmentationAgent(ai_service=ai_service)
-    bulletin = BulletinAgentImproved(ai_service)
-
-    # 3) Rode o orquestrador final
-    orch = OrchestratorAgentFinal(collection, reading, segmentation, bulletin)
-    result = await orch.run()
-
-    # 4) Exemplo de pós-processamento (imprimir só o sumário executivo)
-    exec_summary = result.get("bulletin", {}).get("executive_summary", "")
-    print("\n==== EXECUTIVE SUMMARY ====\n", exec_summary)
-
-if __name__ == "__main__":
-    asyncio.run(main())

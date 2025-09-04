@@ -49,6 +49,14 @@ class BulletinResult:
     items_processed: int
     errors: List[str]
 
+@dataclass
+class IntelligentBulletin:
+    """Boletim inteligente gerado pela IA."""
+    executive_summary: str
+    segments: Dict[str, Dict[str, Any]]
+    highlights: List[str]
+    metadata: Dict[str, Any]
+
 # ============================================================================
 # AGENT DE BOLETIM
 # ============================================================================
@@ -126,16 +134,23 @@ class BulletinAgent:
         """Gera boletim usando IA."""
         prompt = {
             "task": (
-                "Você é editor de um boletim executivo. Recebe notícias já segmentadas em: \n"
+                "You are the editor of an executive bulletin. You receive news already segmented into: \n"
                 "- rh_gestao_pessoas\n- direito_corporativo\n- marketing_comunicacao_jornalismo.\n\n"
-                "Produza um boletim conciso, claro e acionável."
+                "For each segment, generate:\n"
+                "1. Executive summary (2-4 bullets)\n"
+                "2. Weekly summary that connects all news\n"
+                "3. Highlights with insights (3-5 main news)\n"
+                "4. List of links from all relevant news\n\n"
+                "Produce a concise, clear and actionable bulletin."
             ),
             "guidelines": {
                 "style": "tom objetivo, jornalístico, sem jargões; títulos curtos (máx 12 palavras).",
                 "exec_summary": "3–5 bullets que conectem tendências gerais do dia.",
                 "segment_exec": "2–4 bullets por segmento com leitura executiva.",
+                "weekly_summary": "Resumo semanal que conecta todas as notícias do segmento, mostrando tendências e padrões da semana.",
                 "item_rule": "Para cada item selecionado, gere título curto, 1 linha de insight e 1 linha 'por que importa'.",
                 "selection": "Priorize atualidade, impacto, novidade e convergência temática. Evite redundâncias.",
+                "links_section": "Inclua links de todas as notícias relevantes do segmento, mesmo as que não foram destacadas.",
             },
             "data": compact_data,
         }
@@ -150,6 +165,7 @@ class BulletinAgent:
                         "type": "object",
                         "properties": {
                             "executive_summary": {"type": "string"},
+                            "weekly_summary": {"type": "string"},
                             "items": {
                                 "type": "array",
                                 "items": {
@@ -158,12 +174,24 @@ class BulletinAgent:
                                         "title": {"type": "string"},
                                         "insight": {"type": "string"},
                                         "why_it_matters": {"type": "string"},
+                                        "link": {"type": "string"},
                                     },
                                     "required": ["title", "insight", "why_it_matters"],
                                 },
                             },
+                            "selected_links": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "title": {"type": "string"},
+                                        "url": {"type": "string"},
+                                    },
+                                    "required": ["title", "url"],
+                                },
+                            },
                         },
-                        "required": ["executive_summary", "items"],
+                        "required": ["executive_summary", "weekly_summary", "items", "selected_links"],
                     },
                 },
                 "highlights": {"type": "array", "items": {"type": "string"}},
@@ -174,52 +202,10 @@ class BulletinAgent:
         # Converte prompt para string
         prompt_str = json.dumps(prompt, ensure_ascii=False, indent=2)
         
-        # Chama IA
-        response = await self.ai_service.analyze_json(prompt_str, schema)
-        
-        return response
-
-# ============================================================================
-# TESTE DO AGENT
-# ============================================================================
-
-async def test_bulletin_agent():
-    """Função de teste para o Bulletin Agent."""
-    import logging
-    
-    # Configurar logging
-    logging.basicConfig(level=logging.INFO)
-    logger = logging.getLogger(__name__)
-    
-    # Criar serviço AI (mock para teste)
-    ai_service = None  # Será implementado
-    
-    # Criar agent
-    agent = BulletinAgent(ai_service, logger)
-    
-    # Dados de teste
-    test_items = [
-        {
-            "id": "1",
-            "title": "Nova lei trabalhista impacta empresas",
-            "content": "Texto sobre nova legislação...",
-            "category": "direito_corporativo",
-            "keywords": ["lei", "trabalhista", "empresa"],
-            "sentiment": "neutral",
-            "relevance": 0.8
-        }
-    ]
-    
-    # Testar geração
-    result = await agent.generate_bulletin(test_items)
-    
-    print(f"Resultado: {result}")
-
-if __name__ == "__main__":
-    asyncio.run(test_bulletin_agent())
-
         try:
-            result = await self.ai.analyze_json(json.dumps(prompt, ensure_ascii=False), schema)
+            # Chama IA
+            result = await self.ai_service.analyze_json(prompt_str, schema)
+            return result
         except Exception as e:
             self.logger.exception("Bulletin LLM failure: %s", e)
             # Fallback mínimo
@@ -228,6 +214,3 @@ if __name__ == "__main__":
                 "segments": {k: {"executive_summary": "", "items": []} for k in buckets.keys()},
                 "highlights": [],
             }
-
-        # Pass-through (já validado pela IA via schema)
-        return result
