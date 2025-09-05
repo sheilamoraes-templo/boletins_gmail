@@ -281,6 +281,20 @@ HTML_TEMPLATE = """
             margin-bottom: 4px;
         }
         
+        .link-title-clickable {
+            font-weight: 500;
+            color: #2563EB;
+            text-decoration: none;
+            font-size: 1em;
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        .link-title-clickable:hover {
+            text-decoration: underline;
+            color: #1D4ED8;
+        }
+        
         .link-url {
             color: #2563EB;
             text-decoration: none;
@@ -581,14 +595,15 @@ HTML_TEMPLATE = """
             let html = `
                 <div class="card">
                     <div class="kicker">Boletim - ${segmentTitle}</div>
+                    
                     <div class="exec-summary">
-                        <h3>Resumo Executivo</h3>
+                        <h3>Resumo 1 - Executivo</h3>
                         <div>${segment.executive_summary}</div>
                     </div>
                     
                     <div class="segment">
                         <div class="segment-header">
-                            <div class="segment-title">Resumo Semanal</div>
+                            <div class="segment-title">Resumo 2 - Semanal</div>
                         </div>
                         <div class="segment-content">
                             <div>${segment.weekly_summary}</div>
@@ -596,40 +611,30 @@ HTML_TEMPLATE = """
                     </div>
             `;
             
-            // Itens do boletim
-            if (segment.items && segment.items.length > 0) {
-                html += `
-                    <div class="segment">
-                        <div class="segment-header">
-                            <div class="segment-title">Notícias e Insights</div>
-                        </div>
-                        <div class="segment-content">
-                            ${segment.items.map(item => `
-                                <div class="item">
-                                    <div class="item-title">${item.title}</div>
-                                    <div class="item-insight"><strong>Insight:</strong> ${item.insight}</div>
-                                    <div class="item-why"><strong>Por que importa:</strong> ${item.why_it_matters}</div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-            
-            // Links originais
+            // Links utilizados (sem insights, apenas links clicáveis)
             if (segment.selected_links && segment.selected_links.length > 0) {
                 html += `
                     <div class="links-section">
-                        <div class="kicker">📰 Notícias Utilizadas para Construir o Boletim</div>
-                        ${segment.selected_links.map(link => `
-                            <div class="link-item">
-                                <div class="link-title">${link.title}</div>
-                                <a href="${link.url}" target="_blank" class="link-url">${link.url}</a>
-                                <div class="link-meta">
-                                    📅 Data: ${link.date || 'N/A'} | 📢 Fonte: ${link.source || 'N/A'}
+                        <h3>Notícias Utilizadas</h3>
+                        ${segment.selected_links.map(link => {
+                            // Extrair URL do título se o campo url estiver vazio
+                            let url = link.url;
+                            if (!url || url === '') {
+                                const urlMatch = link.title.match(/https?:\/\/[^\s]+/);
+                                url = urlMatch ? urlMatch[0] : '#';
+                            }
+                            
+                            // Limpar título removendo URLs
+                            let cleanTitle = link.title.replace(/https?:\/\/[^\s]+/g, '').trim();
+                            if (cleanTitle === '') cleanTitle = link.title;
+                            
+                            return `
+                                <div class="link-item">
+                                    <a href="${url}" target="_blank" class="link-title-clickable">${cleanTitle}</a>
+                                    <div class="link-meta">Data: ${link.date || 'N/A'}</div>
                                 </div>
-                            </div>
-                        `).join('')}
+                            `;
+                        }).join('')}
                     </div>
                 `;
             }
