@@ -47,6 +47,7 @@ class BulletinResult:
     processing_time: float
     segments_processed: int
     items_processed: int
+    success: bool
     errors: List[str]
 
 @dataclass
@@ -68,7 +69,7 @@ class BulletinAgent:
         self.ai_service = ai_service
         self.logger = logger
 
-    async def generate_bulletin(self, segmented_items: List[Dict[str, Any]]) -> BulletinResult:
+    def generate_bulletin(self, segmented_items: List[Dict[str, Any]]) -> BulletinResult:
         """Gera boletim a partir de itens segmentados."""
         start_time = datetime.now()
         self.logger.info(f"📋 Iniciando geração de boletim com {len(segmented_items)} itens...")
@@ -95,7 +96,7 @@ class BulletinAgent:
                 ]
 
             # Gera boletim com IA
-            bulletin_data = await self._generate_with_ai(compact)
+            bulletin_data = self._generate_with_ai(compact)
             
             # Cria objeto BulletinOutput
             bulletin_output = BulletinOutput(
@@ -114,6 +115,7 @@ class BulletinAgent:
                 processing_time=processing_time,
                 segments_processed=len(buckets),
                 items_processed=len(segmented_items),
+                success=True,
                 errors=[]
             )
             
@@ -127,10 +129,11 @@ class BulletinAgent:
                 processing_time=0.0,
                 segments_processed=0,
                 items_processed=0,
+                success=False,
                 errors=[str(e)]
             )
 
-    async def _generate_with_ai(self, compact_data: Dict[str, List[Dict]]) -> Dict[str, Any]:
+    def _generate_with_ai(self, compact_data: Dict[str, List[Dict]]) -> Dict[str, Any]:
         """Gera boletim usando IA."""
         prompt = {
             "task": (
@@ -204,13 +207,13 @@ class BulletinAgent:
         
         try:
             # Chama IA
-            result = await self.ai_service.analyze_json(prompt_str, schema)
+            result = self.ai_service.analyze_json(prompt_str, schema)
             return result
         except Exception as e:
             self.logger.exception("Bulletin LLM failure: %s", e)
             # Fallback mínimo
             return {
                 "executive_summary": "Resumo não disponível (fallback).",
-                "segments": {k: {"executive_summary": "", "items": []} for k in buckets.keys()},
+                "segments": {k: {"executive_summary": "", "weekly_summary": "", "items": [], "selected_links": []} for k in compact.keys()},
                 "highlights": [],
             }

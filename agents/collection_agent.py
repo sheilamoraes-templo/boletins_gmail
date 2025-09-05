@@ -454,7 +454,31 @@ class CollectionAgent:
             'unsubscribe', 'unsub', 'opt-out', 'preferences',
             'settings', 'config', 'profile', 'account',
             'privacy', 'terms', 'contact', 'about',
-            'mailto:', 'tel:', 'javascript:'
+            'mailto:', 'tel:', 'javascript:',
+            
+            # Imagens
+            '.png', '.jpg', '.jpeg', '.gif', '.bmp', '.svg', '.webp', '.ico',
+            'cdn-cgi/image', 'media.', 'images?', 'img.',
+            
+            # Redes sociais
+            'facebook.com', 'twitter.com', 'x.com', 'instagram.com',
+            'linkedin.com', 'youtube.com', 'spotify.com', 'tiktok.com',
+            
+            # Email marketing
+            'elink', 'email.mg-', 'substack.com/c/', 'mailchimp.com',
+            'beehiiv.com/c/',
+            
+            # Downloads
+            '.pdf', '.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx',
+            '.zip', '.rar', '.exe', '.dmg',
+            
+            # Vídeos
+            '.mp4', '.avi', '.mov', '.wmv', '.flv', '.webm',
+            'youtube.com/watch', 'vimeo.com',
+            
+            # Áudio
+            '.mp3', '.wav', '.flac', '.aac', '.ogg',
+            'spotify.com/track', 'soundcloud.com'
         ]
         
         url_lower = url.lower()

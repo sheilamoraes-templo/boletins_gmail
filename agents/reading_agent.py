@@ -74,38 +74,31 @@ class ReadingAgent:
         self.max_concurrent = 5
         self.semaphore = asyncio.Semaphore(self.max_concurrent)
     
-    async def read_articles_completely(self, links: List[Dict[str, str]]) -> ReadingResult:
+    def read_articles_completely(self, links: List[Dict[str, str]]) -> ReadingResult:
         """Lê artigos de forma completa e inteligente."""
         start_time = datetime.now()
         self.logger.info(f"📖 Iniciando leitura de {len(links)} artigos...")
         
         try:
-            # Processar artigos com concorrência limitada
-            tasks = []
-            for link in links:
-                task = self._read_single_article(link)
-                tasks.append(task)
-            
-            # Executar todas as tarefas
-            results = await asyncio.gather(*tasks, return_exceptions=True)
-            
-            # Processar resultados
+            # Processar artigos sequencialmente
             articles = []
             errors = []
             successful_reads = 0
             failed_reads = 0
             
-            for result in results:
-                if isinstance(result, Exception):
+            for link in links:
+                try:
+                    result = self._read_single_article(link)
+                    if result:
+                        articles.append(result)
+                        successful_reads += 1
+                        self.logger.info(f"✅ Artigo lido com sucesso: {result.title[:50]}...")
+                    else:
+                        failed_reads += 1
+                except Exception as e:
                     failed_reads += 1
-                    errors.append(str(result))
-                    self.logger.error(f"Erro ao ler artigo: {result}")
-                elif result:
-                    articles.append(result)
-                    successful_reads += 1
-                    self.logger.info(f"✅ Artigo lido com sucesso: {result.title[:50]}...")
-                else:
-                    failed_reads += 1
+                    errors.append(str(e))
+                    self.logger.error(f"Erro ao ler artigo: {e}")
             
             # Calcular métricas
             processing_time = (datetime.now() - start_time).total_seconds()
@@ -136,85 +129,116 @@ class ReadingAgent:
                 errors=[str(e)]
             )
     
-    async def _read_single_article(self, link: Dict[str, str]) -> Optional[ArticleContent]:
+    def _read_single_article(self, link: Dict[str, str]) -> Optional[ArticleContent]:
         """Lê um artigo individual."""
-        async with self.semaphore:
-            try:
-                url = link['url']
-                title = link.get('title', '')
-                domain = link.get('domain', '')
-                
-                self.logger.info(f"📄 Lendo artigo: {title[:50]}...")
-                
-                # Baixar conteúdo da página
-                html_content = await self._download_page(url)
-                if not html_content:
-                    return None
-                
-                # Extrair conteúdo usando diferentes métodos
-                content, extraction_method = await self._extract_content(html_content, url)
-                if not content:
-                    return None
-                
-                # Limitar tamanho do conteúdo
-                if len(content) > self.max_content_length:
-                    content = content[:self.max_content_length] + "..."
-                
-                # Calcular métricas básicas
-                word_count = len(content.split())
-                reading_time = max(1, word_count // 200)  # ~200 palavras por minuto
-                
-                # Analisar com IA
-                summary, key_points, sentiment, relevance_score = await self._analyze_with_ai(
-                    title, content, domain
-                )
-                
-                # Criar objeto ArticleContent
-                article = ArticleContent(
-                    id=f"article_{hash(url)}",
-                    url=url,
-                    title=title,
-                    full_content=content,
-                    summary=summary,
-                    key_points=key_points,
-                    reading_time=reading_time,
-                    word_count=word_count,
-                    sentiment=sentiment,
-                    relevance_score=relevance_score,
-                    extracted_date=datetime.now(),
-                    source_domain=domain,
-                    extraction_method=extraction_method
-                )
-                
-                return article
-                
-            except Exception as e:
-                self.logger.error(f"Erro ao ler artigo {link.get('url', '')}: {e}")
+        try:
+            url = link['url']
+            title = link.get('title', '')
+            domain = link.get('domain', '')
+            
+            self.logger.info(f"📄 Lendo artigo: {title[:50]}...")
+            
+            # Verificar se deve pular o artigo
+            if self._should_skip_article(url, title):
+                self.logger.debug(f"⏭️ Pulando artigo {title} por filtro inteligente.")
                 return None
+            
+            # Baixar conteúdo da página
+            html_content = self._download_page(url)
+            if not html_content:
+                return None
+            
+            # Extrair conteúdo usando diferentes métodos
+            content, extraction_method = self._extract_content(html_content, url)
+            if not content:
+                return None
+            
+            # Limitar tamanho do conteúdo
+            if len(content) > self.max_content_length:
+                content = content[:self.max_content_length] + "..."
+            
+            # Calcular métricas básicas
+            word_count = len(content.split())
+            reading_time = max(1, word_count // 200)  # ~200 palavras por minuto
+            
+            # Analisar com IA
+            summary, key_points, sentiment, relevance_score = self._analyze_with_ai(
+                title, content, domain
+            )
+            
+            # Criar objeto ArticleContent
+            article = ArticleContent(
+                id=f"article_{hash(url)}",
+                url=url,
+                title=title,
+                full_content=content,
+                summary=summary,
+                key_points=key_points,
+                reading_time=reading_time,
+                word_count=word_count,
+                sentiment=sentiment,
+                relevance_score=relevance_score,
+                extracted_date=datetime.now(),
+                source_domain=domain,
+                extraction_method=extraction_method
+            )
+            
+            return article
+            
+        except Exception as e:
+            self.logger.error(f"Erro ao ler artigo {link.get('url', '')}: {e}")
+            return None
     
-    async def _download_page(self, url: str) -> Optional[str]:
+    def _download_page(self, url: str) -> Optional[str]:
         """Baixa o conteúdo HTML de uma página."""
         try:
-            timeout = aiohttp.ClientTimeout(total=self.timeout)
-            async with aiohttp.ClientSession(timeout=timeout) as session:
-                headers = SCRAPING_CONFIG['headers']
-                headers['User-Agent'] = SCRAPING_CONFIG['user_agent']
+            import requests
+            
+            # Headers simplificados
+            headers = {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                'Accept-Language': 'pt-BR,pt;q=0.9,en;q=0.8',
+                'Accept-Encoding': 'gzip, deflate',
+                'Connection': 'keep-alive',
+            }
+            
+            response = requests.get(url, headers=headers, timeout=self.timeout)
+            
+            if response.status_code == 200:
+                # Verificar Content-Type
+                content_type = response.headers.get('content-type', '').lower()
                 
-                async with session.get(url, headers=headers) as response:
-                    if response.status == 200:
-                        return await response.text()
-                    else:
-                        self.logger.warning(f"HTTP {response.status} para {url}")
+                # Pular se não for texto/HTML
+                if not any(text_type in content_type for text_type in ['text/html', 'text/plain', 'application/json']):
+                    self.logger.debug(f"⏭️ Pulando {url} - Content-Type: {content_type}")
+                    return None
+                
+                # Tentar diferentes codificações
+                try:
+                    return response.text
+                except UnicodeDecodeError:
+                    # Tentar com encoding específico
+                    try:
+                        return response.content.decode('latin-1')
+                    except:
+                        self.logger.warning(f"❌ Erro de codificação para {url}")
                         return None
-                        
-        except asyncio.TimeoutError:
+            else:
+                self.logger.warning(f"HTTP {response.status_code} para {url}")
+                return None
+                
+        except requests.exceptions.Timeout:
             self.logger.warning(f"Timeout ao baixar {url}")
+            return None
+        except requests.exceptions.RequestException as e:
+            self.logger.warning(f"Erro de requisição para {url}: {e}")
             return None
         except Exception as e:
             self.logger.error(f"Erro ao baixar {url}: {e}")
             return None
     
-    async def _extract_content(self, html_content: str, url: str) -> tuple[Optional[str], str]:
+    def _extract_content(self, html_content: str, url: str) -> tuple[Optional[str], str]:
         """Extrai conteúdo usando diferentes métodos."""
         methods = SCRAPING_CONFIG['extractors']
         
@@ -289,7 +313,7 @@ class ReadingAgent:
             self.logger.warning(f"Erro no fallback: {e}")
         return None
     
-    async def _analyze_with_ai(self, title: str, content: str, domain: str) -> tuple[str, List[str], str, float]:
+    def _analyze_with_ai(self, title: str, content: str, domain: str) -> tuple[str, List[str], str, float]:
         """Analisa o artigo com IA para gerar insights."""
         try:
             prompt = f"""
@@ -308,7 +332,7 @@ class ReadingAgent:
             }}
             """
             
-            response = await self.ai_service.analyze_json(prompt, {
+            response = self.ai_service.analyze_json(prompt, {
                 "type": "object",
                 "properties": {
                     "summary": {"type": "string"},
@@ -333,6 +357,91 @@ class ReadingAgent:
                 "neutral",
                 0.5
             )
+
+    def _should_skip_article(self, url: str, title: str) -> bool:
+        """Verifica se deve pular um artigo baseado em URL e título."""
+        
+        # Padrões de URLs para pular
+        skip_patterns = [
+            # Imagens
+            r'\.(png|jpg|jpeg|gif|bmp|svg|webp|ico)$',
+            r'cdn-cgi/image',
+            r'media\.',
+            r'images?\.',
+            r'img\.',
+            
+            # Redes sociais
+            r'facebook\.com',
+            r'twitter\.com',
+            r'x\.com',
+            r'instagram\.com',
+            r'linkedin\.com',
+            r'youtube\.com',
+            r'spotify\.com',
+            r'tiktok\.com',
+            
+            # Email marketing
+            r'elink\d+\.',
+            r'email\.mg-',
+            r'substack\.com/c/',
+            r'mailchimp\.com',
+            r'beehiiv\.com/c/',
+            
+            # Links de ação (não artigos)
+            r'unsubscribe',
+            r'preferences',
+            r'settings',
+            r'profile',
+            r'account',
+            r'login',
+            r'signup',
+            r'register',
+            
+            # Links de download
+            r'\.(pdf|doc|docx|xls|xlsx|ppt|pptx|zip|rar|exe|dmg)$',
+            
+            # Links de vídeo
+            r'\.(mp4|avi|mov|wmv|flv|webm)$',
+            r'youtube\.com/watch',
+            r'vimeo\.com',
+            
+            # Links de áudio
+            r'\.(mp3|wav|flac|aac|ogg)$',
+            r'spotify\.com/track',
+            r'soundcloud\.com',
+        ]
+        
+        url_lower = url.lower()
+        title_lower = title.lower()
+        
+        # Verificar padrões de exclusão
+        for pattern in skip_patterns:
+            if re.search(pattern, url_lower, re.IGNORECASE):
+                self.logger.debug(f"⏭️ Pulando {url} - padrão: {pattern}")
+                return True
+        
+        # Verificar títulos que indicam não-artigos
+        skip_titles = [
+            'view image',
+            'spotify',
+            'refer a friend',
+            'unsubscribe',
+            'preferences',
+            'settings',
+            'login',
+            'signup',
+            'download',
+            'play',
+            'watch',
+            'listen'
+        ]
+        
+        for skip_title in skip_titles:
+            if skip_title.lower() in title_lower:
+                self.logger.debug(f"⏭️ Pulando {title} - título: {skip_title}")
+                return True
+        
+        return False
 
 # ============================================================================
 # TESTE DO AGENT

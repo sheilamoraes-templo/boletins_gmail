@@ -20,6 +20,7 @@ Heurística de fallback; contrato estável para o Orchestrator/Bulletin
 import asyncio
 import logging
 import json
+import time
 from dataclasses import dataclass
 from enum import Enum
 from typing import Any, Dict, List, Optional
@@ -150,16 +151,16 @@ class SegmentationAgent:
 
     # --------------- Public API ---------------
 
-    async def segment_content_intelligently(
+    def segment_content_intelligently(
         self, content_items: List[Dict[str, Any]]
     ) -> Dict[str, List[SegmentedContent]]:
-        start = asyncio.get_event_loop().time()
+        start = time.time()
         self.logger.info("🧠 Segmentação iniciando para %d itens", len(content_items))
 
         buckets: Dict[str, List[SegmentedContent]] = {}
 
         for batch in self._chunk(content_items, self.batch_size):
-            results = await self._segment_batch(batch)
+            results = self._segment_batch(batch)
             for seg in results:
                 if not seg:
                     continue
@@ -178,13 +179,13 @@ class SegmentationAgent:
                 for it in items:
                     s += it.confidence_score
             self.segmentation_stats["avg_confidence"] = s / self.segmentation_stats["total_processed"]
-        self.segmentation_stats["processing_time"] = asyncio.get_event_loop().time() - start
+        self.segmentation_stats["processing_time"] = time.time() - start
         self.logger.info("🎯 Segmentação concluída em %.2fs", self.segmentation_stats["processing_time"])
         return buckets
 
     # --------------- Core ---------------
 
-    async def _segment_batch(self, items: List[Dict[str, Any]]) -> List[Optional[SegmentedContent]]:
+    def _segment_batch(self, items: List[Dict[str, Any]]) -> List[Optional[SegmentedContent]]:
         if not items:
             return []
 
@@ -192,7 +193,7 @@ class SegmentationAgent:
         schema = self._json_schema(len(items))
 
         try:
-            data = await self.ai_service.analyze_json(prompt, schema)
+            data = self.ai_service.analyze_json(prompt, schema)
             parsed = data.get("results", [])
         except Exception as e:
             self.logger.exception("AI segmentation falhou; aplicando heurística simplificada: %s", e)
@@ -202,11 +203,11 @@ class SegmentationAgent:
         for raw, original in zip(parsed, items):
             seg = self._coerce_segment(original, raw)
             if seg and seg.confidence_score < self.confidence_threshold:
-                seg = await self._escalate_low_confidence(seg, original)
+                seg = self._escalate_low_confidence(seg, original)
             out.append(seg)
         return out
 
-    async def _escalate_low_confidence(self, seg: SegmentedContent, item: Dict[str, Any]) -> SegmentedContent:
+    def _escalate_low_confidence(self, seg: SegmentedContent, item: Dict[str, Any]) -> SegmentedContent:
         """If low confidence, ask top-2 categories and tie-break with keyword hits."""
         try:
             compact = {
@@ -239,7 +240,7 @@ class SegmentationAgent:
                 "required": ["candidates"],
             }
             payload = json.dumps({"instruction": instruction, "item": compact}, ensure_ascii=False)
-            resp = await self.ai_service.analyze_json(payload, schema)
+            resp = self.ai_service.analyze_json(payload, schema)
             cands = resp.get("candidates", [])
 
             best_cat = seg.category.value

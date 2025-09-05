@@ -87,6 +87,12 @@ def setup_logger(
     
     return logger
 
+def get_logger(name: str = None) -> logging.Logger:
+    """Função conveniente para obter um logger."""
+    if name is None:
+        name = "boletins_gmail"
+    return setup_logger(name)
+
 # ============================================================================
 # LOGGERS ESPECÍFICOS POR MÓDULO
 # ============================================================================

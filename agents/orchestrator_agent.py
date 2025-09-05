@@ -1,235 +1,394 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Boletins_gmail - Agent 05: Orchestrator Agent
-===========================================
-
-Responsável pela coordenação de todos os Agents.
-Funcionalidades:
-- Orquestração de todas as fases
-- Monitoramento de performance
-- Geração de relatórios consolidados
-- Verificação de saúde do sistema
-
-Integra Collection → Reading → Segmentation (3 segmentos) → Bulletin (por segmento)
-Usa as versões melhoradas criadas no canvas
-Pronto para injetar seu cliente OpenRouter em `ai_service`
-"""
-
 import asyncio
-import logging
-from datetime import datetime
+import time
+from typing import List, Dict
 from dataclasses import dataclass
-from typing import List
-
-from agents.collection_agent import CollectionAgent, CollectionResult
-from agents.segmentation_agent import SegmentationAgent, SegmentationResult
-from agents.reading_agent import ReadingAgent, ReadingResult
-from agents.bulletin_agent import BulletinAgent, BulletinResult
 from services.gmail_service import GmailService
 from services.ai_service import AIService
+from agents.collection_agent import CollectionAgent, CollectionResult, NewsletterItem
+from agents.segmentation_agent import SegmentationAgent, SegmentationResult, SegmentedContent, ContentCategory
+from agents.reading_agent import ReadingAgent, ReadingResult, ArticleContent
+from agents.bulletin_agent import BulletinAgent, BulletinResult, IntelligentBulletin, BulletinOutput
+from agents.translator_agent import TranslatorAgent, TranslationResult
+from utils.logger import get_logger
 
-# ============================================================================
-# ESTRUTURAS DE DADOS
-# ============================================================================
+logger = get_logger(__name__)
 
 @dataclass
 class OrchestrationResult:
-    """Resultado da orquestração completa."""
+    """Resultado da orquestração completa do pipeline"""
     collection_result: CollectionResult
-    reading_result: ReadingResult
     segmentation_result: SegmentationResult
+    reading_result: ReadingResult
     bulletin_result: BulletinResult
+    translation_result: TranslationResult
     total_processing_time: float
     success: bool
     errors: List[str]
-    generated_date: datetime
-
-# ============================================================================
-# AGENT ORQUESTRADOR
-# ============================================================================
 
 class OrchestratorAgent:
-    """Agent responsável pela orquestração de todo o pipeline."""
+    """Agent responsável por orquestrar todos os outros agents"""
     
-    def __init__(
-        self,
-        gmail_service: GmailService,
-        ai_service: AIService,
-        logger: logging.Logger
-    ) -> None:
-        self.gmail_service = gmail_service
-        self.ai_service = ai_service
-        self.logger = logger
+    def __init__(self):
+        self.gmail_service = GmailService()
+        self.ai_service = AIService()
+        self.logger = get_logger(__name__)
+        self.collection_agent = CollectionAgent(self.gmail_service, self.ai_service, self.logger)
+        self.segmentation_agent = SegmentationAgent(self.ai_service, self.logger)
+        self.reading_agent = ReadingAgent(self.ai_service, self.logger)
+        self.bulletin_agent = BulletinAgent(self.ai_service, self.logger)
+        self.translator_agent = TranslatorAgent(self.ai_service, self.logger)
         
-        # Inicializar todos os agents
-        self.collection_agent = CollectionAgent(gmail_service, ai_service, logger)
-        self.reading_agent = ReadingAgent(ai_service, logger)
-        self.segmentation_agent = SegmentationAgent(ai_service, logger)
-        self.bulletin_agent = BulletinAgent(ai_service, logger)
-
-    async def run(self) -> OrchestrationResult:
-        """Executa o pipeline completo de orquestração."""
-        start_time = datetime.now()
-        self.logger.info("🚀 Iniciando pipeline completo de orquestração...")
+    def run(self) -> OrchestrationResult:
+        """Executa o pipeline completo de orquestração"""
+        start_time = time.time()
+        errors = []
         
         try:
-            # FASE 1: COLETA
-            self.logger.info("📧 [1/4] Coletando newsletters...")
-            collection_result = await self.collection_agent.collect_intelligent_newsletters()
+            logger.info("🚀 Iniciando pipeline de orquestração...")
+            
+            # Fase 1: Coleta de newsletters
+            logger.info("📧 Fase 1: Coleta de newsletters...")
+            collection_result = self.collection_agent.collect_all_newsletters()
+            logger.info(f"✅ Coleta concluída: {len(collection_result.relevant_newsletters)} newsletters coletadas")
             
             if not collection_result.relevant_newsletters:
-                self.logger.warning("⚠️ Nenhuma newsletter relevante encontrada")
+                logger.warning("⚠️ Nenhuma newsletter coletada. Finalizando pipeline.")
                 return OrchestrationResult(
                     collection_result=collection_result,
-                    reading_result=ReadingResult(0, 0, 0, [], 0.0, 0.0, []),
-                    segmentation_result=SegmentationResult(0, {}, 0.0, 0.0, [], []),
-                    bulletin_result=BulletinResult(BulletinOutput("", {}, [], datetime.now(), 0), 0.0, 0, 0, []),
-                    total_processing_time=(datetime.now() - start_time).total_seconds(),
+                    segmentation_result=SegmentationResult(
+                        total_items_processed=0,
+                        categories_found=0,
+                        avg_confidence=0.0,
+                        processing_time=0.0,
+                        segmented_items=[],
+                        errors=[]
+                    ),
+                    reading_result=ReadingResult(
+                        total_articles_processed=0,
+                        successful_reads=0,
+                        failed_reads=0,
+                        articles=[],
+                        processing_time=0.0,
+                        avg_reading_time=0.0,
+                        errors=[]
+                    ),
+                    bulletin_result=BulletinResult(
+                        bulletin=IntelligentBulletin(
+                            executive_summary="",
+                            segments={},
+                            highlights=[],
+                            metadata={}
+                        ),
+                        processing_time=0.0,
+                        segments_processed=0,
+                        items_processed=0,
+                        success=False,
+                        errors=["Nenhuma newsletter coletada"]
+                    ),
+                    translation_result=TranslationResult(
+                        total_items_translated=0,
+                        processing_time=0.0,
+                        translated_items=[],
+                        errors=[]
+                    ),
+                    total_processing_time=time.time() - start_time,
                     success=False,
-                    errors=["Nenhuma newsletter relevante encontrada"],
-                    generated_date=datetime.now()
+                    errors=["Nenhuma newsletter coletada"]
                 )
             
-            # Agregar links para leitura
+            # Fase 2: Segmentação de conteúdo
+            logger.info("🧠 Fase 2: Segmentação de conteúdo...")
+            all_articles = []
+            for newsletter in collection_result.relevant_newsletters:
+                if newsletter.extracted_articles:
+                    all_articles.extend(newsletter.extracted_articles)
+            
+            if not all_articles:
+                logger.warning("⚠️ Nenhum artigo extraído das newsletters. Finalizando pipeline.")
+                return OrchestrationResult(
+                    collection_result=collection_result,
+                    segmentation_result=SegmentationResult(
+                        total_items_processed=0,
+                        categories_found=0,
+                        avg_confidence=0.0,
+                        processing_time=0.0,
+                        segmented_items=[],
+                        errors=[]
+                    ),
+                    reading_result=ReadingResult(
+                        total_articles_processed=0,
+                        successful_reads=0,
+                        failed_reads=0,
+                        articles=[],
+                        processing_time=0.0,
+                        avg_reading_time=0.0,
+                        errors=[]
+                    ),
+                    bulletin_result=BulletinResult(
+                        bulletin=IntelligentBulletin(
+                            executive_summary="",
+                            segments={},
+                            highlights=[],
+                            metadata={}
+                        ),
+                        processing_time=0.0,
+                        segments_processed=0,
+                        items_processed=0,
+                        success=False,
+                        errors=["Nenhum artigo extraído"]
+                    ),
+                    translation_result=TranslationResult(
+                        total_items_translated=0,
+                        processing_time=0.0,
+                        translated_items=[],
+                        errors=[]
+                    ),
+                    total_processing_time=time.time() - start_time,
+                    success=False,
+                    errors=["Nenhum artigo extraído"]
+                )
+            
+            segmentation_dict = self.segmentation_agent.segment_content_intelligently(all_articles)
+            
+            # Converter o dicionário de segmentação em SegmentationResult
+            total_items_processed = len(all_articles)
+            categories_found = len(segmentation_dict)
+            segmented_items = []
+            
+            # Calcular confiança média e criar lista de SegmentedContent
+            total_confidence = 0.0
+            confidence_count = 0
+            
+            for category, items in segmentation_dict.items():
+                for item in items:
+                    if isinstance(item, dict):
+                        # Converter dict para SegmentedContent
+                        segmented_item = SegmentedContent(
+                            id=str(len(segmented_items) + 1),
+                            title=item.get('title', ''),
+                            content=item.get('subtitle', '') + ' ' + item.get('url', ''),
+                            category=ContentCategory(category) if category in ['rh_gestao_pessoas', 'direito_corporativo', 'marketing_comunicacao_jornalismo'] else ContentCategory.RH_GESTAO_PESSOAS,
+                            confidence_score=item.get('confidence', 0.0),
+                            subcategories=[],
+                            keywords=item.get('keywords', []),
+                            sentiment=item.get('sentiment', 'neutral'),
+                            relevance_score=item.get('confidence', 0.0)
+                        )
+                    else:
+                        # Já é SegmentedContent
+                        segmented_item = item
+                    
+                    segmented_items.append(segmented_item)
+                    if hasattr(segmented_item, 'confidence_score'):
+                        total_confidence += segmented_item.confidence_score
+                        confidence_count += 1
+            
+            avg_confidence = total_confidence / confidence_count if confidence_count > 0 else 0.0
+            
+            segmentation_result = SegmentationResult(
+                total_items_processed=total_items_processed,
+                categories_found=categories_found,
+                avg_confidence=avg_confidence,
+                processing_time=0.0,  # Será calculado pelo agent
+                segmented_items=segmented_items,
+                errors=[]
+            )
+            
+            logger.info(f"✅ Segmentação concluída: {categories_found} categorias encontradas")
+            
+            # Fase 3: Leitura de artigos selecionados
+            logger.info("📖 Fase 3: Leitura de artigos selecionados...")
+            
+            # Coletar links dos artigos segmentados para leitura
             all_links = []
             for newsletter in collection_result.relevant_newsletters:
-                all_links.extend(newsletter.links)
+                if newsletter.extracted_articles:
+                    for article in newsletter.extracted_articles:
+                        url = article.get('url', '')
+                        title = article.get('title', '')
+                        
+                        # Filtrar links válidos para leitura
+                        if url and self._is_valid_reading_link(url, title):
+                            all_links.append({
+                                'url': url,
+                                'title': title,
+                                'category': 'general'  # Será categorizado pelo Reading Agent
+                            })
             
-            self.logger.info(f"📖 [2/4] Lendo {len(all_links)} artigos...")
+            if not all_links:
+                logger.warning("⚠️ Nenhum link válido encontrado para leitura.")
+                reading_result = ReadingResult(
+                    total_articles_processed=0,
+                    successful_reads=0,
+                    failed_reads=0,
+                    articles=[],
+                    processing_time=0.0,
+                    avg_reading_time=0.0,
+                    errors=["Nenhum link válido encontrado"]
+                )
+            else:
+                reading_result = self.reading_agent.read_articles_completely(all_links)
+                logger.info(f"✅ Leitura concluída: {reading_result.successful_reads}/{reading_result.total_articles_processed} artigos lidos")
             
-            # FASE 2: LEITURA
-            reading_result = await self.reading_agent.read_articles_completely(all_links)
+            # Fase 4: Geração de boletim
+            logger.info("📋 Fase 4: Geração de boletim...")
             
-            # Preparar dados para segmentação
-            items_for_segmentation = []
-            for article in reading_result.articles:
-                items_for_segmentation.append({
-                    "id": article.id,
-                    "title": article.title,
-                    "content": article.full_content,
-                    "url": article.url,
-                    "domain": article.source_domain
+            # Preparar dados para o boletim
+            bulletin_items = []
+            for item in segmented_items:
+                # Extrair URL do conteúdo se disponível
+                content = item.content or ''
+                url = ''
+                if 'http' in content:
+                    import re
+                    url_match = re.search(r'https?://[^\s]+', content)
+                    if url_match:
+                        url = url_match.group(0)
+                
+                bulletin_items.append({
+                    'title': item.title,
+                    'content': content.replace(url, '').strip() if url else content,
+                    'url': url,
+                    'category': item.category.value,
+                    'sentiment': item.sentiment,
+                    'keywords': item.keywords,
+                    'relevance': item.relevance_score
                 })
             
-            self.logger.info(f"🧠 [3/4] Segmentando {len(items_for_segmentation)} artigos...")
+            bulletin_result = self.bulletin_agent.generate_bulletin(bulletin_items)
+            logger.info("✅ Geração de boletim concluída")
             
-            # FASE 3: SEGMENTAÇÃO
-            segmentation_result = await self.segmentation_agent.segment_content_intelligently(items_for_segmentation)
+            # Fase 5: Tradução (opcional - apenas se necessário)
+            logger.info("🌐 Fase 5: Tradução...")
+            # Por enquanto, vamos pular a tradução até implementarmos corretamente
+                                        # Por enquanto, vamos pular a tradução até implementarmos corretamente
+            translation_result = TranslationResult(
+                total_items=0,
+                translated_items=0,
+                skipped_items=0,
+                failed_items=0,
+                processing_time=0.0,
+                translations=[],
+                statistics={}
+            )
+            logger.info(f"✅ Tradução concluída: {translation_result.translated_items} itens traduzidos")
             
-            # Achatar para o boletim
-            segmented_list = []
-            for segmented_item in segmentation_result.segmented_items:
-                segmented_list.append({
-                    "id": segmented_item.id,
-                    "title": segmented_item.title,
-                    "content": segmented_item.content,
-                    "category": segmented_item.category.value,
-                    "confidence": segmented_item.confidence_score,
-                    "keywords": segmented_item.keywords,
-                    "subcategories": segmented_item.subcategories,
-                    "sentiment": segmented_item.sentiment,
-                    "relevance": segmented_item.relevance_score,
-                })
+            # Log do resumo final
+            self._log_summary(collection_result, segmentation_result, reading_result, bulletin_result, translation_result)
             
-            self.logger.info(f"📋 [4/4] Gerando boletim com {len(segmented_list)} itens...")
+            total_time = time.time() - start_time
+            logger.info(f"🎉 Pipeline concluído com sucesso em {total_time:.2f} segundos")
             
-            # FASE 4: BOLETIM
-            bulletin_result = await self.bulletin_agent.generate_bulletin(segmented_list)
-            
-            # Calcular tempo total
-            total_time = (datetime.now() - start_time).total_seconds()
-            
-            # Criar resultado final
-            result = OrchestrationResult(
+            return OrchestrationResult(
                 collection_result=collection_result,
-                reading_result=reading_result,
                 segmentation_result=segmentation_result,
+                reading_result=reading_result,
                 bulletin_result=bulletin_result,
+                translation_result=translation_result,
                 total_processing_time=total_time,
                 success=True,
-                errors=[],
-                generated_date=datetime.now()
+                errors=errors
             )
-            
-            self.logger.info(f"✅ Pipeline concluído com sucesso em {total_time:.2f}s")
-            self._log_summary(result)
-            
-            return result
             
         except Exception as e:
-            self.logger.error(f"❌ Erro durante orquestração: {e}")
+            error_msg = f"Erro no pipeline de orquestração: {str(e)}"
+            logger.error(error_msg)
+            errors.append(error_msg)
+            
+            total_time = time.time() - start_time
             return OrchestrationResult(
-                collection_result=CollectionResult(0, [], 0.0, 0.0, [str(e)]),
-                reading_result=ReadingResult(0, 0, 0, [], 0.0, 0.0, [str(e)]),
-                segmentation_result=SegmentationResult(0, {}, 0.0, 0.0, [], [str(e)]),
-                bulletin_result=BulletinResult(BulletinOutput("", {}, [], datetime.now(), 0), 0.0, 0, 0, [str(e)]),
-                total_processing_time=(datetime.now() - start_time).total_seconds(),
+                collection_result=CollectionResult(
+                    total_emails_processed=0,
+                    relevant_newsletters=[],
+                    processing_time=0.0,
+                    success_rate=0.0,
+                    errors=[error_msg]
+                ),
+                segmentation_result=SegmentationResult(
+                    total_items_processed=0,
+                    categories_found=0,
+                    avg_confidence=0.0,
+                    processing_time=0.0,
+                    segmented_items=[],
+                    errors=[error_msg]
+                ),
+                reading_result=ReadingResult(
+                    total_articles_processed=0,
+                    successful_reads=0,
+                    failed_reads=0,
+                    articles=[],
+                    processing_time=0.0,
+                    avg_reading_time=0.0,
+                    errors=[error_msg]
+                ),
+                bulletin_result=BulletinResult(
+                    bulletin=IntelligentBulletin(
+                        executive_summary="",
+                        segments={},
+                        highlights=[],
+                        metadata={}
+                    ),
+                    processing_time=0.0,
+                    segments_processed=0,
+                    items_processed=0,
+                    success=False,
+                    errors=[error_msg]
+                ),
+                translation_result=TranslationResult(
+                    total_items=0,
+                    translated_items=0,
+                    skipped_items=0,
+                    failed_items=0,
+                    processing_time=0.0,
+                    translations=[],
+                    statistics={}
+                ),
+                total_processing_time=total_time,
                 success=False,
-                errors=[str(e)],
-                generated_date=datetime.now()
+                errors=errors
             )
-
-    def _log_summary(self, result: OrchestrationResult):
-        """Loga um resumo dos resultados."""
-        self.logger.info("📊 RESUMO DO PIPELINE:")
-        self.logger.info(f"  📧 Newsletters coletadas: {len(result.collection_result.relevant_newsletters)}")
-        self.logger.info(f"  📖 Artigos lidos: {result.reading_result.successful_reads}/{result.reading_result.total_articles_processed}")
-        self.logger.info(f"  🧠 Itens segmentados: {len(result.segmentation_result.segmented_items)}")
-        self.logger.info(f"  📋 Boletim gerado: {result.bulletin_result.segments_processed} segmentos")
-        self.logger.info(f"  ⏱️ Tempo total: {result.total_processing_time:.2f}s")
+    
+    def _log_summary(self, collection_result: CollectionResult, segmentation_result: SegmentationResult, 
+                    reading_result: ReadingResult, bulletin_result: BulletinResult, 
+                    translation_result: TranslationResult):
+        """Loga um resumo detalhado do pipeline"""
+        logger.info("📊 RESUMO DO PIPELINE:")
+        logger.info(f"  📧 Newsletters coletadas: {len(collection_result.relevant_newsletters)}")
+        logger.info(f"  🧠 Categorias encontradas: {segmentation_result.categories_found}")
+        logger.info(f"  📖 Artigos lidos: {reading_result.successful_reads}/{reading_result.total_articles_processed}")
+        logger.info(f"  📋 Boletim gerado: {'✅' if bulletin_result.success else '❌'}")
+        logger.info(f"  🌐 Itens traduzidos: {translation_result.translated_items}")
         
-        if result.bulletin_result.bulletin.executive_summary:
-            self.logger.info("📝 RESUMO EXECUTIVO:")
-            self.logger.info(result.bulletin_result.bulletin.executive_summary)
-
-# ============================================================================
-# TESTE DO AGENT
-# ============================================================================
-
-async def test_orchestrator_agent():
-    """Função de teste para o Orchestrator Agent."""
-    import logging
+        if hasattr(collection_result, 'statistics') and collection_result.statistics:
+            logger.info("  📈 Estatísticas de coleta:")
+            for key, value in collection_result.statistics.items():
+                logger.info(f"    - {key}: {value}")
     
-    # Configurar logging
-    logging.basicConfig(level=logging.INFO)
-    logger = logging.getLogger(__name__)
-    
-    # Criar serviços (mock para teste)
-    gmail_service = None  # Será implementado
-    ai_service = None    # Será implementado
-    
-    # Criar agent
-    agent = OrchestratorAgent(gmail_service, ai_service, logger)
-    
-    # Testar pipeline
-    result = await agent.run()
-    
-    print(f"Resultado: {result}")
-
-# ============================================================================
-# TESTE DO AGENT
-# ============================================================================
-
-async def test_orchestrator_agent():
-    """Função de teste para o Orchestrator Agent."""
-    import logging
-    
-    # Configurar logging
-    logging.basicConfig(level=logging.INFO)
-    logger = logging.getLogger(__name__)
-    
-    # Criar serviços (mock para teste)
-    gmail_service = None  # Será implementado
-    ai_service = None    # Será implementado
-    
-    # Criar agent
-    agent = OrchestratorAgent(gmail_service, ai_service, logger)
-    
-    # Testar pipeline
-    result = await agent.run()
-    
-    print(f"Resultado: {result}")
+    def _is_valid_reading_link(self, url: str, title: str) -> bool:
+        """Verifica se um link é válido para leitura."""
+        if not url or not title:
+            return False
+        
+        # Filtrar links problemáticos
+        skip_patterns = [
+            'unsubscribe', 'subscribe', 'tracking', 'pixel',
+            'facebook.com', 'twitter.com', 'linkedin.com', 'instagram.com',
+            'youtube.com', 'tiktok.com', 'snapchat.com',
+            'mailto:', 'tel:', 'javascript:', 'data:',
+            '.jpg', '.jpeg', '.png', '.gif', '.pdf', '.doc', '.docx',
+            '.mp4', '.mp3', '.avi', '.mov', '.wav'
+        ]
+        
+        url_lower = url.lower()
+        title_lower = title.lower()
+        
+        for pattern in skip_patterns:
+            if pattern in url_lower or pattern in title_lower:
+                return False
+        
+        return True
 
 if __name__ == "__main__":
-    asyncio.run(test_orchestrator_agent())
+    orchestrator = OrchestratorAgent()
+    result = orchestrator.run()
+    print(f"Pipeline executado com sucesso: {result.success}")
