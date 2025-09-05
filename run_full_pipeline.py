@@ -88,10 +88,40 @@ def main():
             print("⚠️ Nenhum artigo extraído. Encerrando pipeline.")
             return
         
-        # FASE 2: SEGMENTAÇÃO COMPLETA
+        # FASE 2: SEGMENTAÇÃO COMPLETA (com lotes menores)
         print(f"\n🧠 FASE 2: Segmentação de {len(all_articles)} artigos...")
+        print("⚠️ Usando lotes menores para evitar timeout...")
+        
+        # Processar em lotes menores para evitar timeout
+        batch_size = 5  # Reduzir de 12 para 5
+        segmented_buckets = {}
+        total_batches = (len(all_articles) + batch_size - 1) // batch_size
+        
         segmentation_start = time.time()
-        segmented_buckets = segmentation_agent.segment_content_intelligently(all_articles)
+        
+        for i in range(0, len(all_articles), batch_size):
+            batch_num = (i // batch_size) + 1
+            batch = all_articles[i:i + batch_size]
+            
+            print(f"📦 Processando lote {batch_num}/{total_batches} ({len(batch)} artigos)...")
+            batch_start = time.time()
+            
+            try:
+                batch_result = segmentation_agent.segment_content_intelligently(batch)
+                batch_time = time.time() - batch_start
+                
+                # Consolidar resultados
+                for category, items in batch_result.items():
+                    if category not in segmented_buckets:
+                        segmented_buckets[category] = []
+                    segmented_buckets[category].extend(items)
+                
+                print(f"✅ Lote {batch_num} concluído em {batch_time:.2f}s")
+                
+            except Exception as e:
+                print(f"❌ Erro no lote {batch_num}: {e}")
+                continue
+        
         segmentation_time = time.time() - segmentation_start
         
         total_segmented_items = sum(len(items) for items in segmented_buckets.values())
@@ -185,6 +215,7 @@ def main():
             "segments": len(segmented_buckets),
             "articles_read": len(articles_for_reading),
             "reading_success_rate": f"{reading_result.successful_reads}/{reading_result.total_articles_processed}" if reading_result else "N/A",
+            "segmented_data": {},  # Adicionar dados de segmentação
             "phases": {
                 "collection": {"time": collection_time, "items": len(collection_result.relevant_newsletters)},
                 "segmentation": {"time": segmentation_time, "items": total_segmented_items},
@@ -192,6 +223,23 @@ def main():
                 "bulletin": {"time": bulletin_time, "items": len(bulletin_items)}
             }
         }
+        
+        # Converter dados de segmentação para formato serializável
+        for category, items in segmented_buckets.items():
+            result["segmented_data"][category] = []
+            for item in items:
+                result["segmented_data"][category].append({
+                    "id": item.id,
+                    "title": item.title,
+                    "content": item.content,
+                    "category": item.category.value,
+                    "confidence_score": item.confidence_score,
+                    "subcategories": item.subcategories,
+                    "keywords": item.keywords,
+                    "sentiment": item.sentiment,
+                    "relevance_score": item.relevance_score,
+                    "reasoning": getattr(item, 'reasoning', '')
+                })
         
         if bulletin_result and bulletin_result.success:
             result["bulletin"] = {

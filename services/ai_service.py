@@ -73,12 +73,48 @@ class AIService:
         try:
             return json.loads(content)
         except Exception:
-            # crude fallback: find first '{' and last '}'
+            # More robust fallback: try multiple strategies
+            content = content.strip()
+            
+            # Strategy 1: Find first '{' and last '}'
             start = content.find('{')
             end = content.rfind('}')
             if start != -1 and end != -1 and end > start:
-                return json.loads(content[start:end+1])
-            raise
+                try:
+                    return json.loads(content[start:end+1])
+                except Exception:
+                    pass
+            
+            # Strategy 2: Try to find JSON between ```json and ```
+            if '```json' in content:
+                start = content.find('```json') + 7
+                end = content.find('```', start)
+                if end != -1:
+                    try:
+                        return json.loads(content[start:end].strip())
+                    except Exception:
+                        pass
+            
+            # Strategy 3: Try to find JSON between ``` and ```
+            if '```' in content:
+                parts = content.split('```')
+                for part in parts:
+                    part = part.strip()
+                    if part.startswith('{') and part.endswith('}'):
+                        try:
+                            return json.loads(part)
+                        except Exception:
+                            continue
+            
+            # Strategy 4: Try to clean and parse
+            cleaned = content.replace('\n', ' ').replace('\r', ' ')
+            if cleaned.startswith('{') and cleaned.endswith('}'):
+                try:
+                    return json.loads(cleaned)
+                except Exception:
+                    pass
+            
+            raise ValueError(f"Could not extract valid JSON from content: {content[:200]}...")
 
     def _maybe_validate(self, data: dict, schema: dict) -> None:
         if jsonschema is None:

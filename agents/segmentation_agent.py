@@ -195,8 +195,9 @@ class SegmentationAgent:
         try:
             data = self.ai_service.analyze_json(prompt, schema)
             parsed = data.get("results", [])
+            self.logger.debug("✅ IA retornou %d itens de %d solicitados", len(parsed), len(items))
         except Exception as e:
-            self.logger.exception("AI segmentation falhou; aplicando heurística simplificada: %s", e)
+            self.logger.warning("AI segmentation falhou; aplicando heurística simplificada: %s", e)
             parsed = [self._heuristic_segment(x) for x in items]
 
         out: List[Optional[SegmentedContent]] = []
@@ -291,7 +292,7 @@ class SegmentationAgent:
             "properties": {
                 "results": {
                     "type": "array",
-                    "minItems": n,
+                    "minItems": 1,
                     "maxItems": n,
                     "items": {
                         "type": "object",
