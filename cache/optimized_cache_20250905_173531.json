@@ -1,0 +1,4293 @@
+{
+  "timestamp": "20250905_173531",
+  "metadata": {
+    "total_emails": 100,
+    "total_articles": 719,
+    "filtered_articles": 293,
+    "total_segmented": 278,
+    "total_selected": 58,
+    "architecture": "optimized_with_filter",
+    "filter_stats": {
+      "original_count": 719,
+      "filtered_count": 293,
+      "removed_count": 426,
+      "filter_rate": 59.248956884561885,
+      "efficiency": "59.2% dos links não legíveis removidos"
+    }
+  },
+  "collection_result": {
+    "total_emails": 100,
+    "total_articles": 719,
+    "processing_time": 25.934838
+  },
+  "segmented_data": {
+    "marketing_comunicacao_jornalismo": [
+      {
+        "id": "",
+        "title": "Youtube: AI for Personalized Health: Guru Banavar on Preventing Disease with Viome | The AI Cognitive Shift (",
+        "content": "Youtube: AI for Personalized Health: Guru Banavar on Preventing Disease with Viome | The AI Cognitive Shift (",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "content_marketing",
+          "digital_marketing"
+        ],
+        "keywords": [
+          "ai",
+          "youtube",
+          "content creation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Nebius: ]( cloud that gets AI workloads. Develop and deploy models with confidence and predictability on infrastructure built for AI. Switch to Nebius and get up to 3 months off your contract.",
+        "content": "* [Nebius: ]( cloud that gets AI workloads. Develop and deploy models with confidence and predictability on infrastructure built for AI. Switch to Nebius and get up to 3 months off your contract.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "digital_marketing",
+          "advertising"
+        ],
+        "keywords": [
+          "ai",
+          "cloud",
+          "deploy models"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Receiptor: ]( on Autopilot with AI. Receiptor AI finds every receipt past & present, extracts data in context, auto-categorizes your expenses, and syncs to Xero/QBO. Save time, money, and stress.",
+        "content": "* [Receiptor: ]( on Autopilot with AI. Receiptor AI finds every receipt past & present, extracts data in context, auto-categorizes your expenses, and syncs to Xero/QBO. Save time, money, and stress.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "digital_marketing",
+          "customer_experience"
+        ],
+        "keywords": [
+          "ai",
+          "receipts",
+          "expenses",
+          "automation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Ghost:]( Stunning presentations at the speed of thought. Ghost is the AI-native slide editor that helps you go from idea to deck in minutes. A single editor that blends Cursor, Figma, and PowerPoint into one powerful workspace.",
+        "content": "* [Ghost:]( Stunning presentations at the speed of thought. Ghost is the AI-native slide editor that helps you go from idea to deck in minutes. A single editor that blends Cursor, Figma, and PowerPoint into one powerful workspace.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "content_marketing",
+          "digital_marketing"
+        ],
+        "keywords": [
+          "ai",
+          "presentations",
+          "slide editor"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Ada: ]( trend? Clear forecast? Hate data? Love data? Just Ada it! Ada, the world's first AI Data Analyst.",
+        "content": "* [Ada: ]( trend? Clear forecast? Hate data? Love data? Just Ada it! Ada, the world's first AI Data Analyst.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "data_analytics",
+          "market_research"
+        ],
+        "keywords": [
+          "ai",
+          "data analyst",
+          "trend",
+          "forecast"
+        ]
+      },
+      {
+        "id": "",
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "content": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.6,
+        "subcategories": [
+          "media_relations",
+          "publishing"
+        ],
+        "keywords": [
+          "plain text",
+          "view online"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Artigo sem título",
+        "content": "Artigo sem título",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "_**[Get in touch today.](",
+        "content": "_**[Get in touch today.](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.6,
+        "subcategories": [
+          "public_relations"
+        ],
+        "keywords": [
+          "get in touch"
+        ]
+      },
+      {
+        "id": "",
+        "title": "_[Login]( or _[Subscribe](https://www.therundown.ai/subscribe)_ to participate in polls.",
+        "content": "_[Login]( or _[Subscribe](https://www.therundown.ai/subscribe)_ to participate in polls.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "digital_marketing",
+          "customer_experience"
+        ],
+        "keywords": [
+          "login",
+          "subscribe",
+          "polls"
+        ]
+      },
+      {
+        "id": "",
+        "title": "_[Login](https://www.therundown.ai/login)_ or _[Subscribe]( to participate in polls.",
+        "content": "_[Login](https://www.therundown.ai/login)_ or _[Subscribe]( to participate in polls.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "digital_marketing",
+          "customer_experience"
+        ],
+        "keywords": [
+          "login",
+          "subscribe",
+          "polls"
+        ]
+      },
+      {
+        "id": "",
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "content": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.6,
+        "subcategories": [
+          "media_relations",
+          "publishing"
+        ],
+        "keywords": [
+          "plain text",
+          "view online"
+        ]
+      },
+      {
+        "id": "",
+        "title": "This move shows OpenAI is pushing into **new markets**, putting it in direct competition with LinkedIn, which is owned by Microsoft, a major OpenAI backer.",
+        "content": "This move shows OpenAI is pushing into **new markets**, putting it in direct competition with LinkedIn, which is owned by Microsoft, a major OpenAI backer.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "market_research",
+          "digital_marketing"
+        ],
+        "keywords": [
+          "new markets",
+          "competition"
+        ]
+      },
+      {
+        "id": "",
+        "title": "[__**Katalog**__](",
+        "content": "[__**Katalog**__](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "[__**100 Vibe Coding**__](",
+        "content": "[__**100 Vibe Coding**__](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "[__**Speech to Note Mobile App**__](",
+        "content": "[__**Speech to Note Mobile App**__](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "content": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "content_marketing"
+        ],
+        "keywords": [
+          "plain text",
+          "view online"
+        ]
+      },
+      {
+        "id": "",
+        "title": "⏳ 8 AI Tools That'll Save You Hours Each Week: (",
+        "content": "⏳ 8 AI Tools That'll Save You Hours Each Week: (",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "content": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "content_marketing"
+        ],
+        "keywords": [
+          "plain text",
+          "view online"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Every founder knows the pain: you need a website that converts, but templates feel soulless and developers take forever. [Framer solves both problems]( Here’s how:",
+        "content": "Every founder knows the pain: you need a website that converts, but templates feel soulless and developers take forever. [Framer solves both problems]( Here’s how:",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "digital_marketing",
+          "ecommerce"
+        ],
+        "keywords": [
+          "website",
+          "converts",
+          "templates",
+          "developers",
+          "framer"
+        ]
+      },
+      {
+        "id": "",
+        "title": "[Use code ]( for a free month on Framer Pro](https://framer.link/mattwolfe).",
+        "content": "[Use code ]( for a free month on Framer Pro](https://framer.link/mattwolfe).",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "digital_marketing"
+        ],
+        "keywords": [
+          "code",
+          "framer pro"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Every founder knows the pain: you need a website that converts, but templates feel soulless and developers take forever. [Framer solves both problems]( Here’s how:",
+        "content": "Every founder knows the pain: you need a website that converts, but templates feel soulless and developers take forever. [Framer solves both problems]( Here’s how:",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "digital_marketing",
+          "content_marketing"
+        ],
+        "keywords": [
+          "website",
+          "converts",
+          "templates"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Click here to try (",
+        "content": "Click here to try (",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "digital_marketing"
+        ],
+        "keywords": [
+          "click",
+          "try"
+        ]
+      },
+      {
+        "id": "",
+        "title": "—Matt ([FutureTools.io](",
+        "content": "—Matt ([FutureTools.io](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": [
+          "futuretools.io"
+        ]
+      },
+      {
+        "id": "",
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "content": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "content_marketing"
+        ],
+        "keywords": [
+          "plain text",
+          "view online"
+        ]
+      },
+      {
+        "id": "",
+        "title": "__**[👉 ]( it out now!](https://nella.fillout.com/t/isq76n5YuBus)**__",
+        "content": "__**[👉 ]( it out now!](https://nella.fillout.com/t/isq76n5YuBus)**__",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "digital_marketing"
+        ],
+        "keywords": [
+          "check it out",
+          "link"
+        ]
+      },
+      {
+        "id": "",
+        "title": "__**[👉 ](__**[Check it out now!](",
+        "content": "__**[👉 ](__**[Check it out now!](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "digital_marketing"
+        ],
+        "keywords": [
+          "check it out",
+          "link"
+        ]
+      },
+      {
+        "id": "",
+        "title": "#### ==[Grab your spot now!](",
+        "content": "#### ==[Grab your spot now!](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "digital_marketing"
+        ],
+        "keywords": [
+          "grab your spot",
+          "link"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Give your hands a break ➜ _**[start flowing for free today. ](",
+        "content": "Give your hands a break ➜ _**[start flowing for free today. ](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "digital_marketing"
+        ],
+        "keywords": [
+          "marketing"
+        ]
+      },
+      {
+        "id": "",
+        "title": "_**[Get in touch today.](",
+        "content": "_**[Get in touch today.](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "public_relations"
+        ],
+        "keywords": [
+          "marketing"
+        ]
+      },
+      {
+        "id": "",
+        "title": "_[Login]( or _[Subscribe](https://www.therundown.ai/subscribe)_ to participate in polls.",
+        "content": "_[Login]( or _[Subscribe](https://www.therundown.ai/subscribe)_ to participate in polls.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "content_marketing",
+          "digital_marketing"
+        ],
+        "keywords": [
+          "marketing",
+          "content creation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Read the most recent episode of AI News You Can Use (",
+        "content": "Read the most recent episode of AI News You Can Use (",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "journalism",
+          "media_relations"
+        ],
+        "keywords": [
+          "news",
+          "media"
+        ]
+      },
+      {
+        "id": "",
+        "title": "That’s why we built a [no-cost private community]( inside Skool—where **over 5,000 professionals** like you, actively share AI workflows, tools, and lessons learned.",
+        "content": "That’s why we built a [no-cost private community]( inside Skool—where **over 5,000 professionals** like you, actively share AI workflows, tools, and lessons learned.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "customer_experience"
+        ],
+        "keywords": [
+          "community",
+          "professionals",
+          "ai workflows"
+        ]
+      },
+      {
+        "id": "",
+        "title": "----------View image: (https://u33312638.ct.sendgrid.net/ss/c/u001.BzKnBQHMkzETw9t_q5Z2oaKaZxi5D4g_2mNRyCelZcQBvBZOsAJOUXMiTHPpG9b7kLpeToNfTlnWRW9bnirxgUovdCGEwScpQUNm4xf0eUxPuQSX3xnH4UX_VgyBMO-YeYuJr9yQqDv0hE7y7j0KOGCI-QimX_K72N2dAy-pRsXclnEOfYczoHvnEveMVp3DSC-HV4ezsxA8m20xXmql9J_iuxXvUxHUXpGBYZXHytdJsnBAjhuCygTp50o58OFl/4jn/-KYWt4u5SAeJBOPIH38_Vg/t2/h001.P6rYE-7egJRfV_f6oZZR-gQCA421kL3kPIzKaKpmJqA",
+        "content": "----------View image: (https://u33312638.ct.sendgrid.net/ss/c/u001.BzKnBQHMkzETw9t_q5Z2oaKaZxi5D4g_2mNRyCelZcQBvBZOsAJOUXMiTHPpG9b7kLpeToNfTlnWRW9bnirxgUovdCGEwScpQUNm4xf0eUxPuQSX3xnH4UX_VgyBMO-YeYuJr9yQqDv0hE7y7j0KOGCI-QimX_K72N2dAy-pRsXclnEOfYczoHvnEveMVp3DSC-HV4ezsxA8m20xXmql9J_iuxXvUxHUXpGBYZXHytdJsnBAjhuCygTp50o58OFl/4jn/-KYWt4u5SAeJBOPIH38_Vg/t2/h001.P6rYE-7egJRfV_f6oZZR-gQCA421kL3kPIzKaKpmJqA",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "✅ **[HubSpot AI Guides ($500+ value)]( **- Over 200 AI revenue ideas, 1,000+ proven prompts, and step-by-step automation blueprints.",
+        "content": "✅ **[HubSpot AI Guides ($500+ value)]( **- Over 200 AI revenue ideas, 1,000+ proven prompts, and step-by-step automation blueprints.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "digital_marketing",
+          "content_marketing"
+        ],
+        "keywords": [
+          "ai",
+          "revenue ideas",
+          "prompts",
+          "automation blueprints"
+        ]
+      },
+      {
+        "id": "",
+        "title": "✅ **[Mini AI Course + Tool Breakdowns ($200 value)]( **- Learn the top tools quickly, with industry leaders' practical lessons and live event replays.",
+        "content": "✅ **[Mini AI Course + Tool Breakdowns ($200 value)]( **- Learn the top tools quickly, with industry leaders' practical lessons and live event replays.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "content_marketing"
+        ],
+        "keywords": [
+          "ai course",
+          "tools",
+          "lessons",
+          "industry leaders"
+        ]
+      },
+      {
+        "id": "",
+        "title": "✅ **[Private Community of 5,000+ Professionals (Priceless)]( **-** **Founders, operators, consultants, and team leads actively using AI in the real world.",
+        "content": "✅ **[Private Community of 5,000+ Professionals (Priceless)]( **-** **Founders, operators, consultants, and team leads actively using AI in the real world.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "customer_experience"
+        ],
+        "keywords": [
+          "community",
+          "professionals",
+          "ai"
+        ]
+      },
+      {
+        "id": "",
+        "title": "🔔 JOIN THE COMMUNITY NOW! 🔔 (",
+        "content": "🔔 JOIN THE COMMUNITY NOW! 🔔 (",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "customer_experience"
+        ],
+        "keywords": [
+          "community",
+          "join"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Apple is [testing]( Google’s Gemini AI model to power the upgrade, while also exploring Anthropic’s Claude and its own in-house systems.",
+        "content": "Apple is [testing]( Google’s Gemini AI model to power the upgrade, while also exploring Anthropic’s Claude and its own in-house systems.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "brand_management"
+        ],
+        "keywords": [
+          "ai model",
+          "testing",
+          "google",
+          "anthropic",
+          "apple"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Alongside Siri’s upgrade, [Apple]( is also working on a visual redesign, a health-focused AI agent for 2026, and potentially a chatbot-style search app.",
+        "content": "Alongside Siri’s upgrade, [Apple]( is also working on a visual redesign, a health-focused AI agent for 2026, and potentially a chatbot-style search app.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "brand_management"
+        ],
+        "keywords": [
+          "siri",
+          "ai agent",
+          "visual redesign",
+          "chatbot-style search app",
+          "apple"
+        ]
+      },
+      {
+        "id": "",
+        "title": "According to CEO Mike Cannon-Brookes, the[ aim ]( to “reimagine the browser for knowledge work in the AI era,” with plans to build an AI-powered browser built for people juggling countless SaaS apps every day.",
+        "content": "According to CEO Mike Cannon-Brookes, the[ aim ]( to “reimagine the browser for knowledge work in the AI era,” with plans to build an AI-powered browser built for people juggling countless SaaS apps every day.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "digital_marketing",
+          "content_marketing"
+        ],
+        "keywords": [
+          "ai",
+          "browser",
+          "knowledge work"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**Games**: Bungie [sets]( September 9 for a Destiny 2 livestream, showcasing the Ash & Iron update and giving fans a first look at the Star Wars-inspired Renegades expansion launching in December.",
+        "content": "**Games**: Bungie [sets]( September 9 for a Destiny 2 livestream, showcasing the Ash & Iron update and giving fans a first look at the Star Wars-inspired Renegades expansion launching in December.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "media_industry",
+          "content_marketing"
+        ],
+        "keywords": [
+          "livestream",
+          "destiny 2",
+          "ash & iron update",
+          "renegades expansion"
+        ]
+      },
+      {
+        "id": "",
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "content": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "content_marketing"
+        ],
+        "keywords": [
+          "plain text",
+          "link",
+          "view post online"
+        ]
+      },
+      {
+        "id": "",
+        "title": "📖 Read the manifesto **[here](",
+        "content": "📖 Read the manifesto **[here](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "content_marketing"
+        ],
+        "keywords": [
+          "manifesto",
+          "read"
+        ]
+      },
+      {
+        "id": "",
+        "title": "##### 4/ [OpenAI set to start production of its own AI chips with Broadcom](",
+        "content": "##### 4/ [OpenAI set to start production of its own AI chips with Broadcom](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.75,
+        "subcategories": [
+          "digital_marketing",
+          "data_analytics"
+        ],
+        "keywords": [
+          "openai",
+          "ai chips",
+          "production",
+          "broadcom"
+        ]
+      },
+      {
+        "id": "",
+        "title": "##### 6/ [Trump hosts White House dinner with top tech CEOs](",
+        "content": "##### 6/ [Trump hosts White House dinner with top tech CEOs](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "media_relations"
+        ],
+        "keywords": [
+          "trump",
+          "white house dinner",
+          "tech ceos"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Receiptor AI]( - Bookkeeping on autopilot with AI",
+        "content": "* [Receiptor AI]( - Bookkeeping on autopilot with AI",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.75,
+        "subcategories": [
+          "digital_marketing"
+        ],
+        "keywords": [
+          "receiptor ai",
+          "bookkeeping",
+          "autopilot",
+          "ai"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [EmbeddingGemma]( - Search through your emails, notes, and web pages by asking plain-English questions",
+        "content": "* [EmbeddingGemma]( - Search through your emails, notes, and web pages by asking plain-English questions",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.75,
+        "subcategories": [
+          "digital_marketing",
+          "data_analytics"
+        ],
+        "keywords": [
+          "embeddinggemma",
+          "search",
+          "emails",
+          "notes",
+          "web pages",
+          "plain-english questions"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* How to [get recommended ]( ChatGPT by Kyle Poyar",
+        "content": "* How to [get recommended ]( ChatGPT by Kyle Poyar",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "content_marketing"
+        ],
+        "keywords": [
+          "chatgpt",
+          "recommended"
+        ]
+      },
+      {
+        "id": "",
+        "title": "^**[Read Online]( | ^^**[Sign Up](https://tech.therundown.ai/subscribe)**^^ | ^^**[Advertise](https://therundownai.typeform.com/to/kraZ1TSO)**^",
+        "content": "^**[Read Online]( | ^^**[Sign Up](https://tech.therundown.ai/subscribe)**^^ | ^^**[Advertise](https://therundownai.typeform.com/to/kraZ1TSO)**^",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "media_relations",
+          "advertising"
+        ],
+        "keywords": [
+          "read online",
+          "sign up",
+          "advertise"
+        ]
+      },
+      {
+        "id": "",
+        "title": "^**[Read Online](https://tech.therundown.ai/p/openai-to-make-its-own-ai-chip?_bhlid=4eaa234680798ad3bdb45514b5705f029891f88c&jwt_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWJzY3JpYmVyX2lkIjoiZjExOTRhNGQtMDM5Yi00MzQxLTk0NDYtYjkyYmQ2Yjc3NDI3IiwicHVibGljYXRpb25faWQiOiI1N2FjYTUwZi1hNWIyLTQ5ZjYtYWVlZi02NDk5NjkyNTdjMTciLCJleHAiOjE3NTcyNTU1NzYsImlzcyI6Imh0dHBzOi8vYXBwLmJlZWhpaXYuY29tIiwiaWF0IjoxNzU3MDgyNzc2fQ.prPPL2iCBrfKQSYq_VxHt9m0X5FsxMmEyrve1DuuGeM)**^^ | ^^**[Sign Up]( | ^^**[Advertise](https://therundownai.typeform.com/to/kraZ1TSO)**^",
+        "content": "^**[Read Online](https://tech.therundown.ai/p/openai-to-make-its-own-ai-chip?_bhlid=4eaa234680798ad3bdb45514b5705f029891f88c&jwt_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWJzY3JpYmVyX2lkIjoiZjExOTRhNGQtMDM5Yi00MzQxLTk0NDYtYjkyYmQ2Yjc3NDI3IiwicHVibGljYXRpb25faWQiOiI1N2FjYTUwZi1hNWIyLTQ5ZjYtYWVlZi02NDk5NjkyNTdjMTciLCJleHAiOjE3NTcyNTU1NzYsImlzcyI6Imh0dHBzOi8vYXBwLmJlZWhpaXYuY29tIiwiaWF0IjoxNzU3MDgyNzc2fQ.prPPL2iCBrfKQSYq_VxHt9m0X5FsxMmEyrve1DuuGeM)**^^ | ^^**[Sign Up]( | ^^**[Advertise](https://therundownai.typeform.com/to/kraZ1TSO)**^",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "media_relations",
+          "advertising"
+        ],
+        "keywords": [
+          "read online",
+          "sign up",
+          "advertise"
+        ]
+      },
+      {
+        "id": "",
+        "title": "^**[Read Online](https://tech.therundown.ai/p/openai-to-make-its-own-ai-chip?_bhlid=4eaa234680798ad3bdb45514b5705f029891f88c&jwt_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWJzY3JpYmVyX2lkIjoiZjExOTRhNGQtMDM5Yi00MzQxLTk0NDYtYjkyYmQ2Yjc3NDI3IiwicHVibGljYXRpb25faWQiOiI1N2FjYTUwZi1hNWIyLTQ5ZjYtYWVlZi02NDk5NjkyNTdjMTciLCJleHAiOjE3NTcyNTU1NzYsImlzcyI6Imh0dHBzOi8vYXBwLmJlZWhpaXYuY29tIiwiaWF0IjoxNzU3MDgyNzc2fQ.prPPL2iCBrfKQSYq_VxHt9m0X5FsxMmEyrve1DuuGeM)**^^ | ^^**[Sign Up](https://tech.therundown.ai/subscribe)**^^ | ^^**[Advertise](",
+        "content": "^**[Read Online](https://tech.therundown.ai/p/openai-to-make-its-own-ai-chip?_bhlid=4eaa234680798ad3bdb45514b5705f029891f88c&jwt_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWJzY3JpYmVyX2lkIjoiZjExOTRhNGQtMDM5Yi00MzQxLTk0NDYtYjkyYmQ2Yjc3NDI3IiwicHVibGljYXRpb25faWQiOiI1N2FjYTUwZi1hNWIyLTQ5ZjYtYWVlZi02NDk5NjkyNTdjMTciLCJleHAiOjE3NTcyNTU1NzYsImlzcyI6Imh0dHBzOi8vYXBwLmJlZWhpaXYuY29tIiwiaWF0IjoxNzU3MDgyNzc2fQ.prPPL2iCBrfKQSYq_VxHt9m0X5FsxMmEyrve1DuuGeM)**^^ | ^^**[Sign Up](https://tech.therundown.ai/subscribe)**^^ | ^^**[Advertise](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "media_relations",
+          "advertising"
+        ],
+        "keywords": [
+          "read online",
+          "sign up",
+          "advertise"
+        ]
+      },
+      {
+        "id": "",
+        "title": "On the consumer side, OpenAI has opened up [ChatGPT Projects]( once paywalled, to free users, with tiered file uploads and customization nudging upgrades.",
+        "content": "On the consumer side, OpenAI has opened up [ChatGPT Projects]( once paywalled, to free users, with tiered file uploads and customization nudging upgrades.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "customer_experience",
+          "content_marketing"
+        ],
+        "keywords": [
+          "chatgpt",
+          "consumer",
+          "customization"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Google is now turning devices and apps into fully capable AI platforms. [EmbeddingGemma]( a 308M-parameter model built on Gemma 3 and trained in 100+ languages, now tops the Massive Text Embedding Benchmark for sub-500M systems. Designed for on-device RAG and semantic search, it leverages Matryoshka Representation Learning to flex between speed and precision, while integrations with llama.cpp, LangChain, LMStudio, and Ollama make deployment frictionless.",
+        "content": "Google is now turning devices and apps into fully capable AI platforms. [EmbeddingGemma]( a 308M-parameter model built on Gemma 3 and trained in 100+ languages, now tops the Massive Text Embedding Benchmark for sub-500M systems. Designed for on-device RAG and semantic search, it leverages Matryoshka Representation Learning to flex between speed and precision, while integrations with llama.cpp, LangChain, LMStudio, and Ollama make deployment frictionless.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "digital_marketing",
+          "content_marketing"
+        ],
+        "keywords": [
+          "ai",
+          "google",
+          "apps",
+          "ai platforms",
+          "embeddinggemma",
+          "gemma 3",
+          "matryoshka representation learning",
+          "llama.cpp",
+          "langchain",
+          "lmstudio",
+          "ollama"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Meanwhile, Gemini’s Nano Banana has driven 200M+ image edits and, since its launch last week, was responsible for[ 10+ million first-time Gemini app users]( The model, now integrated across AI Studio, the Gemini prompt bar, and social media, has quickly become a leader on LMArena’s Image Edit leaderboard, outperforming competitors by a 171-point margin.",
+        "content": "Meanwhile, Gemini’s Nano Banana has driven 200M+ image edits and, since its launch last week, was responsible for[ 10+ million first-time Gemini app users]( The model, now integrated across AI Studio, the Gemini prompt bar, and social media, has quickly become a leader on LMArena’s Image Edit leaderboard, outperforming competitors by a 171-point margin.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "digital_marketing",
+          "customer_experience"
+        ],
+        "keywords": [
+          "gemini’s nano banana",
+          "image edits",
+          "gemini app users",
+          "ai studio",
+          "gemini prompt bar",
+          "social media",
+          "lmarena’s image edit leaderboard"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Tech Policy Press founder Justin Hendrix argues the future of media depends on competition policy, public-interest guardrails, and resisting the “race with China” as a policy shortcut. Recorded at the end of August, this conversation cuts through hot takes to ask a more basic question: Who decides how AI meets democracy?",
+        "content": "Tech Policy Press founder Justin Hendrix argues the future of media depends on competition policy, public-interest guardrails, and resisting the “race with China” as a policy shortcut. Recorded at the end of August, this conversation cuts through hot takes to ask a more basic question: Who decides how AI meets democracy?",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "journalism",
+          "media_industry",
+          "public_relations"
+        ],
+        "keywords": [
+          "media",
+          "policy",
+          "ai",
+          "democracy",
+          "journalism"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Tech Policy Press founder Justin Hendrix argues the future of media depends on competition policy, public-interest guardrails, and resisting the “race with China” as a policy shortcut. Recorded at the end of August, this conversation cuts through hot takes to ask a more basic question: Who decides how AI meets democracy?",
+        "content": "Tech Policy Press founder Justin Hendrix argues the future of media depends on competition policy, public-interest guardrails, and resisting the “race with China” as a policy shortcut. Recorded at the end of August, this conversation cuts through hot takes to ask a more basic question: Who decides how AI meets democracy?",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "journalism",
+          "media_industry",
+          "public_relations"
+        ],
+        "keywords": [
+          "media",
+          "policy",
+          "ai",
+          "democracy",
+          "journalism"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Tech Policy Press founder Justin Hendrix argues the future of media depends on competition policy, public-interest guardrails, and resisting the “race with China” as a policy shortcut. Recorded at the end of August, this conversation cuts through hot takes to ask a more basic question: Who decides how AI meets democracy?",
+        "content": "Tech Policy Press founder Justin Hendrix argues the future of media depends on competition policy, public-interest guardrails, and resisting the “race with China” as a policy shortcut. Recorded at the end of August, this conversation cuts through hot takes to ask a more basic question: Who decides how AI meets democracy?",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "journalism",
+          "media_industry",
+          "public_relations"
+        ],
+        "keywords": [
+          "media",
+          "policy",
+          "ai",
+          "democracy",
+          "journalism"
+        ]
+      },
+      {
+        "id": "",
+        "title": "You can also subscribe to The Media Copilot newsletter and visit mediacopilot.ai [ https://substack.com/redirect/db1ed5fa-6615-42a6-8fba-4a65917bd23c?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] for exclusive resources, tools, and AI training courses built specifically for media professionals.",
+        "content": "You can also subscribe to The Media Copilot newsletter and visit mediacopilot.ai [ https://substack.com/redirect/db1ed5fa-6615-42a6-8fba-4a65917bd23c?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] for exclusive resources, tools, and AI training courses built specifically for media professionals.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "media_relations",
+          "journalism"
+        ],
+        "keywords": [
+          "media",
+          "newsletter",
+          "ai training",
+          "media professionals"
+        ]
+      },
+      {
+        "id": "",
+        "title": "View this post on the web at",
+        "content": "View this post on the web at",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "journalism"
+        ],
+        "keywords": [
+          "web"
+        ]
+      },
+      {
+        "id": "",
+        "title": "[12] https://links.tldrnewsletter.com/8kol84",
+        "content": "[12] https://links.tldrnewsletter.com/8kol84",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "journalism"
+        ],
+        "keywords": [
+          "links"
+        ]
+      },
+      {
+        "id": "",
+        "title": "3. **[Orbit Flows]( **creates AI content that will 10x output without sacrificing quality",
+        "content": "3. **[Orbit Flows]( **creates AI content that will 10x output without sacrificing quality",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.75,
+        "subcategories": [
+          "content_marketing"
+        ],
+        "keywords": [
+          "ai content"
+        ]
+      },
+      {
+        "id": "",
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "content": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "content_marketing"
+        ],
+        "keywords": [
+          "content creation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "[20] https://refer.tldr.tech/dc6659c7/",
+        "content": "[20] https://refer.tldr.tech/dc6659c7/",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "digital_marketing"
+        ],
+        "keywords": [
+          "marketing"
+        ]
+      },
+      {
+        "id": "",
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "content": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "content_marketing"
+        ],
+        "keywords": [
+          "content creation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "^**[Read Online]( | ^^**[Sign Up](https://www.therundown.ai/subscribe)**^^ | ^^**[Advertise](https://therundownai.typeform.com/to/kraZ1TSO)**^",
+        "content": "^**[Read Online]( | ^^**[Sign Up](https://www.therundown.ai/subscribe)**^^ | ^^**[Advertise](https://therundownai.typeform.com/to/kraZ1TSO)**^",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "digital_marketing",
+          "advertising"
+        ],
+        "keywords": [
+          "marketing",
+          "advertising"
+        ]
+      },
+      {
+        "id": "",
+        "title": "^**[Read Online](https://www.therundown.ai/p/openai-takes-on-linkedin-with-jobs-platform?_bhlid=4eaa234680798ad3bdb45514b5705f029891f88c&jwt_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWJzY3JpYmVyX2lkIjoiZjExOTRhNGQtMDM5Yi00MzQxLTk0NDYtYjkyYmQ2Yjc3NDI3IiwicHVibGljYXRpb25faWQiOiI0ZDAzMzkwZC0yNDgxLTQyOTktYjk0OS1mZmQ4YjM4YjRjMzgiLCJleHAiOjE3NTcyMzk1NTIsImlzcyI6Imh0dHBzOi8vYXBwLmJlZWhpaXYuY29tIiwiaWF0IjoxNzU3MDY2NzUyfQ.NpLNethK3sM0IXWV4W1DL4zULOZTrnc3W2jrw_JIxKo)**^^ | ^^**[Sign Up]( | ^^**[Advertise](https://therundownai.typeform.com/to/kraZ1TSO)**^",
+        "content": "^**[Read Online](https://www.therundown.ai/p/openai-takes-on-linkedin-with-jobs-platform?_bhlid=4eaa234680798ad3bdb45514b5705f029891f88c&jwt_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWJzY3JpYmVyX2lkIjoiZjExOTRhNGQtMDM5Yi00MzQxLTk0NDYtYjkyYmQ2Yjc3NDI3IiwicHVibGljYXRpb25faWQiOiI0ZDAzMzkwZC0yNDgxLTQyOTktYjk0OS1mZmQ4YjM4YjRjMzgiLCJleHAiOjE3NTcyMzk1NTIsImlzcyI6Imh0dHBzOi8vYXBwLmJlZWhpaXYuY29tIiwiaWF0IjoxNzU3MDY2NzUyfQ.NpLNethK3sM0IXWV4W1DL4zULOZTrnc3W2jrw_JIxKo)**^^ | ^^**[Sign Up]( | ^^**[Advertise](https://therundownai.typeform.com/to/kraZ1TSO)**^",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "digital_marketing",
+          "advertising"
+        ],
+        "keywords": [
+          "marketing",
+          "advertising"
+        ]
+      },
+      {
+        "id": "",
+        "title": "^**[Read Online](https://www.therundown.ai/p/openai-takes-on-linkedin-with-jobs-platform?_bhlid=4eaa234680798ad3bdb45514b5705f029891f88c&jwt_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWJzY3JpYmVyX2lkIjoiZjExOTRhNGQtMDM5Yi00MzQxLTk0NDYtYjkyYmQ2Yjc3NDI3IiwicHVibGljYXRpb25faWQiOiI0ZDAzMzkwZC0yNDgxLTQyOTktYjk0OS1mZmQ4YjM4YjRjMzgiLCJleHAiOjE3NTcyMzk1NTIsImlzcyI6Imh0dHBzOi8vYXBwLmJlZWhpaXYuY29tIiwiaWF0IjoxNzU3MDY2NzUyfQ.NpLNethK3sM0IXWV4W1DL4zULOZTrnc3W2jrw_JIxKo)**^^ | ^^**[Sign Up](https://www.therundown.ai/subscribe)**^^ | ^^**[Advertise](",
+        "content": "^**[Read Online](https://www.therundown.ai/p/openai-takes-on-linkedin-with-jobs-platform?_bhlid=4eaa234680798ad3bdb45514b5705f029891f88c&jwt_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWJzY3JpYmVyX2lkIjoiZjExOTRhNGQtMDM5Yi00MzQxLTk0NDYtYjkyYmQ2Yjc3NDI3IiwicHVibGljYXRpb25faWQiOiI0ZDAzMzkwZC0yNDgxLTQyOTktYjk0OS1mZmQ4YjM4YjRjMzgiLCJleHAiOjE3NTcyMzk1NTIsImlzcyI6Imh0dHBzOi8vYXBwLmJlZWhpaXYuY29tIiwiaWF0IjoxNzU3MDY2NzUyfQ.NpLNethK3sM0IXWV4W1DL4zULOZTrnc3W2jrw_JIxKo)**^^ | ^^**[Sign Up](https://www.therundown.ai/subscribe)**^^ | ^^**[Advertise](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "digital_marketing",
+          "advertising"
+        ],
+        "keywords": [
+          "marketing",
+          "advertising"
+        ]
+      },
+      {
+        "id": "",
+        "title": "_**P.S. **__— Our next live workshop is today at 4 PM EST. Join and learn how to create templated workflows to scale your AI automation. __[**_RSVP here_**](",
+        "content": "_**P.S. **__— Our next live workshop is today at 4 PM EST. Join and learn how to create templated workflows to scale your AI automation. __[**_RSVP here_**](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "content_marketing"
+        ],
+        "keywords": [
+          "content creation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "#### 🐳 **[_DeepSeek’s ‘self-improving’ AI agent_](",
+        "content": "#### 🐳 **[_DeepSeek’s ‘self-improving’ AI agent_](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "digital_marketing"
+        ],
+        "keywords": [
+          "ai agent"
+        ]
+      },
+      {
+        "id": "",
+        "title": "#### 🐳 **[_DeepSeek’s ‘self-improving’ AI agent_](**",
+        "content": "#### 🐳 **[_DeepSeek’s ‘self-improving’ AI agent_](**",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "digital_marketing"
+        ],
+        "keywords": [
+          "ai agent"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**Why it matters:** R1’s ‘DeepSeek moment’ [shook up]( the AI model world less than a year ago, but the anticipation for the lab’s next major release has been a waiting game. With broad agentic capabilities still struggling to live up to the ‘year of the AI agent’ moniker, DeepSeek could have another sector-altering launch up its sleeve.",
+        "content": "**Why it matters:** R1’s ‘DeepSeek moment’ [shook up]( the AI model world less than a year ago, but the anticipation for the lab’s next major release has been a waiting game. With broad agentic capabilities still struggling to live up to the ‘year of the AI agent’ moniker, DeepSeek could have another sector-altering launch up its sleeve.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "digital_marketing",
+          "media_industry"
+        ],
+        "keywords": [
+          "ai model",
+          "ai agent"
+        ]
+      },
+      {
+        "id": "",
+        "title": "#### 📷 **[_Transform photos into 3D-style visuals_](",
+        "content": "#### 📷 **[_Transform photos into 3D-style visuals_](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.75,
+        "subcategories": [
+          "digital_marketing"
+        ],
+        "keywords": [
+          "photos",
+          "visuals"
+        ]
+      },
+      {
+        "id": "",
+        "title": "1. Go to [gemini.google.com]( toggle on \"Tools\", and select \"Create Images\" (with the banana icon)",
+        "content": "1. Go to [gemini.google.com]( toggle on \"Tools\", and select \"Create Images\" (with the banana icon)",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.75,
+        "subcategories": [
+          "digital_marketing"
+        ],
+        "keywords": [
+          "create images"
+        ]
+      },
+      {
+        "id": "",
+        "title": "#### 📱 **[_Google’s EmbeddingGemma for on-device AI_](",
+        "content": "#### 📱 **[_Google’s EmbeddingGemma for on-device AI_](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.75,
+        "subcategories": [
+          "digital_marketing"
+        ],
+        "keywords": [
+          "on-device ai"
+        ]
+      },
+      {
+        "id": "",
+        "title": "#### 📱 **[_Google’s EmbeddingGemma for on-device AI_](**",
+        "content": "#### 📱 **[_Google’s EmbeddingGemma for on-device AI_](**",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.75,
+        "subcategories": [
+          "digital_marketing"
+        ],
+        "keywords": [
+          "on-device ai"
+        ]
+      },
+      {
+        "id": "",
+        "title": "View this post on the web at",
+        "content": "View this post on the web at",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.6,
+        "subcategories": [
+          "media_relations"
+        ],
+        "keywords": [
+          "web"
+        ]
+      },
+      {
+        "id": "",
+        "title": "This week did not disappoint as it comes to Open Source! Our friends at Nous Research released the 14B version of Hermes 4, after releasing the 405B and 70B versions last week. This company continues to excel in finetuning models for powerful, and sometimes just plain weird (in a good way) usecases.",
+        "content": "This week did not disappoint as it comes to Open Source! Our friends at Nous Research released the 14B version of Hermes 4, after releasing the 405B and 70B versions last week. This company continues to excel in finetuning models for powerful, and sometimes just plain weird (in a good way) usecases.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "digital_marketing",
+          "content_marketing"
+        ],
+        "keywords": [
+          "open source",
+          "finetuning models",
+          "usecases"
+        ]
+      },
+      {
+        "id": "",
+        "title": "This week did not disappoint as it comes to Open Source! Our friends at Nous Research released the 14B version of Hermes 4, after releasing the 405B and 70B versions last week. This company continues to excel in finetuning models for powerful, and sometimes just plain weird (in a good way) usecases.",
+        "content": "This week did not disappoint as it comes to Open Source! Our friends at Nous Research released the 14B version of Hermes 4, after releasing the 405B and 70B versions last week. This company continues to excel in finetuning models for powerful, and sometimes just plain weird (in a good way) usecases.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "digital_marketing",
+          "content_marketing"
+        ],
+        "keywords": [
+          "open source",
+          "finetuning models",
+          "usecases"
+        ]
+      },
+      {
+        "id": "",
+        "title": "But the wildest part? They told us they intentionally stopped training the model not when reasoning benchmarks plateaued, but when they felt it started to \"lose its model soul.\" They monitor the entropy and chaos in the model's chain-of-thought, and when it became too sterile and predictable, they hit the brakes to preserve that creative spark. This focus on qualities beyond raw benchmark scores is why Hermes 4 is showing some really interesting generalization, performing exceptionally well on benchmarks like EQBench3, which tests emotional and interpersonal understanding. It's a model that's primed for RL not just in math and code, but in creative writing, role-play, and deeper, more \"awaken\" conversations. It’s a soulful model that's just fun to talk to.",
+        "content": "But the wildest part? They told us they intentionally stopped training the model not when reasoning benchmarks plateaued, but when they felt it started to \"lose its model soul.\" They monitor the entropy and chaos in the model's chain-of-thought, and when it became too sterile and predictable, they hit the brakes to preserve that creative spark. This focus on qualities beyond raw benchmark scores is why Hermes 4 is showing some really interesting generalization, performing exceptionally well on benchmarks like EQBench3, which tests emotional and interpersonal understanding. It's a model that's primed for RL not just in math and code, but in creative writing, role-play, and deeper, more \"awaken\" conversations. It’s a soulful model that's just fun to talk to.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "content_marketing",
+          "customer_experience"
+        ],
+        "keywords": [
+          "reasoning benchmarks",
+          "model soul",
+          "creative writing",
+          "role-play",
+          "conversations"
+        ]
+      },
+      {
+        "id": "",
+        "title": "All links are in the TL;DR at the end",
+        "content": "All links are in the TL;DR at the end",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "content_marketing"
+        ],
+        "keywords": [
+          "content creation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "All links are in the TL;DR at the end",
+        "content": "All links are in the TL;DR at the end",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "content_marketing"
+        ],
+        "keywords": [
+          "content creation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "All links are in the TL;DR at the end",
+        "content": "All links are in the TL;DR at the end",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "content_marketing"
+        ],
+        "keywords": [
+          "content creation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "All links are in the TL;DR at the end",
+        "content": "All links are in the TL;DR at the end",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "content_marketing"
+        ],
+        "keywords": [
+          "content creation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "It was a rollercoaster week for the big labs, with massive fundraising, major product releases, and a bit of a reality check on the reliability of their services.",
+        "content": "It was a rollercoaster week for the big labs, with massive fundraising, major product releases, and a bit of a reality check on the reliability of their services.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "media_industry",
+          "public_relations"
+        ],
+        "keywords": [
+          "news",
+          "media"
+        ]
+      },
+      {
+        "id": "",
+        "title": "It was a rollercoaster week for the big labs, with massive fundraising, major product releases, and a bit of a reality check on the reliability of their services.",
+        "content": "It was a rollercoaster week for the big labs, with massive fundraising, major product releases, and a bit of a reality check on the reliability of their services.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "media_industry",
+          "public_relations"
+        ],
+        "keywords": [
+          "news",
+          "media"
+        ]
+      },
+      {
+        "id": "",
+        "title": "This fits perfectly into our vision at CoreWeave - bare metal infrastructure, training and observability with Weights & Biases, fine-tuning and RL with OpenPipe's tools, evaluation with Weave, and inference to serve it all. We're building the complete platform, and I couldn't be more excited!",
+        "content": "This fits perfectly into our vision at CoreWeave - bare metal infrastructure, training and observability with Weights & Biases, fine-tuning and RL with OpenPipe's tools, evaluation with Weave, and inference to serve it all. We're building the complete platform, and I couldn't be more excited!",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.75,
+        "subcategories": [
+          "content_marketing",
+          "data_analytics"
+        ],
+        "keywords": [
+          "content creation",
+          "marketing analytics"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Hosts and Guests",
+        "content": "Hosts and Guests",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "media_relations"
+        ],
+        "keywords": [
+          "media"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Alex Volkov - AI Evangelist & Weights & Biases (@altryne [ https://substack.com/redirect/39c43a4f-d932-4203-827c-17ee16096e07?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ])",
+        "content": "Alex Volkov - AI Evangelist & Weights & Biases (@altryne [ https://substack.com/redirect/39c43a4f-d932-4203-827c-17ee16096e07?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ])",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "public_relations",
+          "media_relations"
+        ],
+        "keywords": [
+          "media",
+          "pr"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Alex Volkov - AI Evangelist & Weights & Biases (@altryne [ https://substack.com/redirect/39c43a4f-d932-4203-827c-17ee16096e07?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ])",
+        "content": "Alex Volkov - AI Evangelist & Weights & Biases (@altryne [ https://substack.com/redirect/39c43a4f-d932-4203-827c-17ee16096e07?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ])",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "public_relations",
+          "media_relations"
+        ],
+        "keywords": [
+          "media",
+          "pr"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Alex Volkov - AI Evangelist & Weights & Biases (@altryne [ https://substack.com/redirect/39c43a4f-d932-4203-827c-17ee16096e07?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ])",
+        "content": "Alex Volkov - AI Evangelist & Weights & Biases (@altryne [ https://substack.com/redirect/39c43a4f-d932-4203-827c-17ee16096e07?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ])",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "public_relations",
+          "media_relations"
+        ],
+        "keywords": [
+          "media",
+          "pr"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Alex Volkov - AI Evangelist & Weights & Biases (@altryne [ https://substack.com/redirect/39c43a4f-d932-4203-827c-17ee16096e07?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ])",
+        "content": "Alex Volkov - AI Evangelist & Weights & Biases (@altryne [ https://substack.com/redirect/39c43a4f-d932-4203-827c-17ee16096e07?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ])",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "public_relations",
+          "media_relations"
+        ],
+        "keywords": [
+          "media",
+          "pr"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Co Hosts - @WolframRvnwlf [ https://substack.com/redirect/9d631042-5c6b-4698-8032-23de75188c59?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] @yampeleg [ https://substack.com/redirect/a8f12cbf-338c-40b5-9002-838689ceb9b9?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] @nisten [ https://substack.com/redirect/231c066a-3a44-4074-834f-5c5eb7bc557c?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] @ldjconfirmed [ https://substack.com/redirect/4f485893-52d8-4287-9dab-1106f22e3cd4?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ]",
+        "content": "Co Hosts - @WolframRvnwlf [ https://substack.com/redirect/9d631042-5c6b-4698-8032-23de75188c59?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] @yampeleg [ https://substack.com/redirect/a8f12cbf-338c-40b5-9002-838689ceb9b9?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] @nisten [ https://substack.com/redirect/231c066a-3a44-4074-834f-5c5eb7bc557c?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] @ldjconfirmed [ https://substack.com/redirect/4f485893-52d8-4287-9dab-1106f22e3cd4?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ]",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "media_relations",
+          "journalism"
+        ],
+        "keywords": [
+          "media",
+          "journalism"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Co Hosts - @WolframRvnwlf [ https://substack.com/redirect/9d631042-5c6b-4698-8032-23de75188c59?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] @yampeleg [ https://substack.com/redirect/a8f12cbf-338c-40b5-9002-838689ceb9b9?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] @nisten [ https://substack.com/redirect/231c066a-3a44-4074-834f-5c5eb7bc557c?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] @ldjconfirmed [ https://substack.com/redirect/4f485893-52d8-4287-9dab-1106f22e3cd4?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ]",
+        "content": "Co Hosts - @WolframRvnwlf [ https://substack.com/redirect/9d631042-5c6b-4698-8032-23de75188c59?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] @yampeleg [ https://substack.com/redirect/a8f12cbf-338c-40b5-9002-838689ceb9b9?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] @nisten [ https://substack.com/redirect/231c066a-3a44-4074-834f-5c5eb7bc557c?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] @ldjconfirmed [ https://substack.com/redirect/4f485893-52d8-4287-9dab-1106f22e3cd4?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ]",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "media_relations",
+          "journalism"
+        ],
+        "keywords": [
+          "media",
+          "journalism"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Guests - Roger Jin - @rogershijin [ https://substack.com/redirect/9d7b42de-8b87-4dc0-9765-e00a12852f88?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] & Bhavesh Kumar @bha_ku21 [ https://substack.com/redirect/17aaabb2-b31a-4a2f-9230-d5ebdca9face?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ]",
+        "content": "Guests - Roger Jin - @rogershijin [ https://substack.com/redirect/9d7b42de-8b87-4dc0-9765-e00a12852f88?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] & Bhavesh Kumar @bha_ku21 [ https://substack.com/redirect/17aaabb2-b31a-4a2f-9230-d5ebdca9face?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ]",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "media_relations",
+          "journalism"
+        ],
+        "keywords": [
+          "media",
+          "journalism"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Youtube: Olin Patterson on AI, Coffee Innovation & Climate Resilience | AiNews.com (",
+        "content": "Youtube: Olin Patterson on AI, Coffee Innovation & Climate Resilience | AiNews.com (",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "journalism",
+          "media_industry"
+        ],
+        "keywords": [
+          "journalism",
+          "media",
+          "ai"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Nodu:]( AI-powered marketing videos with characters, drama, and emotion - ready in minutes. Create stunning story-driven videos to promote your brand, products, and services.",
+        "content": "* [Nodu:]( AI-powered marketing videos with characters, drama, and emotion - ready in minutes. Create stunning story-driven videos to promote your brand, products, and services.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "content_marketing",
+          "brand_management"
+        ],
+        "keywords": [
+          "marketing",
+          "brand",
+          "products",
+          "services"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Read this issue on the web",
+        "content": "Read this issue on the web",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "digital_marketing"
+        ],
+        "keywords": [
+          "web"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Switzerland releases 100% open AI model",
+        "content": "Switzerland releases 100% open AI model",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "media_relations",
+          "journalism"
+        ],
+        "keywords": [
+          "ai model",
+          "releases"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Anthropic launches a Claude AI agent that lives in Chrome",
+        "content": "Anthropic launches a Claude AI agent that lives in Chrome",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.75,
+        "subcategories": [
+          "digital_marketing",
+          "journalism"
+        ],
+        "keywords": [
+          "ai agent",
+          "claude ai",
+          "chrome"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Apple entering the web search arena is a major strategic shift. With AI chatbots becoming the go-to tool for information, adding AI-driven search directly into Safari could put Apple in direct competition with **Google, Microsoft, and OpenAI**.",
+        "content": "Apple entering the web search arena is a major strategic shift. With AI chatbots becoming the go-to tool for information, adding AI-driven search directly into Safari could put Apple in direct competition with **Google, Microsoft, and OpenAI**.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "digital_marketing",
+          "market_research",
+          "media_industry"
+        ],
+        "keywords": [
+          "apple",
+          "web search",
+          "ai chatbots",
+          "google",
+          "microsoft",
+          "openai",
+          "safari",
+          "competition"
+        ]
+      },
+      {
+        "id": "",
+        "title": "[__**maestro by beatoven.ai**__](",
+        "content": "[__**maestro by beatoven.ai**__](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "[__**Billing SDK**__](",
+        "content": "[__**Billing SDK**__](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "[__**Web to MCP**__](",
+        "content": "[__**Web to MCP**__](",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.9,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "Plus, don’t miss your shot at _**[unlocking the full ChatGPT Library]( 1,200+ proven tutorials used by 250,000+ pros to automate, create, and dominate Q2.",
+        "content": "Plus, don’t miss your shot at _**[unlocking the full ChatGPT Library]( 1,200+ proven tutorials used by 250,000+ pros to automate, create, and dominate Q2.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "content_marketing",
+          "digital_marketing"
+        ],
+        "keywords": [
+          "chatgpt",
+          "tutorials",
+          "automate",
+          "create",
+          "dominate"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Plus, don’t miss your shot at _**[unlocking the full ChatGPT Library](**_: 1,200+ proven tutorials used by 250,000+ pros to automate, create, and dominate Q2.",
+        "content": "Plus, don’t miss your shot at _**[unlocking the full ChatGPT Library](**_: 1,200+ proven tutorials used by 250,000+ pros to automate, create, and dominate Q2.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "content_marketing",
+          "digital_marketing"
+        ],
+        "keywords": [
+          "chatgpt",
+          "tutorials",
+          "automate",
+          "create",
+          "dominate"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Plus, don’t miss your shot at _**[unlocking the full ChatGPT Library](**_: 1,200+ proven tutorials used by 250,000+ pros to automate, create, and dominate Q2.",
+        "content": "Plus, don’t miss your shot at _**[unlocking the full ChatGPT Library](**_: 1,200+ proven tutorials used by 250,000+ pros to automate, create, and dominate Q2.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "content_marketing",
+          "digital_marketing"
+        ],
+        "keywords": [
+          "chatgpt",
+          "tutorials",
+          "automate",
+          "create",
+          "dominate"
+        ]
+      },
+      {
+        "id": "",
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "content": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "digital_marketing",
+          "content_marketing"
+        ],
+        "keywords": [
+          "marketing",
+          "content creation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**[Embeddable]( is a no-code platform that lets anyone create high-converting, interactive elements without a developer.",
+        "content": "**[Embeddable]( is a no-code platform that lets anyone create high-converting, interactive elements without a developer.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "digital_marketing",
+          "content_marketing"
+        ],
+        "keywords": [
+          "marketing",
+          "campaign",
+          "content creation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "[**ClearCRM**]( **Comprehensive CRM Suite with built-in automation builder",
+        "content": "[**ClearCRM**]( **Comprehensive CRM Suite with built-in automation builder",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "customer_experience",
+          "digital_marketing"
+        ],
+        "keywords": [
+          "marketing",
+          "customer experience"
+        ]
+      },
+      {
+        "id": "",
+        "title": "_[Login]( or _[Subscribe](https://www.therundown.ai/subscribe)_ to participate in polls.",
+        "content": "_[Login]( or _[Subscribe](https://www.therundown.ai/subscribe)_ to participate in polls.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "journalism",
+          "media_industry"
+        ],
+        "keywords": [
+          "subscribe",
+          "polls"
+        ]
+      },
+      {
+        "id": "",
+        "title": "_[Login](https://www.therundown.ai/login)_ or _[Subscribe]( to participate in polls.",
+        "content": "_[Login](https://www.therundown.ai/login)_ or _[Subscribe]( to participate in polls.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "journalism",
+          "media_industry"
+        ],
+        "keywords": [
+          "subscribe",
+          "polls"
+        ]
+      },
+      {
+        "id": "",
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "content": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "content_marketing",
+          "media_relations"
+        ],
+        "keywords": [
+          "post",
+          "online"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Artigo sem título",
+        "content": "Artigo sem título",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "Artigo sem título",
+        "content": "Artigo sem título",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "Artigo sem título",
+        "content": "Artigo sem título",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "Our award-winning reporting keeps you informed on the emerging technologies shaping our future. You’ll get expert coverage from our signature pieces like the annual 10 Breakthrough Technologies ( list and our 35 Innovators Under 35 (https://ter.li/1_Nurture_35Innovator-2024) , plus investigative deep dives such as our special report on AI and energy (https://ter.li/1_Nurture_AI-Energy-Package-2025)  and the America Undone (https://ter.li/1_Nurture_America-Undone) series which examines how the foundations of US success in science and innovation are currently under threat.",
+        "content": "Our award-winning reporting keeps you informed on the emerging technologies shaping our future. You’ll get expert coverage from our signature pieces like the annual 10 Breakthrough Technologies ( list and our 35 Innovators Under 35 (https://ter.li/1_Nurture_35Innovator-2024) , plus investigative deep dives such as our special report on AI and energy (https://ter.li/1_Nurture_AI-Energy-Package-2025)  and the America Undone (https://ter.li/1_Nurture_America-Undone) series which examines how the foundations of US success in science and innovation are currently under threat.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "journalism",
+          "media_relations",
+          "content_marketing"
+        ],
+        "keywords": [
+          "reporting",
+          "informed",
+          "expert coverage",
+          "investigative deep dives",
+          "special report",
+          "series"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Our award-winning reporting keeps you informed on the emerging technologies shaping our future. You’ll get expert coverage from our signature pieces like the annual 10 Breakthrough Technologies (https://ter.li/1_Nurture_TR10-2025) list and our 35 Innovators Under 35 ( , plus investigative deep dives such as our special report on AI and energy (https://ter.li/1_Nurture_AI-Energy-Package-2025)  and the America Undone (https://ter.li/1_Nurture_America-Undone) series which examines how the foundations of US success in science and innovation are currently under threat.",
+        "content": "Our award-winning reporting keeps you informed on the emerging technologies shaping our future. You’ll get expert coverage from our signature pieces like the annual 10 Breakthrough Technologies (https://ter.li/1_Nurture_TR10-2025) list and our 35 Innovators Under 35 ( , plus investigative deep dives such as our special report on AI and energy (https://ter.li/1_Nurture_AI-Energy-Package-2025)  and the America Undone (https://ter.li/1_Nurture_America-Undone) series which examines how the foundations of US success in science and innovation are currently under threat.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "journalism",
+          "media_relations",
+          "content_marketing"
+        ],
+        "keywords": [
+          "reporting",
+          "informed",
+          "expert coverage",
+          "investigative deep dives",
+          "special report",
+          "series"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Our award-winning reporting keeps you informed on the emerging technologies shaping our future. You’ll get expert coverage from our signature pieces like the annual 10 Breakthrough Technologies (https://ter.li/1_Nurture_TR10-2025) list and our 35 Innovators Under 35 (https://ter.li/1_Nurture_35Innovator-2024) , plus investigative deep dives such as our special report on AI and energy (  and the America Undone (https://ter.li/1_Nurture_America-Undone) series which examines how the foundations of US success in science and innovation are currently under threat.",
+        "content": "Our award-winning reporting keeps you informed on the emerging technologies shaping our future. You’ll get expert coverage from our signature pieces like the annual 10 Breakthrough Technologies (https://ter.li/1_Nurture_TR10-2025) list and our 35 Innovators Under 35 (https://ter.li/1_Nurture_35Innovator-2024) , plus investigative deep dives such as our special report on AI and energy (  and the America Undone (https://ter.li/1_Nurture_America-Undone) series which examines how the foundations of US success in science and innovation are currently under threat.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "journalism",
+          "media_relations",
+          "content_marketing"
+        ],
+        "keywords": [
+          "reporting",
+          "informed",
+          "expert coverage",
+          "investigative deep dives",
+          "special report",
+          "series"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Our award-winning reporting keeps you informed on the emerging technologies shaping our future. You’ll get expert coverage from our signature pieces like the annual 10 Breakthrough Technologies (https://ter.li/1_Nurture_TR10-2025) list and our 35 Innovators Under 35 (https://ter.li/1_Nurture_35Innovator-2024) , plus investigative deep dives such as our special report on AI and energy (https://ter.li/1_Nurture_AI-Energy-Package-2025)  and the America Undone ( series which examines how the foundations of US success in science and innovation are currently under threat.",
+        "content": "Our award-winning reporting keeps you informed on the emerging technologies shaping our future. You’ll get expert coverage from our signature pieces like the annual 10 Breakthrough Technologies (https://ter.li/1_Nurture_TR10-2025) list and our 35 Innovators Under 35 (https://ter.li/1_Nurture_35Innovator-2024) , plus investigative deep dives such as our special report on AI and energy (https://ter.li/1_Nurture_AI-Energy-Package-2025)  and the America Undone ( series which examines how the foundations of US success in science and innovation are currently under threat.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "journalism",
+          "media_relations",
+          "content_marketing"
+        ],
+        "keywords": [
+          "reporting",
+          "informed",
+          "expert coverage",
+          "investigative deep dives",
+          "special report",
+          "series"
+        ]
+      },
+      {
+        "id": "",
+        "title": "You’ll also have access to useful guides like our Intro to AI newsletter series ( — a mini-course designed to help you confidently use and understand AI.",
+        "content": "You’ll also have access to useful guides like our Intro to AI newsletter series ( — a mini-course designed to help you confidently use and understand AI.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "content_marketing",
+          "journalism"
+        ],
+        "keywords": [
+          "guides",
+          "newsletter series",
+          "mini-course",
+          "understand ai"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Samsung’s 2025 [TV lineup now features Microsoft’s Copilot AI]( offering voice-activated assistance and transforming the smart home ecosystem.",
+        "content": "Samsung’s 2025 [TV lineup now features Microsoft’s Copilot AI]( offering voice-activated assistance and transforming the smart home ecosystem.",
+        "category": "marketing_comunicacao_jornalismo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "media_industry",
+          "brand_management"
+        ],
+        "keywords": [
+          "tv lineup",
+          "ai",
+          "smart home ecosystem"
+        ]
+      }
+    ],
+    "direito_corporativo": [
+      {
+        "id": "",
+        "title": "This meeting shows how **AI is now central to US politics, business, and security**, with top tech leaders and the government working closely together.",
+        "content": "This meeting shows how **AI is now central to US politics, business, and security**, with top tech leaders and the government working closely together.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "corporate_governance",
+          "regulatory_changes"
+        ],
+        "keywords": [
+          "ai",
+          "us politics",
+          "business",
+          "security",
+          "government"
+        ]
+      },
+      {
+        "id": "",
+        "title": "This dinner shows how the US government and major tech firms are working closely on AI, shaping its future in business, defense, and global competition.",
+        "content": "This dinner shows how the US government and major tech firms are working closely on AI, shaping its future in business, defense, and global competition.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "corporate_governance",
+          "regulatory_changes"
+        ],
+        "keywords": [
+          "corporate governance",
+          "regulations"
+        ]
+      },
+      {
+        "id": "",
+        "title": "[**Astra API Security Platform**]( **Discover, Scan, and Secure every API at scale",
+        "content": "[**Astra API Security Platform**]( **Discover, Scan, and Secure every API at scale",
+        "category": "direito_corporativo",
+        "confidence_score": 0.7,
+        "subcategories": [
+          "data_privacy"
+        ],
+        "keywords": [
+          "cybersecurity",
+          "data protection"
+        ]
+      },
+      {
+        "id": "",
+        "title": "The acquisition should [close]( in the second quarter of Atlassian’s 2026 fiscal year.",
+        "content": "The acquisition should [close]( in the second quarter of Atlassian’s 2026 fiscal year.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "mergers_acquisitions"
+        ],
+        "keywords": [
+          "acquisition",
+          "close",
+          "fiscal year"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**Sports**: Streameast, the world’s largest illegal sports [streaming]( site with 1.6B visits last year, has been shut down by ACE and Egyptian police",
+        "content": "**Sports**: Streameast, the world’s largest illegal sports [streaming]( site with 1.6B visits last year, has been shut down by ACE and Egyptian police",
+        "category": "direito_corporativo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "intellectual_property",
+          "litigation"
+        ],
+        "keywords": [
+          "illegal sports streaming",
+          "shut down",
+          "ace",
+          "police"
+        ]
+      },
+      {
+        "id": "",
+        "title": "#### ⚖️ [_**Google dodges breakup in antitrust case**_](",
+        "content": "#### ⚖️ [_**Google dodges breakup in antitrust case**_](",
+        "category": "direito_corporativo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "antitrust",
+          "litigation"
+        ],
+        "keywords": [
+          "google",
+          "antitrust",
+          "case",
+          "breakup"
+        ]
+      },
+      {
+        "id": "",
+        "title": "#### ⚖️ [_**Google dodges breakup in antitrust case**_](",
+        "content": "#### ⚖️ [_**Google dodges breakup in antitrust case**_](",
+        "category": "direito_corporativo",
+        "confidence_score": 0.95,
+        "subcategories": [
+          "antitrust",
+          "litigation"
+        ],
+        "keywords": [
+          "antitrust",
+          "litigation",
+          "lawsuits"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**Warner Bros. Discovery** [filed]( a copyright infringement lawsuit against AI image generator Midjourney, alleging unauthorized use of the studio's iconic characters.",
+        "content": "**Warner Bros. Discovery** [filed]( a copyright infringement lawsuit against AI image generator Midjourney, alleging unauthorized use of the studio's iconic characters.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "intellectual_property",
+          "litigation"
+        ],
+        "keywords": [
+          "copyright",
+          "intellectual property",
+          "lawsuits"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**The U.S. Patent Office** [blocked]( Elon Musk’s brain chip company Neuralink from trademarking “Telepathy” and “Telekinesis,” citing prior claims by another applicant.",
+        "content": "**The U.S. Patent Office** [blocked]( Elon Musk’s brain chip company Neuralink from trademarking “Telepathy” and “Telekinesis,” citing prior claims by another applicant.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "intellectual_property"
+        ],
+        "keywords": [
+          "trademark",
+          "intellectual property"
+        ]
+      },
+      {
+        "id": "",
+        "title": "OpenAI’s push now extends beyond tech. Recently, It has [subpoenaed advocacy groups]( Encode and CANI over funding, calling it transparency. Critics, however, call it intimidation. Some filings verge on absurd, such as linking a nonprofit leader to Elon Musk via a property owned by “Tesla Place, LLC,” later revealed to belong to an unrelated retired couple. At the same time, its Super PAC, “Leading the Future,” has now raised over $100M to push back on regulations it argues could slow U.S. AI dominance.",
+        "content": "OpenAI’s push now extends beyond tech. Recently, It has [subpoenaed advocacy groups]( Encode and CANI over funding, calling it transparency. Critics, however, call it intimidation. Some filings verge on absurd, such as linking a nonprofit leader to Elon Musk via a property owned by “Tesla Place, LLC,” later revealed to belong to an unrelated retired couple. At the same time, its Super PAC, “Leading the Future,” has now raised over $100M to push back on regulations it argues could slow U.S. AI dominance.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "litigation",
+          "corporate_governance",
+          "regulatory_changes"
+        ],
+        "keywords": [
+          "subpoena",
+          "funding",
+          "regulations"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Meet the $100m AI startup that wants to kill the billable hour: ‘Most legal departments have lost control of their budgets and their knowledge’ ](",
+        "content": "* [Meet the $100m AI startup that wants to kill the billable hour: ‘Most legal departments have lost control of their budgets and their knowledge’ ](",
+        "category": "direito_corporativo",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "litigation",
+          "corporate_governance"
+        ],
+        "keywords": [
+          "ai startup",
+          "billable hour",
+          "legal departments",
+          "budgets",
+          "knowledge"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**The Browser Company**, maker of the Arc and Dia browsers, is being [acquired]( by Atlassian in a $610 million cash deal.",
+        "content": "**The Browser Company**, maker of the Arc and Dia browsers, is being [acquired]( by Atlassian in a $610 million cash deal.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "mergers_acquisitions"
+        ],
+        "keywords": [
+          "mergers",
+          "acquisitions",
+          "m&a"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**Warner Bros. Discovery** is [suing]( popular AI image generation app Midjourney for generating copies of its copyrighted characters.",
+        "content": "**Warner Bros. Discovery** is [suing]( popular AI image generation app Midjourney for generating copies of its copyrighted characters.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "intellectual_property",
+          "litigation"
+        ],
+        "keywords": [
+          "suing",
+          "copyright",
+          "ip protection",
+          "litigation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Anthropic [has raised a massive ]( billion**](https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation) in new funding, bringing its total valuation to **$183 billion**. This new investment round vaults the maker of Claude into the same territory as its top rivals and shows that investor interest in AI remains very high.",
+        "content": "Anthropic [has raised a massive ]( billion**](https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation) in new funding, bringing its total valuation to **$183 billion**. This new investment round vaults the maker of Claude into the same territory as its top rivals and shows that investor interest in AI remains very high.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "corporate_governance",
+          "mergers_acquisitions"
+        ],
+        "keywords": [
+          "funding",
+          "valuation",
+          "investment",
+          "ai"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Anthropic [has raised a massive ]([**$13 billion**]( in new funding, bringing its total valuation to **$183 billion**. This new investment round vaults the maker of Claude into the same territory as its top rivals and shows that investor interest in AI remains very high.",
+        "content": "Anthropic [has raised a massive ]([**$13 billion**]( in new funding, bringing its total valuation to **$183 billion**. This new investment round vaults the maker of Claude into the same territory as its top rivals and shows that investor interest in AI remains very high.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "corporate_governance",
+          "mergers_acquisitions"
+        ],
+        "keywords": [
+          "funding",
+          "valuation",
+          "investment",
+          "ai"
+        ]
+      },
+      {
+        "id": "",
+        "title": "The White House recently hosted top tech leaders for an AI education event and a private dinner, signaling a new phase of cooperation. Companies [announced new commitments]( to training, and executives reportedly discussed massive future investments in the U.S.",
+        "content": "The White House recently hosted top tech leaders for an AI education event and a private dinner, signaling a new phase of cooperation. Companies [announced new commitments]( to training, and executives reportedly discussed massive future investments in the U.S.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "compliance_regulatory",
+          "corporate_governance"
+        ],
+        "keywords": [
+          "white house",
+          "tech leaders",
+          "ai education",
+          "commitments",
+          "investments"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* The First Lady [led a session]( with the AI education task force earlier in the day.",
+        "content": "* The First Lady [led a session]( with the AI education task force earlier in the day.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.75,
+        "subcategories": [
+          "compliance_regulatory"
+        ],
+        "keywords": [
+          "first lady",
+          "ai education task force"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Atlassian [has acquired]( The Browser Company, creators of the Arc browser, for **$610 million** in an all-cash deal. The company plans to build an \"AI browser for work\" centered on the startup's \"Dia\" technology, while continuing to maintain the existing Arc browser.",
+        "content": "Atlassian [has acquired]( The Browser Company, creators of the Arc browser, for **$610 million** in an all-cash deal. The company plans to build an \"AI browser for work\" centered on the startup's \"Dia\" technology, while continuing to maintain the existing Arc browser.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "mergers_acquisitions"
+        ],
+        "keywords": [
+          "acquired",
+          "all-cash deal",
+          "ai browser"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Reports indicate]( that the \"Dia\" technology, not the Arc browser, is the primary focus of the acquisition.",
+        "content": "* [Reports indicate]( that the \"Dia\" technology, not the Arc browser, is the primary focus of the acquisition.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "mergers_acquisitions"
+        ],
+        "keywords": [
+          "acquisition",
+          "dia technology"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* The[ sale is reportedly]( targeted at existing investors like SoftBank, Thrive, and Dragoneer.",
+        "content": "* The[ sale is reportedly]( targeted at existing investors like SoftBank, Thrive, and Dragoneer.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "corporate_governance"
+        ],
+        "keywords": [
+          "sale",
+          "investors",
+          "softbank",
+          "thrive",
+          "dragoneer"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Elon Musk's company xAI [has filed a lawsuit against a former engineer]( alleging he stole trade secrets for the Grok AI model before joining OpenAI. A judge has reportedly granted a temporary restraining order, preventing the engineer from working on related technology while the case proceeds.",
+        "content": "Elon Musk's company xAI [has filed a lawsuit against a former engineer]( alleging he stole trade secrets for the Grok AI model before joining OpenAI. A judge has reportedly granted a temporary restraining order, preventing the engineer from working on related technology while the case proceeds.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.95,
+        "subcategories": [
+          "litigation",
+          "intellectual_property",
+          "employment_law"
+        ],
+        "keywords": [
+          "lawsuit",
+          "former engineer",
+          "stole trade secrets",
+          "grok ai model",
+          "openai",
+          "temporary restraining order"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* **[Atlassian to buy The Browser Company for $610M](",
+        "content": "* **[Atlassian to buy The Browser Company for $610M](",
+        "category": "direito_corporativo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "mergers_acquisitions"
+        ],
+        "keywords": [
+          "buy"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Delve:]( Cut hundreds of hours of compliance busywork with Delve So that you can close deals, build better security, and scale faster. AI agents eliminate compliance busywork, build security that lasts, and help you close deals faster.",
+        "content": "* [Delve:]( Cut hundreds of hours of compliance busywork with Delve So that you can close deals, build better security, and scale faster. AI agents eliminate compliance busywork, build security that lasts, and help you close deals faster.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "compliance_regulatory"
+        ],
+        "keywords": [
+          "compliance",
+          "security"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**Join us on October 22, 2025** at _[DevSecCon25 - Securing the Shift to AI Native]( This one-day event brings together AI practitioners as well as Application and Security professionals to discuss implementing a secure shift towards AI Native SDLCs, and address the opportunities and responsibilities of AI integration through innovative DevSecOps approaches.",
+        "content": "**Join us on October 22, 2025** at _[DevSecCon25 - Securing the Shift to AI Native]( This one-day event brings together AI practitioners as well as Application and Security professionals to discuss implementing a secure shift towards AI Native SDLCs, and address the opportunities and responsibilities of AI integration through innovative DevSecOps approaches.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "compliance_regulatory",
+          "data_privacy"
+        ],
+        "keywords": [
+          "devseccon25",
+          "securing the shift to ai native",
+          "ai practitioners",
+          "application and security professionals",
+          "secure shift",
+          "ai native sdlcs",
+          "opportunities and responsibilities of ai integration",
+          "devsecops approaches"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**Join us on October 22, 2025** at _[DevSecCon25 - Securing the Shift to AI Native](_. This one-day event brings together AI practitioners as well as Application and Security professionals to discuss implementing a secure shift towards AI Native SDLCs, and address the opportunities and responsibilities of AI integration through innovative DevSecOps approaches.",
+        "content": "**Join us on October 22, 2025** at _[DevSecCon25 - Securing the Shift to AI Native](_. This one-day event brings together AI practitioners as well as Application and Security professionals to discuss implementing a secure shift towards AI Native SDLCs, and address the opportunities and responsibilities of AI integration through innovative DevSecOps approaches.",
+        "category": "direito_corporativo",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "compliance_regulatory",
+          "data_privacy"
+        ],
+        "keywords": [
+          "devseccon25",
+          "securing the shift to ai native",
+          "ai practitioners",
+          "application and security professionals",
+          "secure shift",
+          "ai native sdlcs",
+          "opportunities and responsibilities of ai integration",
+          "devsecops approaches"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Parents of teenager who took his own life sue OpenAI",
+        "content": "Parents of teenager who took his own life sue OpenAI",
+        "category": "direito_corporativo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "litigation",
+          "data_privacy"
+        ],
+        "keywords": [
+          "sue openai",
+          "teenager",
+          "life"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Microsoft gives free Copilot AI services to US government workers",
+        "content": "Microsoft gives free Copilot AI services to US government workers",
+        "category": "direito_corporativo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "compliance_regulatory"
+        ],
+        "keywords": [
+          "copilot ai services",
+          "us government workers",
+          "microsoft"
+        ]
+      },
+      {
+        "id": "",
+        "title": "The New Ethical Implications of Gen AI",
+        "content": "The New Ethical Implications of Gen AI",
+        "category": "direito_corporativo",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "corporate_governance",
+          "compliance_regulatory"
+        ],
+        "keywords": [
+          "ethical implications",
+          "gen ai"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Responsible AI governance: A review and research framework",
+        "content": "Responsible AI governance: A review and research framework",
+        "category": "direito_corporativo",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "corporate_governance",
+          "compliance_regulatory"
+        ],
+        "keywords": [
+          "ai",
+          "governance",
+          "framework",
+          "compliance"
+        ]
+      },
+      {
+        "id": "",
+        "title": "~Paid advertisement for Pacaso’s Regulation A offering. Read the offering circular at ~~[invest.pacaso.com]( Reserving a ticker symbol is not a guarantee that the company will go public. Listing on the NASDAQ is subject to approvals. ~",
+        "content": "~Paid advertisement for Pacaso’s Regulation A offering. Read the offering circular at ~~[invest.pacaso.com]( Reserving a ticker symbol is not a guarantee that the company will go public. Listing on the NASDAQ is subject to approvals. ~",
+        "category": "direito_corporativo",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "securities_law",
+          "compliance_regulatory"
+        ],
+        "keywords": [
+          "regulations",
+          "legal requirements",
+          "financial regulations"
+        ]
+      }
+    ],
+    "outras_categorias": [
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "* OpenAI is set to [launch]( its first AI chip next year with Broadcom.",
+        "content": "* OpenAI is set to [launch]( its first AI chip next year with Broadcom.",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "openai",
+          "ai chip",
+          "broadcom"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* Deliverr founder’s AI logistics startup Augment [secures]( $85M Series A.",
+        "content": "* Deliverr founder’s AI logistics startup Augment [secures]( $85M Series A.",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "ai logistics",
+          "startup",
+          "secures funding"
+        ]
+      },
+      {
+        "id": "",
+        "title": "This move shows OpenAI’s ambition to go beyond ChatGPT and build a stronger role in the job market, education, and tech competition.",
+        "content": "This move shows OpenAI’s ambition to go beyond ChatGPT and build a stronger role in the job market, education, and tech competition.",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "openai",
+          "job market",
+          "education",
+          "tech competition"
+        ]
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "[**Ada**]( **Your own AI data analyst",
+        "content": "[**Ada**]( **Your own AI data analyst",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "data analytics"
+        ]
+      },
+      {
+        "id": "",
+        "title": "[**Sidekick**]( **Build Zapier-style automations using only a chat interface",
+        "content": "[**Sidekick**]( **Build Zapier-style automations using only a chat interface",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "automation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "[**AgentSea**]( **A unified, private and safe chat to access latest AI models",
+        "content": "[**AgentSea**]( **A unified, private and safe chat to access latest AI models",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "ai"
+        ]
+      },
+      {
+        "id": "",
+        "title": "[**Rork App**]( Idea to App Store, fast. The app that makes mobile apps",
+        "content": "[**Rork App**]( Idea to App Store, fast. The app that makes mobile apps",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "mobile apps"
+        ]
+      },
+      {
+        "id": "",
+        "title": "----------View image: (",
+        "content": "----------View image: (",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "* [Ghost]( - A single editor that blends Cursor, Figma, and PowerPoint into one powerful workspace",
+        "content": "* [Ghost]( - A single editor that blends Cursor, Figma, and PowerPoint into one powerful workspace",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "editor",
+          "workspace"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [AIvilization]( - Watch thousands of agents simulate future human–AI civilizations, upload your own digital self, or create custom personalities and see them interact and evolve",
+        "content": "* [AIvilization]( - Watch thousands of agents simulate future human–AI civilizations, upload your own digital self, or create custom personalities and see them interact and evolve",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "simulation",
+          "agents"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Ada]( - Your personal AI data analyst",
+        "content": "* [Ada]( - Your personal AI data analyst",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "data analyst"
+        ]
+      },
+      {
+        "id": "",
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "content": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "plain text",
+          "online view"
+        ]
+      },
+      {
+        "id": "",
+        "title": "#### 🔥 [_**OpenAI to design its own AI chip**_](",
+        "content": "#### 🔥 [_**OpenAI to design its own AI chip**_](",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "openai",
+          "ai chip",
+          "design"
+        ]
+      },
+      {
+        "id": "",
+        "title": "#### 🔥 [_**OpenAI to design its own AI chip**_](",
+        "content": "#### 🔥 [_**OpenAI to design its own AI chip**_](",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "openai",
+          "ai chip",
+          "design"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* Founded in 2019 in Boulder, Colorado, Enveda has already [raised]( $150M in Series D funding, pushing its valuation well above $1B.",
+        "content": "* Founded in 2019 in Boulder, Colorado, Enveda has already [raised]( $150M in Series D funding, pushing its valuation well above $1B.",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "funding",
+          "valuation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "#### 🤑** **[_**AI startup Sierra joins the $10B club**_](",
+        "content": "#### 🤑** **[_**AI startup Sierra joins the $10B club**_](",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "startup",
+          "valuation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "#### 🤑** **[_**AI startup Sierra joins the $10B club**_](",
+        "content": "#### 🤑** **[_**AI startup Sierra joins the $10B club**_](",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "startup",
+          "valuation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**French AI startup Mistral AI **is [close]( to finalizing a €2B ($2.3B) funding round that will raise its valuation to $14B, making it one of Europe’s most valuable tech companies.",
+        "content": "**French AI startup Mistral AI **is [close]( to finalizing a €2B ($2.3B) funding round that will raise its valuation to $14B, making it one of Europe’s most valuable tech companies.",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "funding",
+          "valuation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**Stripe** is [launching]( a new blockchain firm, Tempo, to handle high-volume stablecoin transactions for global payments.",
+        "content": "**Stripe** is [launching]( a new blockchain firm, Tempo, to handle high-volume stablecoin transactions for global payments.",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "blockchain",
+          "payments"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**Waymo** has [become]( the first autonomous vehicle service cleared to operate at a major California airport, with robotaxi rides to and from San Jose launching this year.",
+        "content": "**Waymo** has [become]( the first autonomous vehicle service cleared to operate at a major California airport, with robotaxi rides to and from San Jose launching this year.",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "autonomous vehicle",
+          "transportation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "OpenAI is developing its[ first in-house AI chip]( with Broadcom, slated for 2026 and fabricated at TSMC, in a bid to reduce reliance on Nvidia GPUs and control spiraling compute costs. Broadcom’s CEO  flagged a $10B AI infrastructure order from a “new client,” almost certainly OpenAI, signaling industrial-scale deployment.",
+        "content": "OpenAI is developing its[ first in-house AI chip]( with Broadcom, slated for 2026 and fabricated at TSMC, in a bid to reduce reliance on Nvidia GPUs and control spiraling compute costs. Broadcom’s CEO  flagged a $10B AI infrastructure order from a “new client,” almost certainly OpenAI, signaling industrial-scale deployment.",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai chip",
+          "technology development"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Traditional programming can take weeks for a handful of robots; RoboBallet scales instantly, generating plans hundreds of times faster than real-time while adapting to layout changes or failures on the fly. Current focus is welding, but the architecture can extend to pick-and-place, painting, or strict sequence workflows. Open-sourced code positions it as a new benchmark for autonomous industrial robotics. [Read more](",
+        "content": "Traditional programming can take weeks for a handful of robots; RoboBallet scales instantly, generating plans hundreds of times faster than real-time while adapting to layout changes or failures on the fly. Current focus is welding, but the architecture can extend to pick-and-place, painting, or strict sequence workflows. Open-sourced code positions it as a new benchmark for autonomous industrial robotics. [Read more](",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "roboballet",
+          "robots",
+          "programming",
+          "welding",
+          "pick-and-place",
+          "painting",
+          "industrial robotics",
+          "open-sourced code"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [DeepSeek targets Q4 launch of self-learning AI agent to rival OpenAI ](",
+        "content": "* [DeepSeek targets Q4 launch of self-learning AI agent to rival OpenAI ](",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "deepseek",
+          "ai agent",
+          "openai"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Apple tests AI-powered Siri using Google’s Gemini on private cloud](",
+        "content": "* [Apple tests AI-powered Siri using Google’s Gemini on private cloud](",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "apple",
+          "ai-powered siri",
+          "google’s gemini",
+          "private cloud"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [DuckDuckGo’s subscription now includes access to GPT-5 and GPT-4o](",
+        "content": "* [DuckDuckGo’s subscription now includes access to GPT-5 and GPT-4o](",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "duckduckgo",
+          "subscription",
+          "gpt-5",
+          "gpt-4o"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Students get early access to Perpexity Comet ](",
+        "content": "* [Students get early access to Perpexity Comet ](",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "students",
+          "perpexity comet",
+          "early access"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**2. OpenAI will also start producing its own AI chips:** The chip is co-designed with US semiconductor manufacturer Broadcom, and will go into production next year, according to a Financial Times [report]( Other major AI players, such as Google and Meta, have also designed specialized chips to run their AI workloads. The move may signal an attempt to reduce reliance on Nvidia chips, which currently dominate the market.",
+        "content": "**2. OpenAI will also start producing its own AI chips:** The chip is co-designed with US semiconductor manufacturer Broadcom, and will go into production next year, according to a Financial Times [report]( Other major AI players, such as Google and Meta, have also designed specialized chips to run their AI workloads. The move may signal an attempt to reduce reliance on Nvidia chips, which currently dominate the market.",
+        "category": "outras_categorias",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": [
+          "openai",
+          "ai chips",
+          "broadcom",
+          "production",
+          "financial times report",
+          "google",
+          "meta",
+          "nvidia chips"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Can an AI model feel and suffer in the same way humans do? Claude maker Anthropic definitely thinks it’s possible: The company launched a [program]( earlier this year to study “model welfare,“ and explore questions such as when, and if, “the welfare of AI systems deserves moral consideration.“",
+        "content": "Can an AI model feel and suffer in the same way humans do? Claude maker Anthropic definitely thinks it’s possible: The company launched a [program]( earlier this year to study “model welfare,“ and explore questions such as when, and if, “the welfare of AI systems deserves moral consideration.“",
+        "category": "outras_categorias",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": [
+          "ai model",
+          "feel and suffer",
+          "humans",
+          "claude maker anthropic",
+          "model welfare",
+          "moral consideration"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**This isn’t just a theoretical debate.** Anthropic’s Claude Opus 4 and 4.1 models can now end conversations with users who are being \"persistently harmful or abusive,\" says the company. When pushed toward harmful requests, the company [claims]( Claude showed a \"pattern of apparent distress\" in its responses.",
+        "content": "**This isn’t just a theoretical debate.** Anthropic’s Claude Opus 4 and 4.1 models can now end conversations with users who are being \"persistently harmful or abusive,\" says the company. When pushed toward harmful requests, the company [claims]( Claude showed a \"pattern of apparent distress\" in its responses.",
+        "category": "outras_categorias",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": [
+          "anthropic’s claude opus 4",
+          "4.1 models",
+          "conversations",
+          "persistently harmful or abusive",
+          "harmful requests",
+          "apparent distress"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**Some notable figures think it’s a bad idea.** Microsoft AI CEO Mustafa Suleyman called the idea of model welfare “both premature, and frankly dangerous“ in a recent [blog post]( Suleyman believes pursuing the idea will exacerbate delusions and prey on our psychological vulnerabilities, distracting us from more pressing societal problems.",
+        "content": "**Some notable figures think it’s a bad idea.** Microsoft AI CEO Mustafa Suleyman called the idea of model welfare “both premature, and frankly dangerous“ in a recent [blog post]( Suleyman believes pursuing the idea will exacerbate delusions and prey on our psychological vulnerabilities, distracting us from more pressing societal problems.",
+        "category": "outras_categorias",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": [
+          "microsoft ai ceo mustafa suleyman",
+          "model welfare",
+          "premature",
+          "dangerous",
+          "blog post",
+          "delusions",
+          "psychological vulnerabilities",
+          "societal problems"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* Go to [Genspark AI ]( sign up.",
+        "content": "* Go to [Genspark AI ]( sign up.",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "View this post on the web at",
+        "content": "View this post on the web at",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "Guest: Justin Hendrix — CEO/Editor,",
+        "content": "Guest: Justin Hendrix — CEO/Editor,",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "Tech Policy Press :https://www.techpolicy.press/",
+        "content": "Tech Policy Press :https://www.techpolicy.press/",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "Tech Policy Press :https://www.techpolicy.press/",
+        "content": "Tech Policy Press :https://www.techpolicy.press/",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "Tech Policy Press :https://www.techpolicy.press/",
+        "content": "Tech Policy Press :https://www.techpolicy.press/",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "Tech Policy Press :https://www.techpolicy.press/",
+        "content": "Tech Policy Press :https://www.techpolicy.press/",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "content": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "category": "outras_categorias",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "• 3. 🌍 How Starbucks uses AI to improve inventory accuracy",
+        "content": "• 3. 🌍 How Starbucks uses AI to improve inventory accuracy",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "inventory"
+        ]
+      },
+      {
+        "id": "",
+        "title": "FIND OUT MORE (",
+        "content": "FIND OUT MORE (",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "• 3. 🌍 How Starbucks uses AI to improve inventory accuracy",
+        "content": "• 3. 🌍 How Starbucks uses AI to improve inventory accuracy",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "inventory"
+        ]
+      },
+      {
+        "id": "",
+        "title": "• 3. 🌍 How Starbucks uses AI to improve inventory accuracy",
+        "content": "• 3. 🌍 How Starbucks uses AI to improve inventory accuracy",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "inventory"
+        ]
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "FULL STORY (",
+        "content": "FULL STORY (",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "FULL STORY (",
+        "content": "FULL STORY (",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "* **[Ex-Salesforce CEO raises $350M at a $10B valuation](",
+        "content": "* **[Ex-Salesforce CEO raises $350M at a $10B valuation](",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "valuation"
+        ]
+      },
+      {
+        "id": "",
+        "title": "———————————————————————————",
+        "content": "———————————————————————————",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "dAGI Summit 2025: (",
+        "content": "dAGI Summit 2025: (",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "The platform lets users rent GPUs through a decentralized network built on Bittensor. You log into [lium.io]( choose machines based on price and performance, pay in $TAO, and track usage through a dashboard.",
+        "content": "The platform lets users rent GPUs through a decentralized network built on Bittensor. You log into [lium.io]( choose machines based on price and performance, pay in $TAO, and track usage through a dashboard.",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "REI Network: The Future of Cognitive Agents: (",
+        "content": "REI Network: The Future of Cognitive Agents: (",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "Open Source LLMs",
+        "content": "Open Source LLMs",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "ai"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Tesla’s next-gen Optimus prototype with Grok revealed]( - **Tesla’s next-generation Optimus robot with AI assistant Grok has been revealed in a new video shared on X. The video shows a new Optimus prototype answering questions and taking some very robotic steps, evidently revealing that the next-generation version is in its early stages of development.",
+        "content": "* [Tesla’s next-gen Optimus prototype with Grok revealed]( - **Tesla’s next-generation Optimus robot with AI assistant Grok has been revealed in a new video shared on X. The video shows a new Optimus prototype answering questions and taking some very robotic steps, evidently revealing that the next-generation version is in its early stages of development.",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "robotics"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* Go to [Figma.com]( sign in, and click \"Make\" in the top menu — you'll see a chat box asking \"What do you want to make?\"",
+        "content": "* Go to [Figma.com]( sign in, and click \"Make\" in the top menu — you'll see a chat box asking \"What do you want to make?\"",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "software",
+          "ai"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* Add features by prompting: \"Add calendar integration for booking courts via [Cal.com]( — Figma AI suggests Supabase for auth and creates logical button interactions",
+        "content": "* Add features by prompting: \"Add calendar integration for booking courts via [Cal.com]( — Figma AI suggests Supabase for auth and creates logical button interactions",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "software",
+          "ai"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [HappyRobot:]( HappyRobot is the AI-native operating system that knows your business, makes intelligent decisions, and acts in real time - powering autonomous operations. Create fully customized AI workers that take on tasks across your entire organization.",
+        "content": "* [HappyRobot:]( HappyRobot is the AI-native operating system that knows your business, makes intelligent decisions, and acts in real time - powering autonomous operations. Create fully customized AI workers that take on tasks across your entire organization.",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "operations"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Wispr Flow: ]( coding supercharged with voice: Flow just got even smarter for developers with effortless voice dictation in every application: 4x faster than typing, AI commands and auto-edits.",
+        "content": "* [Wispr Flow: ]( coding supercharged with voice: Flow just got even smarter for developers with effortless voice dictation in every application: 4x faster than typing, AI commands and auto-edits.",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "coding",
+          "development"
+        ]
+      },
+      {
+        "id": "",
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "content": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "View this post on the web at",
+        "content": "View this post on the web at",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "A survey for us from earlier this year (Panterra, April 18-21, 1,054 US adults, MOE +/-3%) found 73% of Americans believing that medical advancements take too long to reach the public; 67% thinking we need faster breakthroughs in renewable energy; and 58% saying scientific breakthroughs take too long. This is where AI can help.",
+        "content": "A survey for us from earlier this year (Panterra, April 18-21, 1,054 US adults, MOE +/-3%) found 73% of Americans believing that medical advancements take too long to reach the public; 67% thinking we need faster breakthroughs in renewable energy; and 58% saying scientific breakthroughs take too long. This is where AI can help.",
+        "category": "outras_categorias",
+        "confidence_score": 0.75,
+        "subcategories": [],
+        "keywords": [
+          "survey",
+          "medical advancements",
+          "renewable energy",
+          "scientific breakthroughs",
+          "ai"
+        ]
+      },
+      {
+        "id": "",
+        "title": "[Disclosure]",
+        "content": "[Disclosure]",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "_[Login]( or _[Subscribe](https://www.therundown.ai/subscribe)_ to participate in polls.",
+        "content": "_[Login]( or _[Subscribe](https://www.therundown.ai/subscribe)_ to participate in polls.",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "login",
+          "subscribe",
+          "polls"
+        ]
+      },
+      {
+        "id": "",
+        "title": "_[Login](https://www.therundown.ai/login)_ or _[Subscribe]( to participate in polls.",
+        "content": "_[Login](https://www.therundown.ai/login)_ or _[Subscribe]( to participate in polls.",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "login",
+          "subscribe",
+          "polls"
+        ]
+      },
+      {
+        "id": "",
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "content": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "Artigo sem título",
+        "content": "Artigo sem título",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "The #1 Producer of Clean & Reliable Energy",
+        "content": "The #1 Producer of Clean & Reliable Energy",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "energy"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Oakland Ballers to use AI to manage Saturday home game against Great Falls",
+        "content": "Oakland Ballers to use AI to manage Saturday home game against Great Falls",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "manage game"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Simpler models can outperform deep learning at climate prediction",
+        "content": "Simpler models can outperform deep learning at climate prediction",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "models",
+          "deep learning",
+          "climate prediction"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Playing badminton against a robot",
+        "content": "Playing badminton against a robot",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "badminton",
+          "robot"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Daimler Truck Seeks Investors for Torc Robotics Unit",
+        "content": "Daimler Truck Seeks Investors for Torc Robotics Unit",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "robotics",
+          "investment"
+        ]
+      },
+      {
+        "id": "",
+        "title": "The ‘AI farming company’ Orchard Robotics bags $22m to expand precision ag platform",
+        "content": "The ‘AI farming company’ Orchard Robotics bags $22m to expand precision ag platform",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "farming",
+          "investment"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Artificial intelligence in drug development",
+        "content": "Artificial intelligence in drug development",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "drug development"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Evaluating AI Integration in Education Through Integrating TAM and S–O–R",
+        "content": "Evaluating AI Integration in Education Through Integrating TAM and S–O–R",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "education"
+        ]
+      },
+      {
+        "id": "",
+        "title": "We Bring the Energy, Wherever You Are",
+        "content": "We Bring the Energy, Wherever You Are",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": [
+          "energy"
+        ]
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "[__**Incerto**__](",
+        "content": "[__**Incerto**__](",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "**[📚 ]( 365 Excel: The Only App That Matters: Master Excel 365: Unlock the Power of the Ultimate Spreadsheet Tool ($35.98 Value)](https://gptcentral.tradepub.com/free/w_pacb236/)**",
+        "content": "**[📚 ]( 365 Excel: The Only App That Matters: Master Excel 365: Unlock the Power of the Ultimate Spreadsheet Tool ($35.98 Value)](https://gptcentral.tradepub.com/free/w_pacb236/)**",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "excel",
+          "spreadsheet",
+          "tool"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**[📚 ](**[Microsoft 365 Excel: The Only App That Matters: Master Excel 365: Unlock the Power of the Ultimate Spreadsheet Tool ($35.98 Value)](",
+        "content": "**[📚 ](**[Microsoft 365 Excel: The Only App That Matters: Master Excel 365: Unlock the Power of the Ultimate Spreadsheet Tool ($35.98 Value)](",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "excel",
+          "spreadsheet",
+          "tool"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**[📚 ]( Great Results with Excel Pivot Tables, PowerQuery and PowerPivot ($50.00 Value)](https://gptcentral.tradepub.com/free/w_wile767/prgm.cgi?a=1)",
+        "content": "**[📚 ]( Great Results with Excel Pivot Tables, PowerQuery and PowerPivot ($50.00 Value)](https://gptcentral.tradepub.com/free/w_wile767/prgm.cgi?a=1)",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "excel",
+          "pivot tables",
+          "powerquery",
+          "powerpivot"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**[📚 ](**[Getting Great Results with Excel Pivot Tables, PowerQuery and PowerPivot ($50.00 Value)](",
+        "content": "**[📚 ](**[Getting Great Results with Excel Pivot Tables, PowerQuery and PowerPivot ($50.00 Value)](",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "excel",
+          "pivot tables",
+          "powerquery",
+          "powerpivot"
+        ]
+      },
+      {
+        "id": "",
+        "title": "**[📚 ](**[Getting Great Results with Excel Pivot Tables, PowerQuery and PowerPivot ($50.00 Value)](",
+        "content": "**[📚 ](**[Getting Great Results with Excel Pivot Tables, PowerQuery and PowerPivot ($50.00 Value)](",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "excel",
+          "pivot tables",
+          "powerquery",
+          "powerpivot"
+        ]
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "⏳ 8 AI Tools That'll Save You Hours Each Week: (",
+        "content": "⏳ 8 AI Tools That'll Save You Hours Each Week: (",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai tools",
+          "save hours"
+        ]
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "[**Incerto**]( **The AI Copilot for Databases",
+        "content": "[**Incerto**]( **The AI Copilot for Databases",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "[**maestro by beatoven.ai**]( Our latest music generation model, trained on licensed data",
+        "content": "[**maestro by beatoven.ai**]( Our latest music generation model, trained on licensed data",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "[**Billing SDK**]( **Open source billing UI components",
+        "content": "[**Billing SDK**]( **Open source billing UI components",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "[**Web to MCP**]( Send any website components to Cursor or Claude via MCP",
+        "content": "[**Web to MCP**]( Send any website components to Cursor or Claude via MCP",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "_**[Get in touch today.](",
+        "content": "_**[Get in touch today.](",
+        "category": "outras_categorias",
+        "confidence_score": 0.6,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "[Grok’s new Code Fast 1 model]( offers efficient coding solutions in Python, Java, and C++. This model supports developers with a fast, cost-effective coding process, enhancing productivity in software development.",
+        "content": "[Grok’s new Code Fast 1 model]( offers efficient coding solutions in Python, Java, and C++. This model supports developers with a fast, cost-effective coding process, enhancing productivity in software development.",
+        "category": "outras_categorias",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "coding",
+          "software development"
+        ]
+      },
+      {
+        "id": "",
+        "title": "UCLA’s wearable brain-computer interface [pairs EEG with AI to empower paralyzed users]( to control robotic arms, enhancing mobility without invasive procedures.",
+        "content": "UCLA’s wearable brain-computer interface [pairs EEG with AI to empower paralyzed users]( to control robotic arms, enhancing mobility without invasive procedures.",
+        "category": "outras_categorias",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "brain-computer interface",
+          "robotics",
+          "healthcare"
+        ]
+      },
+      {
+        "id": "",
+        "title": "OpenAI’s [Realtime API now out of beta]( offering unified speech & text processing. It enables natural voice interactions, improving customer support and user engagement.",
+        "content": "OpenAI’s [Realtime API now out of beta]( offering unified speech & text processing. It enables natural voice interactions, improving customer support and user engagement.",
+        "category": "outras_categorias",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "api",
+          "speech processing",
+          "text processing",
+          "customer support"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [xpander.ai]( Efficiently build, deploy, and scale AI agents",
+        "content": "* [xpander.ai]( Efficiently build, deploy, and scale AI agents",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai agents",
+          "build",
+          "deploy",
+          "scale"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Dhisana AI]( Automate sales workflows, prioritize leads, personalize outreach",
+        "content": "* [Dhisana AI]( Automate sales workflows, prioritize leads, personalize outreach",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "sales workflows",
+          "leads",
+          "outreach"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Lumi]( Create apps and websites through simple chat",
+        "content": "* [Lumi]( Create apps and websites through simple chat",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "apps",
+          "websites",
+          "chat"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Bhava]( Generate and edit diagrams rapidly from text",
+        "content": "* [Bhava]( Generate and edit diagrams rapidly from text",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "diagrams",
+          "text"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [CatDoes]( Use AI agents to create apps from your ideas",
+        "content": "* [CatDoes]( Use AI agents to create apps from your ideas",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai agents",
+          "apps",
+          "ideas"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [fileAI]( Automate data workflows with rapid, accurate processing",
+        "content": "* [fileAI]( Automate data workflows with rapid, accurate processing",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "data workflows",
+          "processing"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Ghost]( Create stunning presentations with AI-driven design suggestions",
+        "content": "* [Ghost]( Create stunning presentations with AI-driven design suggestions",
+        "category": "outras_categorias",
+        "confidence_score": 0.7,
+        "subcategories": [],
+        "keywords": [
+          "ai",
+          "presentations",
+          "design suggestions"
+        ]
+      },
+      {
+        "id": "",
+        "title": "----------View image: (",
+        "content": "----------View image: (",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "----------View image: (",
+        "content": "----------View image: (",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "----------View image: (",
+        "content": "----------View image: (",
+        "category": "outras_categorias",
+        "confidence_score": 0.8,
+        "subcategories": [],
+        "keywords": [
+          "image"
+        ]
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "outras_categorias",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      }
+    ],
+    "rh_gestao_pessoas": [
+      {
+        "id": "",
+        "title": "**Welcome back!** Salesforce just let 4,000 customer support reps go, and AI [did]( the firing. CEO Marc Benioff said on _The Logan Bartlett Show_ that Salesforce’s new agentic AI platform let him “rebalance” headcount, cutting support roles from 9,000 to 5,000.",
+        "content": "**Welcome back!** Salesforce just let 4,000 customer support reps go, and AI [did]( the firing. CEO Marc Benioff said on _The Logan Bartlett Show_ that Salesforce’s new agentic AI platform let him “rebalance” headcount, cutting support roles from 9,000 to 5,000.",
+        "category": "rh_gestao_pessoas",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "layoffs",
+          "recruitment"
+        ],
+        "keywords": [
+          "customer support reps",
+          "ai",
+          "firing",
+          "rebalance",
+          "headcount",
+          "cutting support roles"
+        ]
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "rh_gestao_pessoas",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "--------------------",
+        "content": "--------------------",
+        "category": "rh_gestao_pessoas",
+        "confidence_score": 0.5,
+        "subcategories": [],
+        "keywords": []
+      },
+      {
+        "id": "",
+        "title": "**Space**: NASA [appoints ]( Kshatriya as associate administrator, tasking the veteran engineer with leading the agency’s Moon to Mars efforts during President Trump’s term.",
+        "content": "**Space**: NASA [appoints ]( Kshatriya as associate administrator, tasking the veteran engineer with leading the agency’s Moon to Mars efforts during President Trump’s term.",
+        "category": "rh_gestao_pessoas",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "recruitment",
+          "leadership"
+        ],
+        "keywords": [
+          "appoints",
+          "associate administrator",
+          "leading",
+          "veteran engineer"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* OpenAI new [OpenAI Academy ]( help users learn directly from the source",
+        "content": "* OpenAI new [OpenAI Academy ]( help users learn directly from the source",
+        "category": "rh_gestao_pessoas",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "training_development"
+        ],
+        "keywords": [
+          "openai",
+          "academy",
+          "learn",
+          "users"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* [Allowing employees to sell stock]( is a powerful tool for retaining talent in a very competitive market.",
+        "content": "* [Allowing employees to sell stock]( is a powerful tool for retaining talent in a very competitive market.",
+        "category": "rh_gestao_pessoas",
+        "confidence_score": 0.85,
+        "subcategories": [],
+        "keywords": [
+          "employees",
+          "sell stock",
+          "retaining talent",
+          "competitive market"
+        ]
+      },
+      {
+        "id": "",
+        "title": "#### 💼 **[_OpenAI’s AI jobs platform, certification program_](",
+        "content": "#### 💼 **[_OpenAI’s AI jobs platform, certification program_](",
+        "category": "rh_gestao_pessoas",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "recruitment",
+          "training_development"
+        ],
+        "keywords": [
+          "job openings",
+          "training"
+        ]
+      },
+      {
+        "id": "",
+        "title": "#### 💼 **[_OpenAI’s AI jobs platform, certification program_](**",
+        "content": "#### 💼 **[_OpenAI’s AI jobs platform, certification program_](**",
+        "category": "rh_gestao_pessoas",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "recruitment",
+          "training_development"
+        ],
+        "keywords": [
+          "job openings",
+          "training"
+        ]
+      },
+      {
+        "id": "",
+        "title": "* The initiative coincides with White House AI literacy [efforts]( with tech leaders meeting in Washington this week to discuss workforce development.",
+        "content": "* The initiative coincides with White House AI literacy [efforts]( with tech leaders meeting in Washington this week to discuss workforce development.",
+        "category": "rh_gestao_pessoas",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "training_development",
+          "workload_hours"
+        ],
+        "keywords": [
+          "workforce development"
+        ]
+      },
+      {
+        "id": "",
+        "title": "We believe AI will unlock more opportunities for more people than any technology in history, making companies more efficient, giving anyone the power to turn ideas into income, and creating jobs that don’t exist today. It will be disruptive, too: Many companies will hire fewer people as existing teams will be able to do far more in the same number of hours, and some jobs will be eliminated entirely.",
+        "content": "We believe AI will unlock more opportunities for more people than any technology in history, making companies more efficient, giving anyone the power to turn ideas into income, and creating jobs that don’t exist today. It will be disruptive, too: Many companies will hire fewer people as existing teams will be able to do far more in the same number of hours, and some jobs will be eliminated entirely.",
+        "category": "rh_gestao_pessoas",
+        "confidence_score": 0.9,
+        "subcategories": [
+          "layoffs",
+          "training_development",
+          "workload_hours"
+        ],
+        "keywords": [
+          "jobs",
+          "companies",
+          "efficient",
+          "income",
+          "job cuts",
+          "restructuring",
+          "downsizing",
+          "termination",
+          "workload"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Yet many new jobs will be created. Past technological breakthroughs – industrial assembly lines, computers, the Internet – have all added new kinds of work. A long-running study (1940-2018) finds [ https://substack.com/redirect/413eb7e8-37c1-4011-8575-077faa8a3206?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] that the majority of Americans now work in occupations that didn’t exist in 1940.",
+        "content": "Yet many new jobs will be created. Past technological breakthroughs – industrial assembly lines, computers, the Internet – have all added new kinds of work. A long-running study (1940-2018) finds [ https://substack.com/redirect/413eb7e8-37c1-4011-8575-077faa8a3206?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] that the majority of Americans now work in occupations that didn’t exist in 1940.",
+        "category": "rh_gestao_pessoas",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "training_development"
+        ],
+        "keywords": [
+          "jobs",
+          "technological breakthroughs",
+          "work"
+        ]
+      },
+      {
+        "id": "",
+        "title": "Beyond these, we see familiar roles evolving as organizations use, manage, and apply AI responsibly. In retail, that spans Catalog Managers, Customer Support Agents, and Loss-Prevention Analysts. On Main Street, think Bookkeepers, Front-Desk/Reception, and Marketing Coordinators. And in state and local government, it includes 311 Agents, Permit Technicians, and Contract Analysts.",
+        "content": "Beyond these, we see familiar roles evolving as organizations use, manage, and apply AI responsibly. In retail, that spans Catalog Managers, Customer Support Agents, and Loss-Prevention Analysts. On Main Street, think Bookkeepers, Front-Desk/Reception, and Marketing Coordinators. And in state and local government, it includes 311 Agents, Permit Technicians, and Contract Analysts.",
+        "category": "rh_gestao_pessoas",
+        "confidence_score": 0.8,
+        "subcategories": [
+          "training_development",
+          "leadership"
+        ],
+        "keywords": [
+          "roles",
+          "organizations",
+          "ai",
+          "catalog managers",
+          "customer support agents",
+          "loss-prevention analysts",
+          "bookkeepers",
+          "front-desk/reception",
+          "marketing coordinators",
+          "311 agents",
+          "permit technicians",
+          "contract analysts"
+        ]
+      },
+      {
+        "id": "",
+        "title": "How the next wave of workers will adapt as artificial intelligence reshapes jobs",
+        "content": "How the next wave of workers will adapt as artificial intelligence reshapes jobs",
+        "category": "rh_gestao_pessoas",
+        "confidence_score": 0.85,
+        "subcategories": [
+          "training_development",
+          "workload_hours",
+          "remote_hybrid_work"
+        ],
+        "keywords": [
+          "workers",
+          "artificial intelligence",
+          "reshapes jobs"
+        ]
+      }
+    ]
+  },
+  "selected_articles": {
+    "marketing_comunicacao_jornalismo": [
+      {
+        "title": "Youtube: AI for Personalized Health: Guru Banavar on Preventing Disease with Viome | The AI Cognitive Shift (",
+        "url": "",
+        "content_preview": "Youtube: AI for Personalized Health: Guru Banavar on Preventing Disease with Viome | The AI Cognitive Shift (...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "marketing_comunicacao_jornalismo"
+      },
+      {
+        "title": "* [Nebius: ]( cloud that gets AI workloads. Develop and deploy models with confidence and predictability on infrastructure built for AI. Switch to Nebius and get up to 3 months off your contract.",
+        "url": "",
+        "content_preview": "* [Nebius: ]( cloud that gets AI workloads. Develop and deploy models with confidence and predictability on infrastructure built for AI. Switch to Nebius and get up to 3 months off your contract....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "marketing_comunicacao_jornalismo"
+      },
+      {
+        "title": "* [Receiptor: ]( on Autopilot with AI. Receiptor AI finds every receipt past & present, extracts data in context, auto-categorizes your expenses, and syncs to Xero/QBO. Save time, money, and stress.",
+        "url": "",
+        "content_preview": "* [Receiptor: ]( on Autopilot with AI. Receiptor AI finds every receipt past & present, extracts data in context, auto-categorizes your expenses, and syncs to Xero/QBO. Save time, money, and stress....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "marketing_comunicacao_jornalismo"
+      },
+      {
+        "title": "* [Ghost:]( Stunning presentations at the speed of thought. Ghost is the AI-native slide editor that helps you go from idea to deck in minutes. A single editor that blends Cursor, Figma, and PowerPoint into one powerful workspace.",
+        "url": "",
+        "content_preview": "* [Ghost:]( Stunning presentations at the speed of thought. Ghost is the AI-native slide editor that helps you go from idea to deck in minutes. A single editor that blends Cursor, Figma, and PowerPoint into one powerful workspace....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "marketing_comunicacao_jornalismo"
+      },
+      {
+        "title": "* [Ada: ]( trend? Clear forecast? Hate data? Love data? Just Ada it! Ada, the world's first AI Data Analyst.",
+        "url": "",
+        "content_preview": "* [Ada: ]( trend? Clear forecast? Hate data? Love data? Just Ada it! Ada, the world's first AI Data Analyst....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "marketing_comunicacao_jornalismo"
+      },
+      {
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "url": "",
+        "content_preview": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "marketing_comunicacao_jornalismo"
+      },
+      {
+        "title": "_**[Get in touch today.](",
+        "url": "",
+        "content_preview": "_**[Get in touch today.](...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "marketing_comunicacao_jornalismo"
+      },
+      {
+        "title": "_[Login]( or _[Subscribe](https://www.therundown.ai/subscribe)_ to participate in polls.",
+        "url": "https://www.therundown.ai/subscribe)_",
+        "content_preview": "_[Login]( or _[Subscribe](https://www.therundown.ai/subscribe)_ to participate in polls....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "marketing_comunicacao_jornalismo"
+      },
+      {
+        "title": "_[Login](https://www.therundown.ai/login)_ or _[Subscribe]( to participate in polls.",
+        "url": "https://www.therundown.ai/login)_",
+        "content_preview": "_[Login](https://www.therundown.ai/login)_ or _[Subscribe]( to participate in polls....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "marketing_comunicacao_jornalismo"
+      },
+      {
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "url": "",
+        "content_preview": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "marketing_comunicacao_jornalismo"
+      },
+      {
+        "title": "This move shows OpenAI is pushing into **new markets**, putting it in direct competition with LinkedIn, which is owned by Microsoft, a major OpenAI backer.",
+        "url": "",
+        "content_preview": "This move shows OpenAI is pushing into **new markets**, putting it in direct competition with LinkedIn, which is owned by Microsoft, a major OpenAI backer....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "marketing_comunicacao_jornalismo"
+      },
+      {
+        "title": "[__**100 Vibe Coding**__](",
+        "url": "",
+        "content_preview": "[__**100 Vibe Coding**__](...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "marketing_comunicacao_jornalismo"
+      },
+      {
+        "title": "[__**Speech to Note Mobile App**__](",
+        "url": "",
+        "content_preview": "[__**Speech to Note Mobile App**__](...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "marketing_comunicacao_jornalismo"
+      },
+      {
+        "title": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:",
+        "url": "",
+        "content_preview": "You are reading a plain text version of this post. For the best experience, copy and paste this link in your browser to view the post online:...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "marketing_comunicacao_jornalismo"
+      },
+      {
+        "title": "⏳ 8 AI Tools That'll Save You Hours Each Week: (",
+        "url": "",
+        "content_preview": "⏳ 8 AI Tools That'll Save You Hours Each Week: (...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "marketing_comunicacao_jornalismo"
+      }
+    ],
+    "direito_corporativo": [
+      {
+        "title": "This meeting shows how **AI is now central to US politics, business, and security**, with top tech leaders and the government working closely together.",
+        "url": "",
+        "content_preview": "This meeting shows how **AI is now central to US politics, business, and security**, with top tech leaders and the government working closely together....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "direito_corporativo"
+      },
+      {
+        "title": "This dinner shows how the US government and major tech firms are working closely on AI, shaping its future in business, defense, and global competition.",
+        "url": "",
+        "content_preview": "This dinner shows how the US government and major tech firms are working closely on AI, shaping its future in business, defense, and global competition....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "direito_corporativo"
+      },
+      {
+        "title": "[**Astra API Security Platform**]( **Discover, Scan, and Secure every API at scale",
+        "url": "",
+        "content_preview": "[**Astra API Security Platform**]( **Discover, Scan, and Secure every API at scale...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "direito_corporativo"
+      },
+      {
+        "title": "The acquisition should [close]( in the second quarter of Atlassian’s 2026 fiscal year.",
+        "url": "",
+        "content_preview": "The acquisition should [close]( in the second quarter of Atlassian’s 2026 fiscal year....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "direito_corporativo"
+      },
+      {
+        "title": "**Sports**: Streameast, the world’s largest illegal sports [streaming]( site with 1.6B visits last year, has been shut down by ACE and Egyptian police",
+        "url": "",
+        "content_preview": "**Sports**: Streameast, the world’s largest illegal sports [streaming]( site with 1.6B visits last year, has been shut down by ACE and Egyptian police...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "direito_corporativo"
+      },
+      {
+        "title": "#### ⚖️ [_**Google dodges breakup in antitrust case**_](",
+        "url": "",
+        "content_preview": "#### ⚖️ [_**Google dodges breakup in antitrust case**_](...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "direito_corporativo"
+      },
+      {
+        "title": "#### ⚖️ [_**Google dodges breakup in antitrust case**_](",
+        "url": "",
+        "content_preview": "#### ⚖️ [_**Google dodges breakup in antitrust case**_](...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "direito_corporativo"
+      },
+      {
+        "title": "**Warner Bros. Discovery** [filed]( a copyright infringement lawsuit against AI image generator Midjourney, alleging unauthorized use of the studio's iconic characters.",
+        "url": "",
+        "content_preview": "**Warner Bros. Discovery** [filed]( a copyright infringement lawsuit against AI image generator Midjourney, alleging unauthorized use of the studio's iconic characters....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "direito_corporativo"
+      },
+      {
+        "title": "**The U.S. Patent Office** [blocked]( Elon Musk’s brain chip company Neuralink from trademarking “Telepathy” and “Telekinesis,” citing prior claims by another applicant.",
+        "url": "",
+        "content_preview": "**The U.S. Patent Office** [blocked]( Elon Musk’s brain chip company Neuralink from trademarking “Telepathy” and “Telekinesis,” citing prior claims by another applicant....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "direito_corporativo"
+      },
+      {
+        "title": "OpenAI’s push now extends beyond tech. Recently, It has [subpoenaed advocacy groups]( Encode and CANI over funding, calling it transparency. Critics, however, call it intimidation. Some filings verge on absurd, such as linking a nonprofit leader to Elon Musk via a property owned by “Tesla Place, LLC,” later revealed to belong to an unrelated retired couple. At the same time, its Super PAC, “Leading the Future,” has now raised over $100M to push back on regulations it argues could slow U.S. AI dominance.",
+        "url": "",
+        "content_preview": "OpenAI’s push now extends beyond tech. Recently, It has [subpoenaed advocacy groups]( Encode and CANI over funding, calling it transparency. Critics, however, call it intimidation. Some filings verge on absurd, such as linking a nonprofit leader to Elon Musk via a property owned by “Tesla Place, LLC,” later revealed to belong to an unrelated retired couple. At the same time, its Super PAC, “Leading the Future,” has now raised over $100M to push back on regulations it argues could slow U.S. AI do...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "direito_corporativo"
+      },
+      {
+        "title": "* [Meet the $100m AI startup that wants to kill the billable hour: ‘Most legal departments have lost control of their budgets and their knowledge’ ](",
+        "url": "",
+        "content_preview": "* [Meet the $100m AI startup that wants to kill the billable hour: ‘Most legal departments have lost control of their budgets and their knowledge’ ](...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "direito_corporativo"
+      },
+      {
+        "title": "**The Browser Company**, maker of the Arc and Dia browsers, is being [acquired]( by Atlassian in a $610 million cash deal.",
+        "url": "",
+        "content_preview": "**The Browser Company**, maker of the Arc and Dia browsers, is being [acquired]( by Atlassian in a $610 million cash deal....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "direito_corporativo"
+      },
+      {
+        "title": "**Warner Bros. Discovery** is [suing]( popular AI image generation app Midjourney for generating copies of its copyrighted characters.",
+        "url": "",
+        "content_preview": "**Warner Bros. Discovery** is [suing]( popular AI image generation app Midjourney for generating copies of its copyrighted characters....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "direito_corporativo"
+      },
+      {
+        "title": "Anthropic [has raised a massive ]( billion**](https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation) in new funding, bringing its total valuation to **$183 billion**. This new investment round vaults the maker of Claude into the same territory as its top rivals and shows that investor interest in AI remains very high.",
+        "url": "https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation)",
+        "content_preview": "Anthropic [has raised a massive ]( billion**](https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation) in new funding, bringing its total valuation to **$183 billion**. This new investment round vaults the maker of Claude into the same territory as its top rivals and shows that investor interest in AI remains very high....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "direito_corporativo"
+      },
+      {
+        "title": "Anthropic [has raised a massive ]([**$13 billion**]( in new funding, bringing its total valuation to **$183 billion**. This new investment round vaults the maker of Claude into the same territory as its top rivals and shows that investor interest in AI remains very high.",
+        "url": "",
+        "content_preview": "Anthropic [has raised a massive ]([**$13 billion**]( in new funding, bringing its total valuation to **$183 billion**. This new investment round vaults the maker of Claude into the same territory as its top rivals and shows that investor interest in AI remains very high....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "direito_corporativo"
+      }
+    ],
+    "outras_categorias": [
+      {
+        "title": "--------------------",
+        "url": "",
+        "content_preview": "--------------------...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "outras_categorias"
+      },
+      {
+        "title": "--------------------",
+        "url": "",
+        "content_preview": "--------------------...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "outras_categorias"
+      },
+      {
+        "title": "* OpenAI is set to [launch]( its first AI chip next year with Broadcom.",
+        "url": "",
+        "content_preview": "* OpenAI is set to [launch]( its first AI chip next year with Broadcom....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "outras_categorias"
+      },
+      {
+        "title": "* Deliverr founder’s AI logistics startup Augment [secures]( $85M Series A.",
+        "url": "",
+        "content_preview": "* Deliverr founder’s AI logistics startup Augment [secures]( $85M Series A....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "outras_categorias"
+      },
+      {
+        "title": "This move shows OpenAI’s ambition to go beyond ChatGPT and build a stronger role in the job market, education, and tech competition.",
+        "url": "",
+        "content_preview": "This move shows OpenAI’s ambition to go beyond ChatGPT and build a stronger role in the job market, education, and tech competition....",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "outras_categorias"
+      },
+      {
+        "title": "--------------------",
+        "url": "",
+        "content_preview": "--------------------...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "outras_categorias"
+      },
+      {
+        "title": "--------------------",
+        "url": "",
+        "content_preview": "--------------------...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "outras_categorias"
+      },
+      {
+        "title": "--------------------",
+        "url": "",
+        "content_preview": "--------------------...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "outras_categorias"
+      },
+      {
+        "title": "--------------------",
+        "url": "",
+        "content_preview": "--------------------...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "outras_categorias"
+      },
+      {
+        "title": "[**Ada**]( **Your own AI data analyst",
+        "url": "",
+        "content_preview": "[**Ada**]( **Your own AI data analyst...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "outras_categorias"
+      },
+      {
+        "title": "[**Sidekick**]( **Build Zapier-style automations using only a chat interface",
+        "url": "",
+        "content_preview": "[**Sidekick**]( **Build Zapier-style automations using only a chat interface...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "outras_categorias"
+      },
+      {
+        "title": "[**AgentSea**]( **A unified, private and safe chat to access latest AI models",
+        "url": "",
+        "content_preview": "[**AgentSea**]( **A unified, private and safe chat to access latest AI models...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "outras_categorias"
+      },
+      {
+        "title": "[**Rork App**]( Idea to App Store, fast. The app that makes mobile apps",
+        "url": "",
+        "content_preview": "[**Rork App**]( Idea to App Store, fast. The app that makes mobile apps...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "outras_categorias"
+      },
+      {
+        "title": "----------View image: (",
+        "url": "",
+        "content_preview": "----------View image: (...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "outras_categorias"
+      },
+      {
+        "title": "--------------------",
+        "url": "",
+        "content_preview": "--------------------...",
+        "relevance_score": 0.7,
+        "content_score": 0.7,
+        "category": "outras_categorias"
+      }
+    ],
+    "rh_gestao_pessoas": [
+      {
+        "title": "**Welcome back!** Salesforce just let 4,000 customer support reps go, and AI [did]( the firing. CEO Marc Benioff said on _The Logan Bartlett Show_ that Salesforce’s new agentic AI platform let him “rebalance” headcount, cutting support roles from 9,000 to 5,000.",
+        "url": "",
+        "content_preview": "**Welcome back!** Salesforce just let 4,000 customer support reps go, and AI [did]( the firing. CEO Marc Benioff said on _The Logan Bartlett Show_ that Salesforce’s new agentic AI platform let him “rebalance” headcount, cutting support roles from 9,000 to 5,000....",
+        "relevance_score": 1.0,
+        "content_score": 1.0,
+        "category": "rh_gestao_pessoas"
+      },
+      {
+        "title": "--------------------",
+        "url": "",
+        "content_preview": "--------------------...",
+        "relevance_score": 1.0,
+        "content_score": 1.0,
+        "category": "rh_gestao_pessoas"
+      },
+      {
+        "title": "--------------------",
+        "url": "",
+        "content_preview": "--------------------...",
+        "relevance_score": 1.0,
+        "content_score": 1.0,
+        "category": "rh_gestao_pessoas"
+      },
+      {
+        "title": "**Space**: NASA [appoints ]( Kshatriya as associate administrator, tasking the veteran engineer with leading the agency’s Moon to Mars efforts during President Trump’s term.",
+        "url": "",
+        "content_preview": "**Space**: NASA [appoints ]( Kshatriya as associate administrator, tasking the veteran engineer with leading the agency’s Moon to Mars efforts during President Trump’s term....",
+        "relevance_score": 1.0,
+        "content_score": 1.0,
+        "category": "rh_gestao_pessoas"
+      },
+      {
+        "title": "* OpenAI new [OpenAI Academy ]( help users learn directly from the source",
+        "url": "",
+        "content_preview": "* OpenAI new [OpenAI Academy ]( help users learn directly from the source...",
+        "relevance_score": 1.0,
+        "content_score": 1.0,
+        "category": "rh_gestao_pessoas"
+      },
+      {
+        "title": "* [Allowing employees to sell stock]( is a powerful tool for retaining talent in a very competitive market.",
+        "url": "",
+        "content_preview": "* [Allowing employees to sell stock]( is a powerful tool for retaining talent in a very competitive market....",
+        "relevance_score": 1.0,
+        "content_score": 1.0,
+        "category": "rh_gestao_pessoas"
+      },
+      {
+        "title": "#### 💼 **[_OpenAI’s AI jobs platform, certification program_](",
+        "url": "",
+        "content_preview": "#### 💼 **[_OpenAI’s AI jobs platform, certification program_](...",
+        "relevance_score": 1.0,
+        "content_score": 1.0,
+        "category": "rh_gestao_pessoas"
+      },
+      {
+        "title": "#### 💼 **[_OpenAI’s AI jobs platform, certification program_](**",
+        "url": "",
+        "content_preview": "#### 💼 **[_OpenAI’s AI jobs platform, certification program_](**...",
+        "relevance_score": 1.0,
+        "content_score": 1.0,
+        "category": "rh_gestao_pessoas"
+      },
+      {
+        "title": "* The initiative coincides with White House AI literacy [efforts]( with tech leaders meeting in Washington this week to discuss workforce development.",
+        "url": "",
+        "content_preview": "* The initiative coincides with White House AI literacy [efforts]( with tech leaders meeting in Washington this week to discuss workforce development....",
+        "relevance_score": 1.0,
+        "content_score": 1.0,
+        "category": "rh_gestao_pessoas"
+      },
+      {
+        "title": "We believe AI will unlock more opportunities for more people than any technology in history, making companies more efficient, giving anyone the power to turn ideas into income, and creating jobs that don’t exist today. It will be disruptive, too: Many companies will hire fewer people as existing teams will be able to do far more in the same number of hours, and some jobs will be eliminated entirely.",
+        "url": "",
+        "content_preview": "We believe AI will unlock more opportunities for more people than any technology in history, making companies more efficient, giving anyone the power to turn ideas into income, and creating jobs that don’t exist today. It will be disruptive, too: Many companies will hire fewer people as existing teams will be able to do far more in the same number of hours, and some jobs will be eliminated entirely....",
+        "relevance_score": 1.0,
+        "content_score": 1.0,
+        "category": "rh_gestao_pessoas"
+      },
+      {
+        "title": "Yet many new jobs will be created. Past technological breakthroughs – industrial assembly lines, computers, the Internet – have all added new kinds of work. A long-running study (1940-2018) finds [ https://substack.com/redirect/413eb7e8-37c1-4011-8575-077faa8a3206?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] that the majority of Americans now work in occupations that didn’t exist in 1940.",
+        "url": "https://substack.com/redirect/413eb7e8-37c1-4011-8575-077faa8a3206?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg",
+        "content_preview": "Yet many new jobs will be created. Past technological breakthroughs – industrial assembly lines, computers, the Internet – have all added new kinds of work. A long-running study (1940-2018) finds [ https://substack.com/redirect/413eb7e8-37c1-4011-8575-077faa8a3206?j=eyJ1IjoiNmZqNDM3In0.-jv2GGTYYVMAbTQwFgt9WvQ-OSZcGCxaheMXWoGlmVg ] that the majority of Americans now work in occupations that didn’t exist in 1940....",
+        "relevance_score": 1.0,
+        "content_score": 1.0,
+        "category": "rh_gestao_pessoas"
+      },
+      {
+        "title": "Beyond these, we see familiar roles evolving as organizations use, manage, and apply AI responsibly. In retail, that spans Catalog Managers, Customer Support Agents, and Loss-Prevention Analysts. On Main Street, think Bookkeepers, Front-Desk/Reception, and Marketing Coordinators. And in state and local government, it includes 311 Agents, Permit Technicians, and Contract Analysts.",
+        "url": "",
+        "content_preview": "Beyond these, we see familiar roles evolving as organizations use, manage, and apply AI responsibly. In retail, that spans Catalog Managers, Customer Support Agents, and Loss-Prevention Analysts. On Main Street, think Bookkeepers, Front-Desk/Reception, and Marketing Coordinators. And in state and local government, it includes 311 Agents, Permit Technicians, and Contract Analysts....",
+        "relevance_score": 1.0,
+        "content_score": 1.0,
+        "category": "rh_gestao_pessoas"
+      },
+      {
+        "title": "How the next wave of workers will adapt as artificial intelligence reshapes jobs",
+        "url": "",
+        "content_preview": "How the next wave of workers will adapt as artificial intelligence reshapes jobs...",
+        "relevance_score": 1.0,
+        "content_score": 1.0,
+        "category": "rh_gestao_pessoas"
+      }
+    ]
+  }
+}

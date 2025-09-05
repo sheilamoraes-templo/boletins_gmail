@@ -1,0 +1,25 @@
+{
+  "timestamp": "20250905_160940",
+  "metadata": {
+    "total_emails": 100,
+    "total_articles": 710,
+    "filtered_articles": 236,
+    "total_segmented": 236,
+    "total_selected": 0,
+    "architecture": "optimized_with_filter",
+    "filter_stats": {
+      "original_count": 710,
+      "filtered_count": 236,
+      "removed_count": 474,
+      "filter_rate": 66.7605633802817,
+      "efficiency": "66.8% dos links não legíveis removidos"
+    }
+  },
+  "collection_result": {
+    "total_emails": 100,
+    "total_articles": 710,
+    "processing_time": 29.491309
+  },
+  "segmented_data": {
+    "outras_categorias": [
+      
