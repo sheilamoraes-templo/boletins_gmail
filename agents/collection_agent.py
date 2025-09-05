@@ -246,6 +246,7 @@ class CollectionAgent:
                             'url': url,
                             'title': title,
                             'subtitle': subtitle,
+                            'content': title,  # Usar título como conteúdo inicial
                             'domain': self._extract_domain(url),
                             'source': 'html_extraction'
                         }
@@ -277,6 +278,7 @@ class CollectionAgent:
                         'url': url,
                         'title': title,
                         'subtitle': '',
+                        'content': title,  # Usar título como conteúdo inicial
                         'domain': self._extract_domain(url),
                         'source': 'text_extraction'
                     }
@@ -326,49 +328,6 @@ class CollectionAgent:
         except:
             pass
         return "Artigo sem título"
-        """Processa um email individual e extrai informações relevantes."""
-        try:
-            # Extrair dados básicos do email
-            email_id = email_data.get('id')
-            headers = email_data.get('payload', {}).get('headers', [])
-            
-            subject = self._extract_header(headers, 'Subject', 'Sem assunto')
-            sender = self._extract_header(headers, 'From', 'Remetente desconhecido')
-            date_str = self._extract_header(headers, 'Date', '')
-            
-            # Converter data
-            try:
-                date = datetime.fromisoformat(date_str.replace('Z', '+00:00'))
-            except:
-                date = datetime.now()
-            
-            # Extrair conteúdo
-            content, html_content = self._extract_email_content(email_data)
-            
-            # Extrair links
-            links = self._extract_article_links(html_content)
-            
-            # Calcular relevância com IA
-            relevance_score = self._calculate_relevance_score(subject, content, segment_name)
-            
-            # Criar objeto NewsletterItem
-            newsletter = NewsletterItem(
-                id=email_id,
-                subject=subject,
-                sender=sender,
-                date=date,
-                content=content,
-                html_content=html_content,
-                links=links,
-                source=segment_name,
-                relevance_score=relevance_score
-            )
-            
-            return newsletter
-            
-        except Exception as e:
-            self.logger.error(f"Erro ao processar email: {e}")
-            return None
     
     def _extract_header(self, headers: List[Dict], name: str, default: str) -> str:
         """Extrai um cabeçalho específico do email."""
@@ -431,7 +390,7 @@ class CollectionAgent:
                 title = link.get_text(strip=True)
                 
                 # Filtrar links que parecem ser de artigos
-                if self._is_article_link(url, title):
+                if self._is_valid_article_link(url, title):
                     links.append({
                         'url': url,
                         'title': title,

@@ -14,7 +14,7 @@ import time
 from datetime import datetime
 
 # Configurar variáveis de ambiente
-os.environ['OPENROUTER_API_KEY'] = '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'
+os.environ['OPENROUTER_API_KEY'] = os.getenv('OPENROUTER_API_KEY', '')
 os.environ['OPENROUTER_MODEL'] = 'google/gemini-2.5-flash'
 os.environ['OPENROUTER_REFERER'] = 'https://templo.cc'
 os.environ['OPENROUTER_APP_TITLE'] = 'Boletins_gmail'
