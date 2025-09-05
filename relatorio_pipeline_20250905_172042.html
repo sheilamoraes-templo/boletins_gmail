@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório Pipeline - Boletins_gmail</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.8;
+            font-size: 1.1em;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .funnel-container {
+            margin: 30px 0;
+        }
+        
+        .funnel-stage {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+            transition: transform 0.3s ease;
+        }
+        
+        .funnel-stage:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .stage-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .stage-icon {
+            font-size: 1.8em;
+            margin-right: 15px;
+        }
+        
+        .stage-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .conversion-rate {
+            background: #e8f5e8;
+            color: #27ae60;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid #e74c3c;
+        }
+        
+        .category-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .article-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .article-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #ecf0f1;
+            font-size: 0.9em;
+        }
+        
+        .article-item:last-child {
+            border-bottom: none;
+        }
+        
+        .article-title {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        .article-url {
+            color: #7f8c8d;
+            font-size: 0.8em;
+            margin-top: 2px;
+        }
+        
+        .performance-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .performance-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .performance-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .performance-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 5px;
+        }
+        
+        .performance-label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .timestamp {
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Relatório Pipeline - Boletins_gmail</h1>
+            <p>Análise Completa do Funil de Processamento de Notícias</p>
+        </div>
+        
+        <div class="content">
+            <div class="funnel-container">
+                <h2 style="text-align: center; color: #2c3e50; margin-bottom: 30px;">
+                    🔄 Funil de Processamento de Notícias
+                </h2>
+                
+                <!-- ETAPA 1: COLETA -->
+                <div class="funnel-stage">
+                    <div class="stage-title">
+                        <span class="stage-icon">📧</span>
+                        ETAPA 1: Coleta de Emails
+                    </div>
+                    <p>Coleta automática de newsletters dos últimos 5 dias via Gmail API</p>
+                    <div class="stage-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">100</div>
+                            <div class="stat-label">Emails Processados</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">710</div>
+                            <div class="stat-label">Artigos Extraídos</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ETAPA 2: FILTRO -->
+                <div class="funnel-stage">
+                    <div class="stage-title">
+                        <span class="stage-icon">🔍</span>
+                        ETAPA 2: Filtro Inteligente
+                    </div>
+                    <p>Remoção automática de links não legíveis (imagens, redes sociais, downloads, etc.)</p>
+                    <div class="stage-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">236</div>
+                            <div class="stat-label">Artigos Legíveis</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">474</div>
+                            <div class="stat-label">Links Removidos</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">66.8%</div>
+                            <div class="stat-label">Taxa de Filtro</div>
+                        </div>
+                    </div>
+                    <div class="conversion-rate">
+                        ✅ 66.8% dos links não legíveis removidos automaticamente
+                    </div>
+                </div>
+                
+                <!-- ETAPA 3: SEGMENTAÇÃO -->
+                <div class="funnel-stage">
+                    <div class="stage-title">
+                        <span class="stage-icon">🧠</span>
+                        ETAPA 3: Segmentação por IA
+                    </div>
+                    <p>Categorização inteligente por tema de mercado usando Gemini 2.5 Flash</p>
+                    <div class="stage-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">214</div>
+                            <div class="stat-label">Artigos Segmentados</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">4</div>
+                            <div class="stat-label">Categorias Criadas</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">90.7%</div>
+                            <div class="stat-label">Taxa de Segmentação</div>
+                        </div>
+                    </div>
+                    <div class="conversion-rate">
+                        🎯 90.7% dos artigos categorizados com sucesso
+                    </div>
+                </div>
+                
+                <!-- ETAPA 4: SELEÇÃO -->
+                <div class="funnel-stage">
+                    <div class="stage-title">
+                        <span class="stage-icon">🎯</span>
+                        ETAPA 4: Seleção Inteligente
+                    </div>
+                    <p>Seleção dos 15 melhores artigos por categoria baseada em relevância e qualidade</p>
+                    <div class="stage-stats">
+                        <div class="stat-card">
+                            <div class="stat-number">0</div>
+                            <div class="stat-label">Artigos Selecionados</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">4</div>
+                            <div class="stat-label">Categorias com Seleção</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">0.0%</div>
+                            <div class="stat-label">Taxa de Seleção</div>
+                        </div>
+                    </div>
+                    <div class="conversion-rate">
+                        ⭐ 0.0% dos artigos selecionados para leitura completa
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CATEGORIAS E ARTIGOS SELECIONADOS -->
+            <div class="performance-section">
+                <div class="performance-title">
+                    📋 Categorias e Artigos Selecionados
+                </div>
+                <div class="categories-grid">
+        
+                    <div class="category-card">
+                        <div class="category-title">🏷️ Outras_Categorias</div>
+                        <div class="article-list">
+            
+                        </div>
+                    </div>
+            
+                    <div class="category-card">
+                        <div class="category-title">🏷️ Direito_Corporativo</div>
+                        <div class="article-list">
+            
+                        </div>
+                    </div>
+            
+                    <div class="category-card">
+                        <div class="category-title">🏷️ Rh_Gestao_Pessoas</div>
+                        <div class="article-list">
+            
+                        </div>
+                    </div>
+            
+                    <div class="category-card">
+                        <div class="category-title">🏷️ Marketing_Comunicacao_Jornalismo</div>
+                        <div class="article-list">
+            
+                        </div>
+                    </div>
+            
+                </div>
+            </div>
+            
+            <!-- PERFORMANCE -->
+            <div class="performance-section">
+                <div class="performance-title">
+                    ⚡ Performance do Pipeline
+                </div>
+                <div class="performance-grid">
+                    <div class="performance-card">
+                        <div class="performance-value">710</div>
+                        <div class="performance-label">Artigos Originais</div>
+                    </div>
+                    <div class="performance-card">
+                        <div class="performance-value">236</div>
+                        <div class="performance-label">Após Filtro</div>
+                    </div>
+                    <div class="performance-card">
+                        <div class="performance-value">0</div>
+                        <div class="performance-label">Final Selecionados</div>
+                    </div>
+                    <div class="performance-card">
+                        <div class="performance-value">0.0%</div>
+                        <div class="performance-label">Taxa Final</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- RESUMO -->
+            <div class="performance-section">
+                <div class="performance-title">
+                    📈 Resumo do Funil
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 8px;">
+                    <p><strong>🎯 Objetivo Alcançado:</strong> Sistema otimizado que processa apenas os artigos mais relevantes</p>
+                    <p><strong>⚡ Eficiência:</strong> 66.8% dos links não legíveis removidos automaticamente</p>
+                    <p><strong>🧠 Inteligência:</strong> IA categoriza e seleciona os melhores artigos por categoria</p>
+                    <p><strong>💾 Cache:</strong> Dados salvos temporariamente para evitar reprocessamento</p>
+                    <p><strong>📊 Resultado:</strong> 0 artigos selecionados de 710 originais (0.0%)</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="timestamp">
+                Relatório gerado em 05/09/2025 às 17:20:42
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+        
