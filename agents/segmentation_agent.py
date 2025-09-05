@@ -36,6 +36,7 @@ class ContentCategory(Enum):
     RH_GESTAO_PESSOAS = "rh_gestao_pessoas"
     DIREITO_CORPORATIVO = "direito_corporativo"
     MARKETING_COMUNICACAO_JORNALISMO = "marketing_comunicacao_jornalismo"
+    OUTRAS_CATEGORIAS = "outras_categorias"
 
 @dataclass
 class SegmentedContent:

@@ -129,9 +129,10 @@ SEGMENTATION_CONFIG = {
     'categories': [
         'rh_gestao_pessoas',
         'direito_corporativo', 
-        'marketing_comunicacao_jornalismo'
+        'marketing_comunicacao_jornalismo',
+        'outras_categorias'
     ],
-    'default_category': 'marketing_comunicacao_jornalismo',
+    'default_category': 'outras_categorias',
     'min_confidence': 0.60,
     'max_keywords': 12,
     'max_subcategories': 5

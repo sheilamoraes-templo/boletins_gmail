@@ -168,7 +168,8 @@ class BulletinAgent:
                 "Você é o editor-chefe de um boletim executivo inteligente. Recebe notícias já segmentadas em:\n"
                 "- rh_gestao_pessoas (Recursos Humanos e Gestão de Pessoas)\n"
                 "- direito_corporativo (Direito Corporativo, Trabalhista, Tributário)\n"
-                "- marketing_comunicacao_jornalismo (Marketing, Comunicação e Jornalismo)\n\n"
+                "- marketing_comunicacao_jornalismo (Marketing, Comunicação e Jornalismo)\n"
+                "- outras_categorias (Outras Categorias - temas diversos)\n\n"
                 "PARA CADA SEGMENTO, produza:\n"
                 "1) RESUMO EXECUTIVO (2-4 pontos objetivos, acionáveis, só texto puro).\n"
                 "2) RESUMO SEMANAL (BOLETIM COMPLETO): mencione nominalmente CADA notícia lida (use os dados em '<segmento>_read_articles'), "
@@ -182,6 +183,9 @@ class BulletinAgent:
                 "- Use APENAS os '_read_articles' para compor o RESUMO SEMANAL. Não invente títulos.\n"
                 "- Em 'articles_used_titles' use os títulos exatamente como recebidos.\n"
                 "- O RESUMO SEMANAL deve ser um boletim completo e detalhado, não apenas um resumo.\n"
+                "- IMPORTANTE: Todo o conteúdo deve ser em PORTUGUÊS, mesmo que as notícias originais sejam em inglês.\n"
+                "- Use tom JORNALÍSTICO profissional, como um boletim de notícias corporativo.\n"
+                "- O boletim deve ser baseado APENAS nas notícias segmentadas e lidas, não em todas as coletadas.\n"
             ),
             "guidelines": {
                 "style": "Tom objetivo e jornalístico, sem jargões técnicos. Texto limpo, sem HTML ou markdown.",
