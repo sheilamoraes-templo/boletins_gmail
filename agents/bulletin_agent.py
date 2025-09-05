@@ -69,7 +69,7 @@ class BulletinAgent:
         self.ai_service = ai_service
         self.logger = logger
 
-    def generate_bulletin(self, segmented_items: List[Dict[str, Any]]) -> BulletinResult:
+    def generate_bulletin(self, segmented_items: List[Dict[str, Any]], read_articles: List[Dict[str, Any]] = None) -> BulletinResult:
         """Gera boletim a partir de itens segmentados."""
         start_time = datetime.now()
         self.logger.info(f"📋 Iniciando geração de boletim com {len(segmented_items)} itens...")
@@ -80,6 +80,15 @@ class BulletinAgent:
             for item in segmented_items:
                 cat = item.get("category", SEGMENTATION_CONFIG['default_category'])
                 buckets.setdefault(cat, []).append(item)
+
+            # Organiza notícias lidas por categoria
+            read_articles_by_category = {}
+            if read_articles:
+                for article in read_articles:
+                    cat = article.get("category", SEGMENTATION_CONFIG['default_category'])
+                    if cat not in read_articles_by_category:
+                        read_articles_by_category[cat] = []
+                    read_articles_by_category[cat].append(article)
 
             # Compacta payload para LLM
             compact = {}
@@ -94,6 +103,18 @@ class BulletinAgent:
                     }
                     for item in lst[:30]  # limita por segmento para manter custo
                 ]
+                
+                # Adiciona informações sobre notícias lidas para esta categoria
+                if cat in read_articles_by_category:
+                    compact[cat + "_read_articles"] = [
+                        {
+                            "title": article.get("title", "")[:160],
+                            "url": article.get("url", ""),
+                            "content": article.get("content", "")[:800],
+                            "summary": article.get("summary", "")[:400]
+                        }
+                        for article in read_articles_by_category[cat]
+                    ]
 
             # Gera boletim com IA
             bulletin_data = self._generate_with_ai(compact)
@@ -137,23 +158,28 @@ class BulletinAgent:
         """Gera boletim usando IA."""
         prompt = {
             "task": (
-                "You are the editor of an executive bulletin. You receive news already segmented into: \n"
-                "- rh_gestao_pessoas\n- direito_corporativo\n- marketing_comunicacao_jornalismo.\n\n"
-                "For each segment, generate:\n"
-                "1. Executive summary (2-4 bullets)\n"
-                "2. Weekly summary that connects all news\n"
-                "3. Highlights with insights (3-5 main news)\n"
-                "4. List of links from all relevant news\n\n"
-                "Produce a concise, clear and actionable bulletin."
+                "Você é o editor-chefe de um boletim executivo inteligente. Recebe notícias já segmentadas em:\n"
+                "- rh_gestao_pessoas (Recursos Humanos e Gestão de Pessoas)\n"
+                "- direito_corporativo (Direito Corporativo, Trabalhista, Tributário)\n"
+                "- marketing_comunicacao_jornalismo (Marketing, Comunicação e Jornalismo)\n\n"
+                "Para cada segmento, gere:\n"
+                "1. RESUMO EXECUTIVO: 2-4 pontos-chave objetivos e acionáveis\n"
+                "2. RESUMO SEMANAL: Análise detalhada de cada notícia lida, criando uma narrativa coerente com início, meio e fim. Mencione especificamente os artigos analisados e conecte-os em uma história coesa da semana.\n"
+                "3. DESTAQUES: 3-5 principais notícias com insights profundos\n"
+                "4. LINKS SELECIONADOS: Lista de todas as notícias relevantes do segmento\n\n"
+                "IMPORTANTE: Use os dados '_read_articles' para criar resumos semanais detalhados e específicos. Evite linguagem genérica.\n\n"
+                "EXEMPLO DE RESUMO SEMANAL:\n"
+                "Esta semana no Marketing destacou-se a análise do artigo 'Google integra IA no Fotos' que mostra como a empresa está revolucionando a experiência do usuário. Complementando essa tendência, o artigo 'OpenAI investe em chips' revela a estratégia de infraestrutura por trás da revolução da IA. Juntos, esses desenvolvimentos indicam uma consolidação do mercado de IA para consumo final, com implicações diretas para profissionais de marketing que precisam adaptar suas estratégias."
             ),
             "guidelines": {
-                "style": "tom objetivo, jornalístico, sem jargões; títulos curtos (máx 12 palavras).",
-                "exec_summary": "3–5 bullets que conectem tendências gerais do dia.",
-                "segment_exec": "2–4 bullets por segmento com leitura executiva.",
-                "weekly_summary": "Resumo semanal que conecta todas as notícias do segmento, mostrando tendências e padrões da semana.",
-                "item_rule": "Para cada item selecionado, gere título curto, 1 linha de insight e 1 linha 'por que importa'.",
+                "style": "Tom objetivo e jornalístico, sem jargões técnicos. Texto limpo, sem HTML ou markdown.",
+                "exec_summary": "3-5 pontos-chave que conectem tendências gerais da semana. Use apenas texto puro.",
+                "segment_exec": "2-4 pontos por segmento com análise executiva objetiva. Sem formatação HTML.",
+                "weekly_summary": "Narrativa detalhada analisando cada notícia lida individualmente. Mencione títulos específicos dos artigos e conecte-os em uma história coesa. Use dados dos '_read_articles' para criar análise profunda e específica.",
+                "item_rule": "Para cada destaque: título curto (máx 12 palavras), insight específico (1 linha), impacto prático (1 linha).",
                 "selection": "Priorize atualidade, impacto, novidade e convergência temática. Evite redundâncias.",
-                "links_section": "Inclua links de todas as notícias relevantes do segmento, mesmo as que não foram destacadas.",
+                "links_section": "Inclua todas as notícias relevantes do segmento, mesmo as não destacadas.",
+                "format": "TODOS os textos devem ser texto puro, sem HTML, markdown ou formatação especial.",
             },
             "data": compact_data,
         }
@@ -214,6 +240,6 @@ class BulletinAgent:
             # Fallback mínimo
             return {
                 "executive_summary": "Resumo não disponível (fallback).",
-                "segments": {k: {"executive_summary": "", "weekly_summary": "", "items": [], "selected_links": []} for k in compact.keys()},
+                "segments": {k: {"executive_summary": "", "weekly_summary": "", "items": [], "selected_links": []} for k in compact_data.keys()},
                 "highlights": [],
             }

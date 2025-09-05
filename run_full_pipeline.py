@@ -198,7 +198,19 @@ def main():
         
         bulletin_result = None
         if bulletin_items:
-            bulletin_result = bulletin_agent.generate_bulletin(bulletin_items)
+            # Adicionar informações sobre notícias lidas
+            read_articles_info = []
+            if reading_result and reading_result.articles:
+                for article in reading_result.articles:
+                    read_articles_info.append({
+                        'title': article.title,
+                        'url': article.url,
+                        'content': article.content,
+                        'category': article.category,
+                        'summary': article.summary
+                    })
+            
+            bulletin_result = bulletin_agent.generate_bulletin(bulletin_items, read_articles_info)
             print(f"✅ Boletim gerado com sucesso em {bulletin_result.processing_time:.2f}s")
             print(f"📊 Segmentos: {bulletin_result.segments_processed}")
             print(f"📝 Itens: {bulletin_result.items_processed}")
