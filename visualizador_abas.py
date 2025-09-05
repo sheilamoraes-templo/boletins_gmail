@@ -593,7 +593,8 @@ HTML_TEMPLATE = """
         
         function renderSegmento(segmentKey, segment, segmentTitle) {
             // Contar notícias utilizadas
-            const newsCount = segment.selected_links ? segment.selected_links.length : 0;
+            const newsCount = segment.articles_used_count || (segment.selected_links ? segment.selected_links.length : 0);
+            const newsTitles = segment.articles_used_titles || [];
             
             let html = `
                 <div class="card">
@@ -606,7 +607,7 @@ HTML_TEMPLATE = """
                     
                     <div class="segment">
                         <div class="segment-header">
-                            <div class="segment-title">Resumo 2 - Semanal</div>
+                            <div class="segment-title">Resumo 2 - Semanal (Boletim Completo)</div>
                             <div class="segment-summary">Baseado em ${newsCount} notícias lidas e analisadas</div>
                         </div>
                         <div class="segment-content">

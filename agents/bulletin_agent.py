@@ -119,6 +119,13 @@ class BulletinAgent:
             # Gera boletim com IA
             bulletin_data = self._generate_with_ai(compact)
             
+            # Normalização de contagens por segmento, usando o que foi realmente lido
+            for cat in buckets.keys():
+                seg = bulletin_data.setdefault("segments", {}).setdefault(cat, {})
+                read_list = read_articles_by_category.get(cat, []) if read_articles else []
+                seg["articles_used_count"] = len(read_list)
+                seg["articles_used_titles"] = [a.get("title", "") for a in read_list if a.get("title")]
+            
             # Cria objeto BulletinOutput
             bulletin_output = BulletinOutput(
                 executive_summary=bulletin_data.get("executive_summary", ""),
@@ -162,14 +169,19 @@ class BulletinAgent:
                 "- rh_gestao_pessoas (Recursos Humanos e Gestão de Pessoas)\n"
                 "- direito_corporativo (Direito Corporativo, Trabalhista, Tributário)\n"
                 "- marketing_comunicacao_jornalismo (Marketing, Comunicação e Jornalismo)\n\n"
-                "Para cada segmento, gere:\n"
-                "1. RESUMO EXECUTIVO: 2-4 pontos-chave objetivos e acionáveis\n"
-                "2. RESUMO SEMANAL: Análise detalhada de cada notícia lida, criando uma narrativa coerente com início, meio e fim. Mencione especificamente os artigos analisados e conecte-os em uma história coesa da semana.\n"
-                "3. DESTAQUES: 3-5 principais notícias com insights profundos\n"
-                "4. LINKS SELECIONADOS: Lista de todas as notícias relevantes do segmento\n\n"
-                "IMPORTANTE: Use os dados '_read_articles' para criar resumos semanais detalhados e específicos. Evite linguagem genérica.\n\n"
-                "EXEMPLO DE RESUMO SEMANAL:\n"
-                "Esta semana no Marketing destacou-se a análise do artigo 'Google integra IA no Fotos' que mostra como a empresa está revolucionando a experiência do usuário. Complementando essa tendência, o artigo 'OpenAI investe em chips' revela a estratégia de infraestrutura por trás da revolução da IA. Juntos, esses desenvolvimentos indicam uma consolidação do mercado de IA para consumo final, com implicações diretas para profissionais de marketing que precisam adaptar suas estratégias."
+                "PARA CADA SEGMENTO, produza:\n"
+                "1) RESUMO EXECUTIVO (2-4 pontos objetivos, acionáveis, só texto puro).\n"
+                "2) RESUMO SEMANAL (BOLETIM COMPLETO): mencione nominalmente CADA notícia lida (use os dados em '<segmento>_read_articles'), "
+                "e para cada uma faça um mini-resumo com início, meio e fim (o que aconteceu, por que, desfecho ou próximo passo). "
+                "Costure esses mini-resumos num texto único, coerente e fluido. Este deve ser o BOLETIM COMPLETO do segmento.\n"
+                "3) DESTAQUES: 3-5 itens com {title curto, insight 1 linha, why_it_matters 1 linha}.\n"
+                "4) LINKS SELECIONADOS: liste todas as notícias relevantes do segmento (título + url).\n"
+                "5) METADADOS: inclua quantas notícias foram usadas no RESUMO SEMANAL: 'articles_used_count' e 'articles_used_titles' (lista com os títulos exatamente como lidos).\n\n"
+                "REGRAS:\n"
+                "- Texto puro (sem HTML/markdown). Evite jargões.\n"
+                "- Use APENAS os '_read_articles' para compor o RESUMO SEMANAL. Não invente títulos.\n"
+                "- Em 'articles_used_titles' use os títulos exatamente como recebidos.\n"
+                "- O RESUMO SEMANAL deve ser um boletim completo e detalhado, não apenas um resumo.\n"
             ),
             "guidelines": {
                 "style": "Tom objetivo e jornalístico, sem jargões técnicos. Texto limpo, sem HTML ou markdown.",
@@ -195,6 +207,11 @@ class BulletinAgent:
                         "properties": {
                             "executive_summary": {"type": "string"},
                             "weekly_summary": {"type": "string"},
+                            "articles_used_count": {"type": "integer"},
+                            "articles_used_titles": {
+                                "type": "array",
+                                "items": {"type": "string"}
+                            },
                             "items": {
                                 "type": "array",
                                 "items": {
@@ -220,7 +237,14 @@ class BulletinAgent:
                                 },
                             },
                         },
-                        "required": ["executive_summary", "weekly_summary", "items", "selected_links"],
+                        "required": [
+                            "executive_summary",
+                            "weekly_summary",
+                            "articles_used_count",
+                            "articles_used_titles",
+                            "items",
+                            "selected_links"
+                        ],
                     },
                 },
                 "highlights": {"type": "array", "items": {"type": "string"}},
@@ -237,9 +261,20 @@ class BulletinAgent:
             return result
         except Exception as e:
             self.logger.exception("Bulletin LLM failure: %s", e)
-            # Fallback mínimo
+            # Fallback mínimo com chaves esperadas
+            empty_segments = {
+                k.replace("_read_articles", ""): {
+                    "executive_summary": "",
+                    "weekly_summary": "",
+                    "articles_used_count": 0,
+                    "articles_used_titles": [],
+                    "items": [],
+                    "selected_links": [],
+                }
+                for k in compact_data.keys() if not k.endswith("_read_articles")
+            }
             return {
                 "executive_summary": "Resumo não disponível (fallback).",
-                "segments": {k: {"executive_summary": "", "weekly_summary": "", "items": [], "selected_links": []} for k in compact_data.keys()},
+                "segments": empty_segments,
                 "highlights": [],
             }
